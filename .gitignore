@@ -1,0 +1,10 @@
+.env
+node_modules/
+dist/
+*.db
+*.db-*
+.superpowers/
+*.log
+*.log.1
+narracoes/
+anexos/
