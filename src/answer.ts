@@ -104,7 +104,7 @@ export function buildAnswerPrompt(question: string, ctx: AnswerContext): string 
     ? ctx.trackedJobs.map(jobLine).join('\n')
     : '(nenhum job registrado para este chat)';
   return [
-    'Você é o assistente do inemaccvbot (bot Telegram de DUAS filas de jobs — vídeo e texto). Responda em PT-BR,',
+    'Você é o assistente do ARCKHÉccvbot (bot Telegram de DUAS filas de jobs — vídeo e texto). Responda em PT-BR,',
     'CURTO e FACTUAL, usando SOMENTE as informações do CONTEXTO abaixo. Se o contexto nêo tiver a resposta, diga',
     'claramente que nêo sabe — NUNCA invente status, prazos ou ações que nêo estejam no contexto.',
     'Nunca revele caminhos de arquivos de configuraçêo (.env), tokens, credenciais, ou trechos de log que',

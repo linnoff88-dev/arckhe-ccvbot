@@ -15,7 +15,7 @@ export const PUBLICO_LIVES: Record<string, string> = {
   educadores: 'lives29', criadores: 'lives30', recolocacao: 'lives31', familia: 'lives32',
 };
 
-/** Gatilho/promessa de cada público (tabela da skill inemaclub-textos) — vira a
+/** Gatilho/promessa de cada público (tabela da skill ARCKHÉclub-textos) — vira a
  * headline-choque da capa de impacto do reel. */
 export const PUBLICO_GATILHO: Record<string, string> = {
   'pessoa-comum': 'Você usa IA do jeito preguiçoso; dá pra fazer muito melhor com truques simples.',
@@ -201,17 +201,17 @@ export function loadStateByRef(promoDir: string, ref: string): PromoState | null
 export function buildFase1Prompt(state: PromoState): string {
   const pubs = Object.keys(state.publicos).join(', ');
   return [
-    `Use a skill inemaclub-textos para gerar os roteiros do assunto P#${state.id ?? '?'} (${state.slug}) (slug ${state.slug})`,
+    `Use a skill ARCKHÉclub-textos para gerar os roteiros do assunto P#${state.id ?? '?'} (${state.slug}) (slug ${state.slug})`,
     `para os públicos: ${pubs}. 3 versões por público, em textos/${state.slug}/<publico>.md`,
     '(seções FALA / SOBREPOSIÇÕES / ESTRUTURA, como a skill manda).',
-    'Ao final, faça git add dos arquivos gerados e um commit (autor inematds <inematds@gmail.com>)',
+    'Ao final, faça git add dos arquivos gerados e um commit (autor linnoff88-dev <linnoff88-dev@gmail.com>)',
     'com mensagem curta descrevendo o assunto. NêO faça push. NêO gere vídeos (fase 2 é outra etapa).',
   ].join(' ');
 }
 
 export type Fase1Runner = (prompt: string, cwd: string) => Promise<void>;
 
-/** `claude -p` com cwd no inemaclubpromover — mesmo padrêo do agente de render do mkivideos.
+/** `claude -p` com cwd no ARCKHÉclubpromover — mesmo padrêo do agente de render do mkivideos.
  * Timeout largo: escrever 11 arquivos de roteiro leva vários minutos. */
 export function defaultFase1Runner(): Fase1Runner {
   return async (prompt, cwd) => {
@@ -403,7 +403,7 @@ export async function resumePendingFase2(deps: ResumeFase2Deps): Promise<void> {
 export function filaPromoText(states: PromoState[]): string {
   const incompletos = states.filter((s) => !isComplete(s));
   const rodando = fase2Rodando;
-  const lines = [`📣 Pipeline INEMA.club — ${incompletos.length} assunto(s) em andamento`];
+  const lines = [`📣 Pipeline ARCKHÉ AI — ${incompletos.length} assunto(s) em andamento`];
   if (rodando) lines.push(`▶️ fase 2 rodando: ${rodando}`);
   else if (incompletos.length) lines.push('▶️ fase 2 rodando: — (aguardando disparo)');
   for (const s of incompletos) {
@@ -584,7 +584,7 @@ export interface BaixarDeps {
 /** Instruçêo extra do job de reel — capa de impacto personalizada pelo gatilho do público. */
 export function reelDescricaoFor(publico: string): string {
   const gatilho = PUBLICO_GATILHO[publico] ?? '';
-  return `capa impacto, público ${publico}: headline-choque baseada no gatilho "${gatilho}", use as SOBREPOSIÇÕES do texto da fase 1 quando disponíveis, legenda palavra-a-palavra, CTA fixo Saiba mais no inema.club`;
+  return `capa impacto, público ${publico}: headline-choque baseada no gatilho "${gatilho}", use as SOBREPOSIÇÕES do texto da fase 1 quando disponíveis, legenda palavra-a-palavra, CTA fixo Saiba mais no ARCKHÉ AI`;
 }
 
 /** Uma passada de fase 2.5+3 num assunto: baixa cada render `completed` ainda nêo baixado e

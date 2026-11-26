@@ -72,10 +72,10 @@ function narrationInstruction(absPath: string): string {
 /** Mesma restriçêo do RESEARCH_INSTRUCTION: uma frase só, sem quebra de linha, sem token "--…".
  * O download+transcriçêo nêo é uma skill do mkivideos — é delegada ao próprio agente de render
  * (mesmo padrêo de pesquisa/narraçêo), que roda como sessêo `claude -p` completa com acesso a
- * filesystem e ferramentas, e é instruído a usar o inemavox (baixar_v1.py + transcrever_v1.py,
- * download + Whisper local, em ~/projetos/inemavox) ANTES de escrever o roteiro. */
+ * filesystem e ferramentas, e é instruído a usar o ARCKHÉvox (baixar_v1.py + transcrever_v1.py,
+ * download + Whisper local, em ~/projetos/ARCKHÉvox) ANTES de escrever o roteiro. */
 const TRANSCRIPTION_INSTRUCTION =
-  'IMPORTANTE: antes de escrever o roteiro, baixe o áudio do link de origem e transcreva localmente com o inemavox (baixar_v1.py mais transcrever_v1.py, Whisper local, em ~/projetos/inemavox), e use essa transcriçêo como base factual do vídeo.';
+  'IMPORTANTE: antes de escrever o roteiro, baixe o áudio do link de origem e transcreva localmente com o ARCKHÉvox (baixar_v1.py mais transcrever_v1.py, Whisper local, em ~/projetos/ARCKHÉvox), e use essa transcriçêo como base factual do vídeo.';
 
 /** Mesma restriçêo das outras instruções anexadas ao input do job: uma frase só, sem quebra de
  * linha, sem token "--…", caminho absoluto sem espaço (o CLI do mkivideos re-splita o input em
@@ -86,7 +86,7 @@ function documentInstruction(absPath: string): string {
 
 /** Mesma restriçêo das outras instruções: UMA frase só, sem quebra de linha, sem token "--…".
  * Reforça o caminho do avatar e, quando `visuais` foi pedido, embute na MESMA frase a troca pro
- * Modo 3 (visuais) da skill reel-edita-inema em vez do Modo 2 (explicador, default). */
+ * Modo 3 (visuais) da skill reel-edita-ARCKHÉ em vez do Modo 2 (explicador, default). */
 function reelInstruction(avatarPath: string, visuais: boolean, descricao?: string): string {
   const modo = visuais ? ', usando o Modo 3 (visuais) em vez do explicador' : '';
   const extra = descricao ? ` (pedido adicional do usuário: ${descricao})` : '';
@@ -104,18 +104,18 @@ function reelCaptionLine(caption: string, localPath: string): string | null {
   return `reel: ${localPath}${rest ? ` ${rest}` : ''}`;
 }
 
-/** Instruçêo pra `reelinematds` (skill sem modos — só o caminho do bruto + instruçêo extra opcional). */
-function reelInematdsInstruction(brutoPath: string, descricao?: string): string {
+/** Instruçêo pra `reellinnoff88-dev` (skill sem modos — só o caminho do bruto + instruçêo extra opcional). */
+function reellinnoff88-devInstruction(brutoPath: string, descricao?: string): string {
   const extra = descricao ? ` (pedido adicional do usuário: ${descricao})` : '';
   return `IMPORTANTE: use o vídeo bruto em "${brutoPath}" como base do reel${extra}.`;
 }
 
-/** Mesmo padrêo de `reelCaptionLine`, pra `reelinematds`/"/reelinematds" (bare) ou com campos/descriçêo. */
-function reelInematdsCaptionLine(caption: string, localPath: string): string | null {
-  const m = caption.trim().match(/^\/?reelinematds\b\s*(.*)$/i);
+/** Mesmo padrêo de `reelCaptionLine`, pra `reellinnoff88-dev`/"/reellinnoff88-dev" (bare) ou com campos/descriçêo. */
+function reellinnoff88-devCaptionLine(caption: string, localPath: string): string | null {
+  const m = caption.trim().match(/^\/?reellinnoff88-dev\b\s*(.*)$/i);
   if (!m) return null;
   const rest = m[1]?.trim() ?? '';
-  return `reelinematds: ${localPath}${rest ? ` ${rest}` : ''}`;
+  return `reellinnoff88-dev: ${localPath}${rest ? ` ${rest}` : ''}`;
 }
 
 /** Anexa `note` ao "input" de uma instruçêo já resolvida (job estruturado OU job vindo do
@@ -149,7 +149,7 @@ export interface BotDeps {
    * documento em `createBot`. */
   downloadDocument?: DocumentDownloader;
   log?: Logger;
-  /** Dependências do /promoclub (pipeline inemaclubpromover). Ausente em testes que nêo o
+  /** Dependências do /promoclub (pipeline ARCKHÉclubpromover). Ausente em testes que nêo o
    * exercitam — o comando responde que o recurso nêo está configurado. `fase2` é opcional: sem
    * ele, a fase 2 (avatar) continua manual, como antes. */
   promo?: { fase1: Fase1Runner; fase2?: Fase2Runner; heygen: HeygenClient };
@@ -329,20 +329,20 @@ export function createBot(cfg: Config, deps: BotDeps): Bot {
     }
   });
 
-  bot.command('reelinematds', async (ctx) => {
+  bot.command('reellinnoff88-dev', async (ctx) => {
     try {
       const arg = ctx.match?.toString().trim() ?? '';
       if (!arg) {
-        await ctx.reply('uso: /reelinematds <caminho do bruto> [descriçêo] — ex.: /reelinematds /home/user/bruto.mp4 sem música\nou anexe o MP4 com a legenda "/reelinematds" (ou "reelinematds").');
+        await ctx.reply('uso: /reellinnoff88-dev <caminho do bruto> [descriçêo] — ex.: /reellinnoff88-dev /home/user/bruto.mp4 sem música\nou anexe o MP4 com a legenda "/reellinnoff88-dev" (ou "reellinnoff88-dev").');
         return;
       }
-      await processInstructionText(ctx, `reelinematds: ${arg}`);
+      await processInstructionText(ctx, `reellinnoff88-dev: ${arg}`);
     } catch (e) {
-      await ctx.reply(`❌ falha ao processar /reelinematds: ${(e as Error).message.slice(0, 200)}`);
+      await ctx.reply(`❌ falha ao processar /reellinnoff88-dev: ${(e as Error).message.slice(0, 200)}`);
     }
   });
 
-  // /promoclub — fonte de instruçêo do pipeline inemaclubpromover (texto → HeyGen → reel → lives).
+  // /promoclub — fonte de instruçêo do pipeline ARCKHÉclubpromover (texto → HeyGen → reel → lives).
   bot.command('promoclub', async (ctx) => {
     try {
       if (!deps.promo) return void (await ctx.reply('❌ /promoclub nêo está configurado neste bot'));
@@ -625,9 +625,9 @@ export function createBot(cfg: Config, deps: BotDeps): Bot {
       await processInstructionText(ctx, reelLine);
       return;
     }
-    const reelInematdsLine = reelInematdsCaptionLine(caption, localPath);
-    if (reelInematdsLine) {
-      await processInstructionText(ctx, reelInematdsLine);
+    const reellinnoff88-devLine = reellinnoff88-devCaptionLine(caption, localPath);
+    if (reellinnoff88-devLine) {
+      await processInstructionText(ctx, reellinnoff88-devLine);
       return;
     }
 
@@ -689,9 +689,9 @@ export async function submit(instr: Instruction, chatId: number, cfg: Config, de
       const avatarPath = instr.input;
       instr = { ...instr, input: `${instr.input}. ${reelInstruction(avatarPath, Boolean(instr.visuais), instr.reelDescricao)}` };
     }
-    if (instr.skill === 'reelinematds') {
+    if (instr.skill === 'reellinnoff88-dev') {
       const brutoPath = instr.input;
-      instr = { ...instr, input: `${instr.input}. ${reelInematdsInstruction(brutoPath, instr.reelDescricao)}` };
+      instr = { ...instr, input: `${instr.input}. ${reellinnoff88-devInstruction(brutoPath, instr.reelDescricao)}` };
     }
     let narracaoPath: string | null = null;
     if (instr.narracao) {
@@ -709,7 +709,7 @@ export async function submit(instr: Instruction, chatId: number, cfg: Config, de
     deps.state.track({ queue, jobId, chatId, dest: instr.dest, destToken: instr.destToken, pesquisa: instr.pesquisa, transcrever: instr.transcrever, narracaoPath, mover: instr.mover });
     const ref = formatJobRef({ queue, jobId });
     const isReel = instr.skill === 'reel';
-    const isReelLike = isReel || instr.skill === 'reelinematds';
+    const isReelLike = isReel || instr.skill === 'reellinnoff88-dev';
     const extras = [instr.vertical ? '9:16' : '16:9', instr.pesquisa ? 'com pesquisa 🔎' : null,
       instr.narracao ? 'com narraçêo em texto 📝' : null, instr.transcrever ? 'transcriçêo pedida 🎙️' : null,
       isReel && instr.visuais ? 'modo 3 (visuais) 🎨' : null,

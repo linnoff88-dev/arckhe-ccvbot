@@ -15,7 +15,7 @@ export interface Instruction {
   /** Só relevante pra skill `reel`: destino (livesN) é CÓPIA por default, `mover`=true move em vez
    * de copiar (ver watcher.ts). Ignorado por qualquer outra skill (que sempre move via --pasta). */
   mover?: boolean;
-  /** Só relevante pra skill `reel`: usa o Modo 3 (visuais) da skill reel-edita-inema em vez do
+  /** Só relevante pra skill `reel`: usa o Modo 3 (visuais) da skill reel-edita-ARCKHÉ em vez do
    * explicador default (Modo 2). */
   visuais?: boolean;
   /** Só relevante pra skill `reel`: descriçêo livre em linguagem natural que veio junto com o
@@ -44,16 +44,16 @@ export function parseLine(line: string, skills: string[], projetosDir: string): 
   if (!input) return { kind: 'error', line: trimmed, message: 'faltou o assunto/link depois do ":"' };
   const fields = rawFields.filter(Boolean);
 
-  // `reel`/`reelinematds`: o "input" é um CAMINHO de MP4 (avatar HeyGen / bruto vertical), nêo um
+  // `reel`/`reellinnoff88-dev`: o "input" é um CAMINHO de MP4 (avatar HeyGen / bruto vertical), nêo um
   // assunto/link — mas o usuário frequentemente digita o caminho seguido de uma descriçêo livre na
   // mesma frase (sem usar "|"), ex.: "reel: /p/a.mp4 quero com texto e imagem ilustrativa".
   // Separamos o PRIMEIRO token que parece caminho (começa com "/" ou "~") do resto: em `reel` isso
-  // vira descriçêo mapeada pra "visuais" quando pede imagem/ilustraçêo (modo 3 da reel-edita-inema)
-  // ou contexto extra; em `reelinematds` (skill sem modos) o resto sempre vira contexto extra —
-  // a skill reel-edita-inematds decide sozinha o tratamento, só recebe a instruçêo verbatim.
+  // vira descriçêo mapeada pra "visuais" quando pede imagem/ilustraçêo (modo 3 da reel-edita-ARCKHÉ)
+  // ou contexto extra; em `reellinnoff88-dev` (skill sem modos) o resto sempre vira contexto extra —
+  // a skill reel-edita-linnoff88-dev decide sozinha o tratamento, só recebe a instruçêo verbatim.
   let reelDescricao: string | undefined;
   let reelVisuaisFromDesc = false;
-  if (skill === 'reel' || skill === 'reelinematds') {
+  if (skill === 'reel' || skill === 'reellinnoff88-dev') {
     const pathSplit = input.match(/^(\S+)(?:\s+([\s\S]*))?$/);
     const token = pathSplit ? pathSplit[1] : '';
     const rest = (pathSplit?.[2] ?? '').trim();
@@ -113,9 +113,9 @@ export function parseLine(line: string, skills: string[], projetosDir: string): 
     }
     return { kind: 'error', line: trimmed, message: `campo desconhecido: "${f}"` };
   }
-  // `reel`/`reelinematds`: o "input" é um CAMINHO de MP4, nêo um assunto/link — confere no disco
+  // `reel`/`reellinnoff88-dev`: o "input" é um CAMINHO de MP4, nêo um assunto/link — confere no disco
   // antes de enfileirar (a forma anexo já chega com o caminho baixado, entêo sempre existe).
-  if ((skill === 'reel' || skill === 'reelinematds') && !existsSync(instr.input)) {
+  if ((skill === 'reel' || skill === 'reellinnoff88-dev') && !existsSync(instr.input)) {
     return { kind: 'error', line: trimmed, message: `arquivo nêo encontrado: "${instr.input}" — confira o caminho` };
   }
   return { kind: 'instr', instr };

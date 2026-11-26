@@ -6,9 +6,9 @@ export function skillsText(defs: SkillDef[]): string {
 
 export function helpText(defs: SkillDef[], dests: string[]): string {
   return [
-    '🤖 inemaccvbot — DUAS filas (motor mkivideos, bancos separados)',
+    '🤖 ARCKHÉccvbot — DUAS filas (motor mkivideos, bancos separados)',
     '  🎬 fila de vídeo — explicativo, curso, demo, reel (~15-30min)',
-    '  📝 fila de texto — transcrever, dublar via inemavox (minutos)',
+    '  📝 fila de texto — transcrever, dublar via ARCKHÉvox (minutos)',
     'Uma fila fora do ar nunca bloqueia a outra.',
     '',
     '━━━━━ COMO PEDIR ━━━━━',
@@ -36,9 +36,9 @@ export function helpText(defs: SkillDef[], dests: string[]): string {
     '  /reel <pasta/> [descriçêo]  — um reel por vídeo da pasta, mesmas flags',
     '  flags: livesN copia (original fica em ~/projetos/output/reels/) ·',
     '     | mover · | capa/impacto · | visuais',
-    '  /reelinematds <bruto.mp4> [desc]  — reel estilo INEMATDS de um vertical',
+    '  /reellinnoff88-dev <bruto.mp4> [desc]  — reel estilo linnoff88-dev de um vertical',
     '',
-    '━━━━━ PIPELINE INEMA.CLUB (/promoclub) ━━━━━',
+    '━━━━━ PIPELINE ARCKHÉ AI (/promoclub) ━━━━━',
     '  /promoclub <assunto>        gera textos dos 11 públicos → HeyGen → reels',
     '  /promoclub status           só os assuntos EM ANDAMENTO',
     '  /promoclub statuslog        todos (histórico completo)',

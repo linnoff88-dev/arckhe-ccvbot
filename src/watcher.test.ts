@@ -6,8 +6,8 @@ import { tick, doneMessage, failMessage, formatDuration, applyReelDest, type Wat
 import { StateStore } from './state.js';
 import type { MkiJob } from './queue-client.js';
 
-const narrDir = join(tmpdir(), 'inemaccvbot-test-watcher-narracoes');
-const reelDir = join(tmpdir(), 'inemaccvbot-test-watcher-reel');
+const narrDir = join(tmpdir(), 'ARCKHÉccvbot-test-watcher-narracoes');
+const reelDir = join(tmpdir(), 'ARCKHÉccvbot-test-watcher-reel');
 beforeEach(() => {
   rmSync(narrDir, { recursive: true, force: true }); mkdirSync(narrDir, { recursive: true });
   rmSync(reelDir, { recursive: true, force: true }); mkdirSync(reelDir, { recursive: true });

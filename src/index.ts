@@ -71,7 +71,7 @@ if (botDeps.promo?.fase2) {
     heygen: botDeps.promo.heygen,
     notify: (chatId, text) => bot.api.sendMessage(chatId, text).then(() => {}),
     log,
-  }).catch((e) => log.error(`[inemaccvbot] resume fase 2 falhou: ${(e as Error).message}`));
+  }).catch((e) => log.error(`[ARCKHÉccvbot] resume fase 2 falhou: ${(e as Error).message}`));
 }
 
 function shutdown(): void {
@@ -84,11 +84,11 @@ function shutdown(): void {
 process.on('SIGTERM', shutdown);
 process.on('SIGINT', shutdown);
 process.on('unhandledRejection', (reason) => {
-  log.error(`[inemaccvbot] unhandledRejection: ${String(reason)}`);
+  log.error(`[ARCKHÉccvbot] unhandledRejection: ${String(reason)}`);
 });
 
-log.info('[inemaccvbot] iniciando (long polling)…');
+log.info('[ARCKHÉccvbot] iniciando (long polling)…');
 bot.start().catch((err) => {
-  log.error(`[inemaccvbot] falha ao iniciar o bot: ${(err as Error).message}`);
+  log.error(`[ARCKHÉccvbot] falha ao iniciar o bot: ${(err as Error).message}`);
   process.exit(1);
 });

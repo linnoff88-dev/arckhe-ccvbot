@@ -1,8 +1,8 @@
-# inemaccvbot Implementation Plan
+# ARCKHÉccvbot Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Bot Telegram fino (`@inemaccvbot`) que submete jobs de vídeo à fila `mkivideos`, informa fila/status, notifica conclusêo e entrega o vídeo no destino `yt-pub-livesN/imports/videos`.
+**Goal:** Bot Telegram fino (`@ARCKHÉccvbot`) que submete jobs de vídeo à fila `mkivideos`, informa fila/status, notifica conclusêo e entrega o vídeo no destino `yt-pub-livesN/imports/videos`.
 
 **Architecture:** Cliente fino do daemon `mkivideos` (systemd já rodando). Submit via CLI (`node ~/projetos/mkivideos/dist/cli.js` com `MKIVIDEOS_DB`), consulta via API JSON do dashboard (`http://localhost:3142/api/video-jobs?token=...`). Parser leve linha-a-linha com fallback `claude -p` (Opus). Watcher com poll de 60s + SQLite local mínimo para saber quais jobs notificar em qual chat.
 
@@ -10,14 +10,14 @@
 
 ## Global Constraints
 
-- Spec: `docs/superpowers/specs/2026-07-16-inemaccvbot-design.md` — em conflito, o spec vence.
+- Spec: `docs/superpowers/specs/2026-07-16-ARCKHÉccvbot-design.md` — em conflito, o spec vence.
 - **Nunca criar conteúdo fora de uma skill registrada** — instruçêo sem skill mapeável é recusada com explicaçêo.
 - Skills do lançamento: `explicativo`, `curso`, `demo` (mkivideos `skill: 'explicativo' | 'curso' | 'demo'`).
 - Acesso: só chat ids em `ALLOWED_CHAT_IDS`; mensagens de fora sêo ignoradas em silêncio (apenas log).
 - `.env` NUNCA commitado (`.gitignore` já cobre; conferir antes de todo commit).
 - Fallback de interpretaçêo: `claude --model opus -p` (esforço médio é o default da conta — nêo passar flag de esforço).
 - **Decisêo de implementaçêo (refina o spec):** o move para o destino é delegado ao mkivideos via `--pasta <dest>` (recurso nativo, comprovado no job #40: `result_path` cai dentro do `dest`). O bot cria o diretório destino no submit (`mkdir -p`) e o watcher confere/notifica. Se `result_path` nêo estiver no destino, notifica com o caminho real (fallback do spec).
-- Autor git: `inematds <inematds@gmail.com>` (já configurado no repo).
+- Autor git: `linnoff88-dev <linnoff88-dev@gmail.com>` (já configurado no repo).
 - Todo commit termina com `Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>`.
 
 ### Fatos do mkivideos (verificados em 2026-07-16)
@@ -44,7 +44,7 @@
 `package.json`:
 ```json
 {
-  "name": "inemaccvbot",
+  "name": "ARCKHÉccvbot",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -83,7 +83,7 @@ export default defineConfig({ test: { include: ['src/**/*.test.ts'] } });
 
 - [ ] **Step 2: Instalar dependências**
 
-Run: `cd /home/nmaldaner/projetos/inemaccvbot && npm i grammy better-sqlite3 dotenv && npm i -D typescript tsx vitest @types/node @types/better-sqlite3`
+Run: `cd /home/nmaldaner/projetos/ARCKHÉccvbot && npm i grammy better-sqlite3 dotenv && npm i -D typescript tsx vitest @types/node @types/better-sqlite3`
 Expected: `node_modules/` criado sem erro.
 
 - [ ] **Step 3: Criar .env.example e config/skills.json**
@@ -97,8 +97,8 @@ MKIVIDEOS_DB=/home/nmaldaner/projetos/mkivideos/mkivideos.db
 MKIVIDEOS_DASH=http://localhost:3142
 MKIVIDEOS_TOKEN=<token-do-dashboard-do-mkivideos>
 POLL_INTERVAL_SECONDS=60
-STATE_DB=/home/nmaldaner/projetos/inemaccvbot/state.db
-BRIEFINGS_DIR=/home/nmaldaner/projetos/inemaccvbot/briefings
+STATE_DB=/home/nmaldaner/projetos/ARCKHÉccvbot/state.db
+BRIEFINGS_DIR=/home/nmaldaner/projetos/ARCKHÉccvbot/briefings
 PROJETOS_DIR=/home/nmaldaner/projetos
 ```
 
@@ -114,8 +114,8 @@ PROJETOS_DIR=/home/nmaldaner/projetos
   {
     "command": "curso",
     "mkiSkill": "curso",
-    "description": "vídeo de curso INEMA a partir do link (skill videos-cursos-inema)",
-    "example": "curso: https://inematds.github.io/skillsx/ | modulo t1m1"
+    "description": "vídeo de curso ARCKHÉ a partir do link (skill videos-cursos-ARCKHÉ)",
+    "example": "curso: https://linnoff88-dev.github.io/arckhe-/ | modulo t1m1"
   },
   {
     "command": "demo",
@@ -158,8 +158,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     dashUrl: env.MKIVIDEOS_DASH ?? 'http://localhost:3142',
     dashToken: need('MKIVIDEOS_TOKEN'),
     pollIntervalMs: Number(env.POLL_INTERVAL_SECONDS ?? 60) * 1000,
-    stateDb: env.STATE_DB ?? '/home/nmaldaner/projetos/inemaccvbot/state.db',
-    briefingsDir: env.BRIEFINGS_DIR ?? '/home/nmaldaner/projetos/inemaccvbot/briefings',
+    stateDb: env.STATE_DB ?? '/home/nmaldaner/projetos/ARCKHÉccvbot/state.db',
+    briefingsDir: env.BRIEFINGS_DIR ?? '/home/nmaldaner/projetos/ARCKHÉccvbot/briefings',
     projetosDir: env.PROJETOS_DIR ?? '/home/nmaldaner/projetos',
   };
 }
@@ -172,7 +172,7 @@ Expected: build OK; vitest reporta "no test files found" com exit 0 (se exitar 1
 
 ```bash
 git add package.json package-lock.json tsconfig.json vitest.config.ts .env.example config/skills.json src/config.ts
-git commit -m "feat: scaffold do inemaccvbot (config, deps, registro de skills)
+git commit -m "feat: scaffold do ARCKHÉccvbot (config, deps, registro de skills)
 
 Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 ```
@@ -199,7 +199,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { resolveDest, listDests } from './dests.js';
 
-const base = join(tmpdir(), 'inemaccvbot-test-dests');
+const base = join(tmpdir(), 'ARCKHÉccvbot-test-dests');
 
 beforeAll(() => {
   rmSync(base, { recursive: true, force: true });
@@ -316,7 +316,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { parseLine, parseMessage } from './parser.js';
 
-const base = join(tmpdir(), 'inemaccvbot-test-parser');
+const base = join(tmpdir(), 'ARCKHÉccvbot-test-parser');
 const SKILLS = ['explicativo', 'curso', 'demo'];
 
 beforeAll(() => {
@@ -904,7 +904,7 @@ import { tmpdir } from 'node:os';
 import { buildInterpretPrompt, interpretFreeText, researchBriefing } from './interpret.js';
 import type { SkillDef } from './skills.js';
 
-const base = join(tmpdir(), 'inemaccvbot-test-interpret');
+const base = join(tmpdir(), 'ARCKHÉccvbot-test-interpret');
 const DEFS: SkillDef[] = [
   { command: 'explicativo', mkiSkill: 'explicativo', description: 'vídeo explicativo', example: 'explicativo: X' },
 ];
@@ -1313,7 +1313,7 @@ export function skillsText(defs: SkillDef[]): string {
 
 export function helpText(defs: SkillDef[], dests: string[]): string {
   return [
-    '🤖 inemaccvbot — fila de vídeos (mkivideos)',
+    '🤖 ARCKHÉccvbot — fila de vídeos (mkivideos)',
     '',
     'Mande instruções em texto — uma instruçêo por linha = um job:',
     '  <skill>: <assunto ou link> [| 9:16] [| pesquisa] [| livesN] [| modulo X] [| curso X]',
@@ -1490,7 +1490,7 @@ const stopWatcher = startWatcher(
 process.on('SIGTERM', () => { stopWatcher(); void bot.stop(); });
 process.on('SIGINT', () => { stopWatcher(); void bot.stop(); });
 
-console.log('[inemaccvbot] iniciando (long polling)…');
+console.log('[ARCKHÉccvbot] iniciando (long polling)…');
 void bot.start();
 ```
 
@@ -1513,26 +1513,26 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 ### Task 10: Deploy systemd + smoke test ponta a ponta + README
 
 **Files:**
-- Create: `.env` (a partir do `.env.example` — NêO commitar), `deploy/inemaccvbot.service`, `README.md`
+- Create: `.env` (a partir do `.env.example` — NêO commitar), `deploy/ARCKHÉccvbot.service`, `README.md`
 
 **Interfaces:**
 - Consumes: tudo. Produces: serviço rodando.
 
 - [ ] **Step 1: Criar `.env` real**
 
-Copiar `.env.example` → `.env`; preencher `TELEGRAM_BOT_TOKEN` (o usuário já forneceu o token na conversa — está no histórico; NêO colocar em nenhum arquivo commitado) e `ALLOWED_CHAT_IDS`. Para descobrir o chat id: rodar o bot em dev (`npm run dev`), mandar "oi" pro `@inemaccvbot` no Telegram e ler o id no log de acesso negado (`[acesso] ignorando chat nêo autorizado: <ID>`); colocar esse id no `.env` e reiniciar.
+Copiar `.env.example` → `.env`; preencher `TELEGRAM_BOT_TOKEN` (o usuário já forneceu o token na conversa — está no histórico; NêO colocar em nenhum arquivo commitado) e `ALLOWED_CHAT_IDS`. Para descobrir o chat id: rodar o bot em dev (`npm run dev`), mandar "oi" pro `@ARCKHÉccvbot` no Telegram e ler o id no log de acesso negado (`[acesso] ignorando chat nêo autorizado: <ID>`); colocar esse id no `.env` e reiniciar.
 
-- [ ] **Step 2: Criar `deploy/inemaccvbot.service`**
+- [ ] **Step 2: Criar `deploy/ARCKHÉccvbot.service`**
 
 ```ini
 [Unit]
-Description=inemaccvbot — bot Telegram da fila de vídeos (mkivideos)
+Description=ARCKHÉccvbot — bot Telegram da fila de vídeos (mkivideos)
 After=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=/home/nmaldaner/projetos/inemaccvbot
-ExecStart=/usr/bin/node /home/nmaldaner/projetos/inemaccvbot/dist/index.js
+WorkingDirectory=/home/nmaldaner/projetos/ARCKHÉccvbot
+ExecStart=/usr/bin/node /home/nmaldaner/projetos/ARCKHÉccvbot/dist/index.js
 Restart=on-failure
 RestartSec=10
 
@@ -1545,16 +1545,16 @@ WantedBy=default.target
 Run:
 ```bash
 mkdir -p ~/.config/systemd/user
-cp deploy/inemaccvbot.service ~/.config/systemd/user/
+cp deploy/ARCKHÉccvbot.service ~/.config/systemd/user/
 systemctl --user daemon-reload
-systemctl --user enable --now inemaccvbot
-systemctl --user status inemaccvbot --no-pager
+systemctl --user enable --now ARCKHÉccvbot
+systemctl --user status ARCKHÉccvbot --no-pager
 ```
 Expected: `active (running)`.
 
 - [ ] **Step 4: Smoke test ponta a ponta (manual, com o usuário)**
 
-Pedir ao usuário para mandar no `@inemaccvbot`:
+Pedir ao usuário para mandar no `@ARCKHÉccvbot`:
 1. `/help` → ajuda completa. `/skills` → 3 skills.
 2. `/fila` → estado da fila mkivideos real.
 3. `explicativo: O que é um bot de fila | 9:16 | lives3` → resposta `📥 #N na fila…`; conferir `mki.sh status N` mostra o job com `dest`.
@@ -1568,25 +1568,25 @@ Expected: todos os passos como descrito. Registrar qualquer desvio antes de dar 
 
 `README.md`:
 ```markdown
-# inemaccvbot
+# ARCKHÉccvbot
 
 Bot Telegram fino da fila de vídeos [mkivideos](../mkivideos). Recebe instruções
 (1 linha = 1 job), enfileira nas skills registradas (`explicativo`, `curso`, `demo`),
 notifica quando termina e move o vídeo para `yt-pub-livesN/imports/videos`.
 
-- Spec: `docs/superpowers/specs/2026-07-16-inemaccvbot-design.md`
-- Plano: `docs/superpowers/plans/2026-07-16-inemaccvbot.md`
+- Spec: `docs/superpowers/specs/2026-07-16-ARCKHÉccvbot-design.md`
+- Plano: `docs/superpowers/plans/2026-07-16-ARCKHÉccvbot.md`
 
 ## Rodar
 
     cp .env.example .env   # preencher token + chat ids
     npm i && npm run build
-    systemctl --user enable --now inemaccvbot   # ou: npm run dev
+    systemctl --user enable --now ARCKHÉccvbot   # ou: npm run dev
 
 ## Uso (no Telegram)
 
     explicativo: O que é RAG | 9:16 | lives3
-    curso: https://inematds.github.io/skillsx/ | modulo t1m1
+    curso: https://linnoff88-dev.github.io/arckhe-/ | modulo t1m1
     demo: https://app.exemplo.com | lives7
 
 Comandos: `/fila`, `/status [id]`, `/cancelar <id>`, `/enviar <id>`, `/skills`, `/help`.
@@ -1601,7 +1601,7 @@ A skill precisa existir na fila mkivideos.
 - [ ] **Step 6: Commit final**
 
 ```bash
-git add deploy/inemaccvbot.service README.md
+git add deploy/ARCKHÉccvbot.service README.md
 git status   # conferir que .env NêO aparece
 git commit -m "feat: deploy systemd (user unit) + README
 

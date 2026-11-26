@@ -1,4 +1,4 @@
-ï»¿# inemaccvbot
+ï»¿# ARCKHÉccvbot
 
 <div align="center">
   <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
@@ -6,17 +6,17 @@
 </div>
 
 
-Bot Telegram (`@inemaccvbot`) que serve de **cliente fino** da fila de vêÂ­deos
+Bot Telegram (`@ARCKHÉccvbot`) que serve de **cliente fino** da fila de vêÂ­deos
 [mkivideos](../mkivideos). Recebe instruêÂ§êÂµes em texto (uma por linha = um job), traduz para
 comandos da fila, acompanha o andamento e avisa quando cada vêÂ­deo fica pronto.
 
-- Spec: [`docs/superpowers/specs/2026-07-16-inemaccvbot-design.md`](docs/superpowers/specs/2026-07-16-inemaccvbot-design.md)
-- Plano: `docs/superpowers/plans/2026-07-16-inemaccvbot.md`
-- Guia publicado (landing + passo a passo): https://inematds.github.io/inemaccvbot/guia/
+- Spec: [`docs/superpowers/specs/2026-07-16-ARCKHÉccvbot-design.md`](docs/superpowers/specs/2026-07-16-ARCKHÉccvbot-design.md)
+- Plano: `docs/superpowers/plans/2026-07-16-ARCKHÉccvbot.md`
+- Guia publicado (landing + passo a passo): https://linnoff88-dev.github.io/arckhe-/guia/
 
 ## 1. O que êÂ© / o que nêÂ£o êÂ©
 
-O inemaccvbot **nêÂ£o renderiza vêÂ­deo nenhum**. Ele nêÂ£o tem motor de fila prêÂ³prio, nêÂ£o sabe
+O ARCKHÉccvbot **nêÂ£o renderiza vêÂ­deo nenhum**. Ele nêÂ£o tem motor de fila prêÂ³prio, nêÂ£o sabe
 gerar roteiro, imagem ou narraêÂ§êÂ£o ê¢â¬â tudo isso êÂ© feito pelo daemon **mkivideos**, que roda como
 serviêÂ§o systemd separado e êÂ© o dono de verdade da fila (`video_jobs`), do worker e do render.
 
@@ -38,9 +38,9 @@ texto livre.
 |---|---|
 | **Node** | testado com Node 24 (`v24.13.0` no ambiente de desenvolvimento); `tsconfig.json` compila para `ES2022`/`NodeNext`, entêÂ£o qualquer Node ê¢â°Â¥ 20 (LTS ativo) deve funcionar. O guia publicado recomenda Node 20+. |
 | **npm** | instala as dependêÂªncias e roda os scripts do `package.json`. |
-| **DUAS instêÂ¢ncias do daemon mkivideos rodando** ê¢â¬â `mkivideos.service` (`systemctl --user status mkivideos`, fila de vêÂ­deo: `explicativo`/`curso`/`demo`, dashboard `:3142`) **e** `mkitexto.service` (`systemctl --user status mkitexto`, fila de texto: `transcrever`/`dublar` via inemavox, dashboard `:3143`) | sêÂ£o o motor das duas filas e donos do render/download. O bot faz `ping()` (`GET /api/stats` de cada dashboard) SEPARADAMENTE por fila antes de aceitar uma instruêÂ§êÂ£o ê¢â¬â se sêÂ³ uma das duas estiver fora do ar, o bot **recusa apenas as instruêÂ§êÂµes dessa fila** e segue aceitando normalmente as da outra. RepositêÂ³rio: [`~/projetos/mkivideos`](../mkivideos) (mesmo binêÂ¡rio pras duas instêÂ¢ncias, sêÂ³ o `MKIVIDEOS_DB`/dashboard mudam ê¢â¬â ver seêÂ§êÂ£o 8 "Instalar o `mkitexto.service`" abaixo). |
-| **CLI `claude`** | usado em dois pontos: (1) o bot chama `claude --model opus -p <prompt>` para interpretar texto livre que nêÂ£o bate no parser leve (`src/interpret.ts`); (2) o prêÂ³prio agente de render do mkivideos roda como uma sessêÂ£o `claude -p` ê¢â¬â êÂ© essa sessêÂ£o, sem `--allowedTools`, que dêÂ¡ ao vêÂ­deo acesso êÂ  web quando a flag `pesquisa` êÂ© usada, e que baixa/transcreve via inemavox para `transcrever`/`dublar`. Sem o `claude` no PATH, nada disso funciona. |
-| **Skills instaladas** ê¢â¬â vêÂ­deo: `video-explicativo`, `videos-cursos-inema`, `video-demonstrativo`; texto: os scripts do **inemavox** (`~/projetos/inemavox`, download + Whisper local + dublagem) | o bot sêÂ³ **nomeia** essas skills nos comandos que manda pro mkivideos/mkitexto (`config/skills.json`, campo `queue` decide qual fila); quem precisa têÂª-las instaladas e utilizêÂ¡veis êÂ© o agente de render, nêÂ£o o bot. |
+| **DUAS instêÂ¢ncias do daemon mkivideos rodando** ê¢â¬â `mkivideos.service` (`systemctl --user status mkivideos`, fila de vêÂ­deo: `explicativo`/`curso`/`demo`, dashboard `:3142`) **e** `mkitexto.service` (`systemctl --user status mkitexto`, fila de texto: `transcrever`/`dublar` via ARCKHÉvox, dashboard `:3143`) | sêÂ£o o motor das duas filas e donos do render/download. O bot faz `ping()` (`GET /api/stats` de cada dashboard) SEPARADAMENTE por fila antes de aceitar uma instruêÂ§êÂ£o ê¢â¬â se sêÂ³ uma das duas estiver fora do ar, o bot **recusa apenas as instruêÂ§êÂµes dessa fila** e segue aceitando normalmente as da outra. RepositêÂ³rio: [`~/projetos/mkivideos`](../mkivideos) (mesmo binêÂ¡rio pras duas instêÂ¢ncias, sêÂ³ o `MKIVIDEOS_DB`/dashboard mudam ê¢â¬â ver seêÂ§êÂ£o 8 "Instalar o `mkitexto.service`" abaixo). |
+| **CLI `claude`** | usado em dois pontos: (1) o bot chama `claude --model opus -p <prompt>` para interpretar texto livre que nêÂ£o bate no parser leve (`src/interpret.ts`); (2) o prêÂ³prio agente de render do mkivideos roda como uma sessêÂ£o `claude -p` ê¢â¬â êÂ© essa sessêÂ£o, sem `--allowedTools`, que dêÂ¡ ao vêÂ­deo acesso êÂ  web quando a flag `pesquisa` êÂ© usada, e que baixa/transcreve via ARCKHÉvox para `transcrever`/`dublar`. Sem o `claude` no PATH, nada disso funciona. |
+| **Skills instaladas** ê¢â¬â vêÂ­deo: `video-explicativo`, `videos-cursos-ARCKHÉ`, `video-demonstrativo`; texto: os scripts do **ARCKHÉvox** (`~/projetos/ARCKHÉvox`, download + Whisper local + dublagem) | o bot sêÂ³ **nomeia** essas skills nos comandos que manda pro mkivideos/mkitexto (`config/skills.json`, campo `queue` decide qual fila); quem precisa têÂª-las instaladas e utilizêÂ¡veis êÂ© o agente de render, nêÂ£o o bot. |
 | **Token de bot do Telegram** (`@BotFather`) + **seu chat id** | credenciais de acesso ê¢â¬â ver seêÂ§êÂ£o de instalaêÂ§êÂ£o para como obter cada um. |
 | **Pastas `yt-pub-lives<N>`** | sêÂ³ sêÂ£o necessêÂ¡rias se vocêÂª usar o campo `livesN` (destino) numa instruêÂ§êÂ£o. Sem elas, o vêÂ­deo fica no output padrêÂ£o da skill mesmo. |
 | **`better-sqlite3`, `dotenv`, `grammy`** (deps de produêÂ§êÂ£o) | `grammy` êÂ© o client de Telegram (long-polling); `dotenv` carrega o `.env`; `better-sqlite3` guarda o estado local (`job id ê¢â â chat id/flags`) num `state.db` ê¢â¬â êÂ© um binêÂ¡rio nativo, entêÂ£o `npm i` compila um addon C++ para a sua plataforma (precisa de toolchain de build; em geral jêÂ¡ vem pronto via prebuilt binary do pacote). |
@@ -48,8 +48,8 @@ texto livre.
 ## 3. InstalaêÂ§êÂ£o passo a passo
 
 ```bash
-git clone <url-do-repo> inemaccvbot
-cd inemaccvbot
+git clone <url-do-repo> ARCKHÉccvbot
+cd ARCKHÉccvbot
 npm i
 cp .env.example .env
 ```
@@ -94,9 +94,9 @@ npm run dev        # tsx src/index.ts
 
 ```bash
 mkdir -p ~/.config/systemd/user
-cp deploy/inemaccvbot.service ~/.config/systemd/user/
+cp deploy/ARCKHÉccvbot.service ~/.config/systemd/user/
 systemctl --user daemon-reload
-systemctl --user enable --now inemaccvbot
+systemctl --user enable --now ARCKHÉccvbot
 ```
 
 Ver a seêÂ§êÂ£o 4 (**OperaêÂ§êÂ£o do serviêÂ§o**) para o que cada comando faz, como deixar o bot
@@ -110,7 +110,7 @@ citada acima) e uma segunda instêÂ¢ncia, **`mkitexto.service`**, dedicada �
 `dublar` (minutos, contra ~15min de um render ê¢â¬â por isso sêÂ£o filas separadas, ver seêÂ§êÂ£o "Duas
 filas" do spec). O unit file e o passo a passo de instalaêÂ§êÂ£o de `mkitexto.service` vivem no
 repositêÂ³rio do prêÂ³prio daemon, [`~/projetos/mkivideos`](../mkivideos) (fora do escopo deste repo
-ê¢â¬â o `inemaccvbot` sêÂ³ êÂ© CLIENTE das duas filas, nunca dono delas). Depois de instalado e ativo
+ê¢â¬â o `ARCKHÉccvbot` sêÂ³ êÂ© CLIENTE das duas filas, nunca dono delas). Depois de instalado e ativo
 (`systemctl --user status mkitexto`), o bot jêÂ¡ enxerga a segunda fila automaticamente via
 `MKITEXTO_DB`/`MKITEXTO_DASH` no `.env` (defaults jêÂ¡ apontam pro banco/porta certos ê¢â¬â ver seêÂ§êÂ£o 5).
 Sem `mkitexto.service` no ar, o bot continua funcionando normalmente para a fila de vêÂ­deo; sêÂ³ as
@@ -118,8 +118,8 @@ instruêÂ§êÂµes `transcrever:`/`dublar:` ficam recusadas com "fila indi
 
 ## 4. OperaêÂ§êÂ£o do serviêÂ§o (systemd --user)
 
-O `deploy/inemaccvbot.service` roda `node ~/projetos/inemaccvbot/dist/index.js`
-(`ExecStart=/usr/bin/node %h/projetos/inemaccvbot/dist/index.js`), com `WorkingDirectory` no
+O `deploy/ARCKHÉccvbot.service` roda `node ~/projetos/ARCKHÉccvbot/dist/index.js`
+(`ExecStart=/usr/bin/node %h/projetos/ARCKHÉccvbot/dist/index.js`), com `WorkingDirectory` no
 repo e um `PATH` explêÂ­cito ê¢â¬â necessêÂ¡rio porque uma unit de usuêÂ¡rio do systemd **nêÂ£o herda o
 PATH do seu shell**, e o bot chama `claude` e `node` via shell-out (`execFile`).
 
@@ -127,15 +127,15 @@ PATH do seu shell**, e o bot chama `claude` e `node` via shell-out (`execFile`).
 
 ```bash
 mkdir -p ~/.config/systemd/user
-cp deploy/inemaccvbot.service ~/.config/systemd/user/
+cp deploy/ARCKHÉccvbot.service ~/.config/systemd/user/
 systemctl --user daemon-reload
-systemctl --user enable --now inemaccvbot
+systemctl --user enable --now ARCKHÉccvbot
 loginctl enable-linger $USER
 ```
 
 - `daemon-reload` ê¢â¬â recarrega as units do systemd de usuêÂ¡rio depois de copiar/editar o arquivo.
 - `enable` ê¢â¬â êÂ© o que faz o bot **subir sozinho** em todo boot/login (registra a unit em
-  `WantedBy=default.target`, presente no `deploy/inemaccvbot.service`). `--now` jêÂ¡ inicia o
+  `WantedBy=default.target`, presente no `deploy/ARCKHÉccvbot.service`). `--now` jêÂ¡ inicia o
   processo imediatamente, sem esperar o prêÂ³ximo boot.
 - `Restart=on-failure` + `RestartSec=10` (jêÂ¡ no unit) ê¢â¬â êÂ© o que faz o bot **voltar sozinho** se
   o processo morrer (exceêÂ§êÂ£o nêÂ£o tratada, `node` crashou etc.): o systemd tenta de novo 10s
@@ -151,32 +151,32 @@ loginctl enable-linger $USER
 Conferir que estêÂ¡ ativo:
 
 ```bash
-systemctl --user status inemaccvbot
+systemctl --user status ARCKHÉccvbot
 ```
 
 ### Dia a dia: reiniciar, parar, depurar
 
 ```bash
-systemctl --user restart inemaccvbot   # reinicia
-systemctl --user stop inemaccvbot      # para
-systemctl --user start inemaccvbot     # inicia de novo (sem reiniciar boot/enable)
-systemctl --user disable --now inemaccvbot   # para de subir sozinho E para agora
+systemctl --user restart ARCKHÉccvbot   # reinicia
+systemctl --user stop ARCKHÉccvbot      # para
+systemctl --user start ARCKHÉccvbot     # inicia de novo (sem reiniciar boot/enable)
+systemctl --user disable --now ARCKHÉccvbot   # para de subir sozinho E para agora
 ```
 
 - **Depois de mudar cêÂ³digo-fonte**, o restart sozinho nêÂ£o basta ê¢â¬â o serviêÂ§o roda `dist/`, nêÂ£o
-  `src/`: rode `npm run build && systemctl --user restart inemaccvbot`.
-- **Depois de mudar sêÂ³ o `.env`**, um `systemctl --user restart inemaccvbot` jêÂ¡ êÂ© suficiente
+  `src/`: rode `npm run build && systemctl --user restart ARCKHÉccvbot`.
+- **Depois de mudar sêÂ³ o `.env`**, um `systemctl --user restart ARCKHÉccvbot` jêÂ¡ êÂ© suficiente
   (o `.env` êÂ© lido no boot do processo, via `loadConfig`/`dotenv/config`, nêÂ£o precisa rebuild).
 - Logs ao vivo:
 
   ```bash
-  journalctl --user -u inemaccvbot -f      # log do systemd (stdout/stderr)
-  tail -f inemaccvbot.log                   # arquivo de log prêÂ³prio do bot (LOG_FILE), com rotaêÂ§êÂ£o (ver seêÂ§êÂ£o 5)
+  journalctl --user -u ARCKHÉccvbot -f      # log do systemd (stdout/stderr)
+  tail -f ARCKHÉccvbot.log                   # arquivo de log prêÂ³prio do bot (LOG_FILE), com rotaêÂ§êÂ£o (ver seêÂ§êÂ£o 5)
   ```
 
 ### Se o serviêÂ§o nêÂ£o sobe
 
-O erro aparece no `journalctl --user -u inemaccvbot -f`. As causas mais comuns:
+O erro aparece no `journalctl --user -u ARCKHÉccvbot -f`. As causas mais comuns:
 
 - **VariêÂ¡vel obrigatêÂ³ria faltando no `.env`** ê¢â¬â `loadConfig` (`src/config.ts`) lanêÂ§a
   `variêÂ¡vel obrigatêÂ³ria ausente no .env: <NOME>` explicitamente, entêÂ£o o motivo costuma estar
@@ -201,10 +201,10 @@ Todas as variêÂ¡veis abaixo sêÂ£o lidas em `src/config.ts` (`loadConfi
 | `MKITEXTO_DASH` | nêÂ£o | `http://localhost:3143` | URL base do dashboard/API da **fila de texto**. |
 | `MKIVIDEOS_TOKEN` | **sim** | ê¢â¬â (sem default no cêÂ³digo, de propêÂ³sito) | token de autenticaêÂ§êÂ£o da API dos dois dashboards (mesmo token pras duas filas). O cêÂ³digo comenta explicitamente que essa credencial **vive sêÂ³ no `.env`**, nunca em cêÂ³digo-fonte. |
 | `POLL_INTERVAL_SECONDS` | nêÂ£o | `60` | intervalo (em segundos) do watcher que pergunta ao mkivideos o status dos jobs em andamento. |
-| `STATE_DB` | nêÂ£o | `/home/nmaldaner/projetos/inemaccvbot/state.db` | SQLite local prêÂ³prio do bot: mapeia `job id ê¢â â chat id + destino + flags (pesquisa/narraêÂ§êÂ£o)`. êâ° o que permite retomar o watcher depois de um restart. |
+| `STATE_DB` | nêÂ£o | `/home/nmaldaner/projetos/ARCKHÉccvbot/state.db` | SQLite local prêÂ³prio do bot: mapeia `job id ê¢â â chat id + destino + flags (pesquisa/narraêÂ§êÂ£o)`. êâ° o que permite retomar o watcher depois de um restart. |
 | `PROJETOS_DIR` | nêÂ£o | `/home/nmaldaner/projetos` | raiz onde o bot procura as pastas `yt-pub-lives<N>` para resolver o campo `livesN`. |
-| `NARRACOES_DIR` | nêÂ£o | `/home/nmaldaner/projetos/inemaccvbot/narracoes` | pasta onde o bot grava o caminho que pede ao agente de render para salvar a narraêÂ§êÂ£o em texto (flag `narracao`/`texto`). **NêÂ£o pode conter espaêÂ§o** ê¢â¬â se contiver, o submit falha com erro explêÂ­cito em vez de gerar um job corrompido. |
-| `LOG_FILE` | nêÂ£o | `/home/nmaldaner/projetos/inemaccvbot/inemaccvbot.log` | arquivo de log prêÂ³prio do bot (alêÂ©m de stdout/stderr). |
+| `NARRACOES_DIR` | nêÂ£o | `/home/nmaldaner/projetos/ARCKHÉccvbot/narracoes` | pasta onde o bot grava o caminho que pede ao agente de render para salvar a narraêÂ§êÂ£o em texto (flag `narracao`/`texto`). **NêÂ£o pode conter espaêÂ§o** ê¢â¬â se contiver, o submit falha com erro explêÂ­cito em vez de gerar um job corrompido. |
+| `LOG_FILE` | nêÂ£o | `/home/nmaldaner/projetos/ARCKHÉccvbot/ARCKHÉccvbot.log` | arquivo de log prêÂ³prio do bot (alêÂ©m de stdout/stderr). |
 | `LOG_MAX_BYTES` | nêÂ£o | `5000000` | tamanho mêÂ¡ximo do `LOG_FILE` antes de rotacionar; mantêÂ©m exatamente **um** backup (`<arquivo>.1`), nunca mais que isso. |
 
 ## 6. Como usar
@@ -236,7 +236,7 @@ Campos aceitos (`src/parser.ts`):
 | `curso <valor>` | ê¢â¬â | rêÂ³tulo de curso, mesma regra de "sem espaêÂ§o". Ex.: `curso skillsx`. |
 | `lives<N>` | ê¢â¬â | destino em `~/projetos/yt-pub-lives<N>/imports/videos/`. SêÂ³ aceito se a pasta `yt-pub-lives<N>` existir; senêÂ£o a instruêÂ§êÂ£o êÂ© recusada listando os destinos vêÂ¡lidos encontrados. Para todo comando **exceto `reel`**, isso MOVE o vêÂ­deo pronto (`--pasta` passado ao mkivideos). Para `reel`, ver seêÂ§êÂ£o "reel: avatar ê¢â â vêÂ­deo" abaixo ê¢â¬â êÂ© CêâPIA por default. |
 | `mover` | ê¢â¬â | sêÂ³ tem efeito na skill `reel`: troca o default de CêâPIA para MOVER o resultado pro destino `lives<N>`. Ignorado por qualquer outra skill. |
-| `visuais` | ê¢â¬â | sêÂ³ tem efeito na skill `reel`: usa o Modo 3 (visuais) da skill `reel-edita-inema` em vez do explicador (Modo 2, default). |
+| `visuais` | ê¢â¬â | sêÂ³ tem efeito na skill `reel`: usa o Modo 3 (visuais) da skill `reel-edita-ARCKHÉ` em vez do explicador (Modo 2, default). |
 
 Qualquer campo que nêÂ£o bata em nenhuma dessas formas ê¢â â a linha inteira êÂ© **recusada** com
 `campo desconhecido: "<texto>"`.
@@ -247,15 +247,15 @@ Qualquer campo que nêÂ£o bata em nenhuma dessas formas ê¢â â a l
 explicativo: O que êÂ© RAG | 9:16 | lives3
 explicativo: ComputaêÂ§êÂ£o quêÂ¢ntica | pesquisa | lives2
 explicativo: O que êÂ© RAG | narracao
-curso: https://inematds.github.io/skillsx/ | modulo t1m1
-curso: https://inematds.github.io/skillsx/ | curso skillsx | modulo t1m1
+curso: https://linnoff88-dev.github.io/arckhe-/ | modulo t1m1
+curso: https://linnoff88-dev.github.io/arckhe-/ | curso skillsx | modulo t1m1
 demo: https://app.exemplo.com | lives7
 reel: /home/nmaldaner/projetos/output/avatar/avatar.mp4 | lives3
 reel: /home/nmaldaner/projetos/output/avatar/avatar.mp4 | lives3 | mover
 reel: /home/nmaldaner/projetos/output/avatar/avatar.mp4 | visuais
 ```
 
-### `reel`: avatar ê¢â â vêÂ­deo 9:16 empilhado (skill `reel-edita-inema`)
+### `reel`: avatar ê¢â â vêÂ­deo 9:16 empilhado (skill `reel-edita-ARCKHÉ`)
 
 O `input` do comando `reel` **nêÂ£o êÂ© um assunto/link ê¢â¬â êÂ© o caminho de um MP4 de avatar HeyGen**.
 Duas formas de mandar esse avatar:
@@ -267,7 +267,7 @@ Duas formas de mandar esse avatar:
   `assunto:`) ou `reel | lives3 | mover` ê¢â¬â o caminho baixado vira o input automaticamente.
 
 **CêÂ³pia por default, move sêÂ³ com `mover`** ê¢â¬â diferente de toda outra skill do bot (que sempre
-MOVE via `--pasta`). A skill `reel-edita-inema` escreve o resultado em
+MOVE via `--pasta`). A skill `reel-edita-ARCKHÉ` escreve o resultado em
 `~/projetos/output/<slug>/`; se um destino `lives<N>` foi pedido, êÂ© o **watcher do bot** (nêÂ£o o
 CLI do mkivideos) quem copia (default, mantêÂ©m o original) ou move (com `| mover`) o arquivo pra
 lêÂ¡ depois do job terminar `done`. Sem destino nenhum, o reel fica sêÂ³ em `~/projetos/output/`. A
@@ -338,9 +338,9 @@ Telegram ê¢â â parser.ts ê¢â â queue-client.ts (mkivideos 
 5. Um restart do bot nêÂ£o perde nada: o watcher retoma do que estêÂ¡ pendente no `STATE_DB` ê¢â¬â nêÂ£o
    hêÂ¡ estado em memêÂ³ria.
 
-### 7.1. Skills `reel`/`reelinematds`: o watcher COPIA, nêÂ£o êÂ© o `--pasta` do mkivideos
+### 7.1. Skills `reel`/`reellinnoff88-dev`: o watcher COPIA, nêÂ£o êÂ© o `--pasta` do mkivideos
 
-Diferente das outras skills, `reel`/`reelinematds` **nunca recebem `--pasta`** no comando
+Diferente das outras skills, `reel`/`reellinnoff88-dev` **nunca recebem `--pasta`** no comando
 `mkivideos add` (`src/skills.ts`) ê¢â¬â quem move/copia o arquivo pro destino (`livesN`) êÂ© o
 **prêÂ³prio watcher** (`applyReelDest` em `watcher.ts`), a partir do `result_path` que o
 mkivideos gravou no job:
@@ -376,7 +376,7 @@ O registro de skills êÂ© plugêÂ¡vel via `config/skills.json`, sem muda
 }
 ```
 
-Depois de editar, reinicie o bot (`systemctl --user restart inemaccvbot` ou `npm run dev`/
+Depois de editar, reinicie o bot (`systemctl --user restart ARCKHÉccvbot` ou `npm run dev`/
 `npm run start`).
 
 **AtenêÂ§êÂ£o**: o campo `mkiSkill` precisa ser um valor que o **mkivideos** jêÂ¡ reconhece. Hoje o
@@ -424,10 +424,10 @@ Os testes ficam junto do cêÂ³digo-fonte em `src/*.test.ts` (um arquivo de t
 
 Mapa da documentaêÂ§êÂ£o:
 
-- Spec: [`docs/superpowers/specs/2026-07-16-inemaccvbot-design.md`](docs/superpowers/specs/2026-07-16-inemaccvbot-design.md)
-- Plano: `docs/superpowers/plans/2026-07-16-inemaccvbot.md`
+- Spec: [`docs/superpowers/specs/2026-07-16-ARCKHÉccvbot-design.md`](docs/superpowers/specs/2026-07-16-ARCKHÉccvbot-design.md)
+- Plano: `docs/superpowers/plans/2026-07-16-ARCKHÉccvbot.md`
 - Backlog v2 (itens adiados, nêÂ£o bugs): [`docs/V2-BACKLOG.md`](docs/V2-BACKLOG.md)
-- Guia publicado (landing + passo a passo, GitHub Pages): https://inematds.github.io/inemaccvbot/guia/
+- Guia publicado (landing + passo a passo, GitHub Pages): https://linnoff88-dev.github.io/arckhe-/guia/
 
 ## 11. SeguranêÂ§a
 

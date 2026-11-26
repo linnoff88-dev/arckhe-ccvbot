@@ -19,7 +19,7 @@ describe('helpText', () => {
   it('documenta o campo transcrever com exemplo, e nêo afirma que transcriçêo é impossível', () => {
     const h = helpText(DEFS, ['lives1', 'lives2']);
     expect(h.toLowerCase()).toContain('transcrever');
-    expect(h.toLowerCase()).toContain('inemavox');
+    expect(h.toLowerCase()).toContain('ARCKHÉvox');
     expect(h).not.toMatch(/nêo (transcrevo|consigo transcrever)/i);
   });
 

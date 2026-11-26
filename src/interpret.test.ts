@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { buildInterpretPrompt, interpretFreeText } from './interpret.js';
 import type { SkillDef } from './skills.js';
 
-const base = join(tmpdir(), 'inemaccvbot-test-interpret');
+const base = join(tmpdir(), 'ARCKHÉccvbot-test-interpret');
 const DEFS: SkillDef[] = [
   { command: 'explicativo', mkiSkill: 'explicativo', queue: 'video', description: 'vídeo explicativo', example: 'explicativo: X' },
 ];

@@ -12,12 +12,12 @@ const base: Instruction = { skill: 'explicativo', input: 'O que é RAG', vertica
 describe('loadSkills', () => {
   it('carrega o registro do config/skills.json, com queue em cada entrada', () => {
     const defs = loadSkills();
-    expect(skillCommands(defs)).toEqual(['explicativo', 'curso', 'demo', 'reel', 'reelinematds']);
+    expect(skillCommands(defs)).toEqual(['explicativo', 'curso', 'demo', 'reel', 'reellinnoff88-dev']);
     for (const d of defs) expect(['video', 'texto']).toContain(d.queue);
   });
 
   // `transcrever`/`dublar` saíram daqui em 2026-07-30: migraram para o
-  // `inemaccbot` (etapa 2 do cutover) e o `mkitexto.service`, que era quem as
+  // `ARCKHÉccbot` (etapa 2 do cutover) e o `mkitexto.service`, que era quem as
   // executava, foi parado e desabilitado. Deixá-las no registro faria este bot
   // aceitar um pedido que ninguém mais executa — o job ficaria pendurado numa
   // fila morta, sem erro e sem resposta.

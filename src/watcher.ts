@@ -145,11 +145,11 @@ export async function tick(deps: WatcherDeps): Promise<void> {
       if (!job || job.status === t.lastStatus) continue;
 
       const narrationAvailable = job.status === 'done' && t.narracaoPath ? existsSync(t.narracaoPath) : undefined;
-      // `reel`/`reelinematds` nunca usam `--pasta` (skills.ts) — se um destino foi pedido, é O
+      // `reel`/`reellinnoff88-dev` nunca usam `--pasta` (skills.ts) — se um destino foi pedido, é O
       // WATCHER quem copia (default) ou move (`mover`) o resultado, só quando o job efetivamente
       // terminou 'done'.
       let reelOutcome: ReelDestOutcome | undefined;
-      if (job.status === 'done' && (job.skill === 'reel' || job.skill === 'reelinematds') && t.dest) {
+      if (job.status === 'done' && (job.skill === 'reel' || job.skill === 'reellinnoff88-dev') && t.dest) {
         reelOutcome = job.result_path
           ? applyReelDest(job.result_path, t.dest, t.mover)
           : { mode: t.mover ? 'move' : 'copy', ok: false, error: 'job sem result_path' };

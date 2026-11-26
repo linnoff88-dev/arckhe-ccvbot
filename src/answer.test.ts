@@ -7,7 +7,7 @@ import { StateStore } from './state.js';
 import type { QueueClient } from './queue-client.js';
 import type { SkillDef } from './skills.js';
 
-const base = join(tmpdir(), 'inemaccvbot-test-answer');
+const base = join(tmpdir(), 'ARCKHÉccvbot-test-answer');
 const logFile = join(base, 'bot.log');
 const DEFS: SkillDef[] = [
   { command: 'explicativo', mkiSkill: 'explicativo', queue: 'video', description: 'vídeo explicativo', example: 'explicativo: X' },
