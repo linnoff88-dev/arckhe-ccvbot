@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-/** 'lives3' → <projetosDir>/yt-pub-lives3/imports/videos (null se a pasta do projeto não existir). */
+/** 'lives3' → <projetosDir>/yt-pub-lives3/imports/videos (null se a pasta do projeto nêo existir). */
 export function resolveDest(token: string, projetosDir: string): string | null {
   const m = token.trim().toLowerCase().match(/^lives(\d+)$/);
   if (!m) return null;

@@ -1,4 +1,4 @@
-# /promoclub — inemaccvbot como fonte de instrução do pipeline inemaclubpromover
+# /promoclub — inemaccvbot como fonte de instruçêo do pipeline inemaclubpromover
 
 Aprovado pelo usuário em 2026-07-18. Objetivo: disparar e acompanhar pelo Telegram
 o pipeline texto → HeyGen → reel → lives (projeto `inemaclubpromover`), deixando

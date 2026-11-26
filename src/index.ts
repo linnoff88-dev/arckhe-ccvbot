@@ -24,7 +24,7 @@ const botDeps: BotDeps = {
 };
 const bot = createBot(cfg, botDeps);
 
-// Telegram limita mensagens a 4096 chars — abaixo de ~3500 manda como texto, senão como documento.
+// Telegram limita mensagens a 4096 chars — abaixo de ~3500 manda como texto, senêo como documento.
 const NARRATION_INLINE_MAX_CHARS = 3500;
 
 const stopWatcher = startWatcher(
@@ -60,9 +60,9 @@ const stopPromoWatcher = startPromoWatcher(
   cfg.promoPollMs,
 );
 
-// Retomada pós-restart: se o bot reiniciou no meio de uma fase 2, os públicos ficaram órfãos em
+// Retomada pós-restart: se o bot reiniciou no meio de uma fase 2, os públicos ficaram órfêos em
 // aguardando-render (o `claude --chrome -p` era filho do bot e morreu). Re-dispara só os que ainda
-// não estão no HeyGen. Fora do caminho crítico do boot (void), serial pela fila do :99.
+// nêo estêo no HeyGen. Fora do caminho crítico do boot (void), serial pela fila do :99.
 if (botDeps.promo?.fase2) {
   const fase2 = botDeps.promo.fase2;
   void resumePendingFase2({

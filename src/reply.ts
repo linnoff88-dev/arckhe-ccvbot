@@ -2,7 +2,7 @@ import type { Context } from 'grammy';
 
 /** Telegram rejeita qualquer mensagem acima de 4096 chars (UTF-16 code units) com
  * "400: Bad Request: message is too long". `limit` fica um pouco abaixo disso de propósito —
- * Telegram conta entidades/formatação além do texto puro, e isso dá margem sem complicar a conta.
+ * Telegram conta entidades/formataçêo além do texto puro, e isso dá margem sem complicar a conta.
  *
  * Estratégia de corte, em ordem de preferência (nunca perde caracteres, nunca gera chunk vazio):
  *   1. quebra em fronteira de parágrafo/linha (`\n`);
@@ -32,11 +32,11 @@ export function splitForTelegram(text: string, limit = 4000): string[] {
         continue;
       }
 
-      // A linha inteira não cabe no chunk atual — fecha o que tem e tenta a linha sozinha num
+      // A linha inteira nêo cabe no chunk atual — fecha o que tem e tenta a linha sozinha num
       // chunk novo.
       if (current.length > 0) { flush(); continue; }
 
-      // Chunk vazio e a linha ainda não cabe: quebra por espaço.
+      // Chunk vazio e a linha ainda nêo cabe: quebra por espaço.
       if (piece.length <= limit) { current = piece; piece = ''; continue; }
 
       const spaceIdx = piece.lastIndexOf(' ', limit);

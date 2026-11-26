@@ -25,12 +25,12 @@ function rotateIfNeeded(file: string, maxBytes: number): void {
   try {
     renameSync(file, `${file}.1`);
   } catch {
-    // se o rename falhar (ex.: permissão), segue tentando anexar no arquivo atual
+    // se o rename falhar (ex.: permissêo), segue tentando anexar no arquivo atual
   }
 }
 
-/** Logger que escreve em `file` (com rotação) e ainda em stdout/stderr (journalctl continua funcionando).
- * Nunca lança — se o log em disco falhar (disco cheio, permissão), engole o erro e segue rodando o bot. */
+/** Logger que escreve em `file` (com rotaçêo) e ainda em stdout/stderr (journalctl continua funcionando).
+ * Nunca lança — se o log em disco falhar (disco cheio, permissêo), engole o erro e segue rodando o bot. */
 export function createLogger(file: string, maxBytes: number): Logger {
   const write = (level: 'INFO' | 'WARN' | 'ERROR', msg: string): void => {
     const line = `${new Date().toISOString()} [${level}] ${msg}`;

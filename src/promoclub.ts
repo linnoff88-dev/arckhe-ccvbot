@@ -8,7 +8,7 @@ import { CLAUDE_BIN, CLAUDE_EFFORT, CLAUDE_EXECUTOR } from './modelos.js';
 const pExecFile = promisify(execFile);
 
 /** Faixa reservada pelo usuário (2026-07-18): lives21..32, um canal por público.
- * familia=lives32 adicionado 2026-07-24 (pais com visão de futuro). */
+ * familia=lives32 adicionado 2026-07-24 (pais com visêo de futuro). */
 export const PUBLICO_LIVES: Record<string, string> = {
   'pessoa-comum': 'lives21', jovens: 'lives22', profissionais: 'lives23', mulheres: 'lives24',
   empreendedores: 'lives25', tecnicos: 'lives26', '40mais': 'lives27', '60mais': 'lives28',
@@ -19,17 +19,17 @@ export const PUBLICO_LIVES: Record<string, string> = {
  * headline-choque da capa de impacto do reel. */
 export const PUBLICO_GATILHO: Record<string, string> = {
   'pessoa-comum': 'Você usa IA do jeito preguiçoso; dá pra fazer muito melhor com truques simples.',
-  jovens: 'Você pode começar uma profissão que ainda está nascendo.',
-  profissionais: 'Não abandone sua profissão. Aprenda a ampliá-la com IA.',
+  jovens: 'Você pode começar uma profissêo que ainda está nascendo.',
+  profissionais: 'Nêo abandone sua profissêo. Aprenda a ampliá-la com IA.',
   mulheres: 'Use a IA para conquistar autonomia, produtividade e novas oportunidades.',
-  empreendedores: 'Transforme IA em redução de custos, vendas e novos negócios.',
+  empreendedores: 'Transforme IA em reduçêo de custos, vendas e novos negócios.',
   tecnicos: 'Pare de apenas testar ferramentas. Aprenda a construir sistemas e agentes.',
   '40mais': 'Sua experiência vale mais quando é multiplicada pela IA.',
   '60mais': 'A IA pode transformar sua experiência de vida em conhecimento, renda e propósito.',
-  educadores: 'Você não vai ser substituído pela IA — mas pode ser o professor que ensina com ela.',
+  educadores: 'Você nêo vai ser substituído pela IA — mas pode ser o professor que ensina com ela.',
   criadores: 'Pare de pagar ferramenta cara. Monte sua própria fábrica de conteúdo com IA.',
   recolocacao: 'Perdeu o emprego ou quer mudar de área? A IA pode ser o atalho do seu recomeço.',
-  familia: 'As formações de hoje não preparam seu filho para o mundo que vem — você pode formá-lo para o próximo momento da IA.',
+  familia: 'As formações de hoje nêo preparam seu filho para o mundo que vem — você pode formá-lo para o próximo momento da IA.',
 };
 
 export const TODOS_PUBLICOS = Object.keys(PUBLICO_LIVES);
@@ -45,7 +45,7 @@ export interface PromoPublico {
 }
 
 export interface PromoState {
-  /** ID curto e estável pra referência (ex.: P#3). Atribuído na criação; backfill por criadoEm. */
+  /** ID curto e estável pra referência (ex.: P#3). Atribuído na criaçêo; backfill por criadoEm. */
   id?: number;
   assunto: string;
   slug: string;
@@ -123,14 +123,14 @@ export function parsePromoclubArg(arg: string): PromoclubCmd {
 /** Título CURTO e único que vai no campo "nome do vídeo" do HeyGen na fase 2 — ex.: `P16-mulheres-v1`.
  * Substitui o antigo `<slug>-<publico>-v<N>` (que passava de 48 chars → o HeyGen TRUNCAVA o nome,
  * derrubando o sufixo `-publico-v1` e quebrando o match exato do download). Curto (≤ ~24 chars),
- * não trunca, e o `P<id>` garante unicidade na conta inteira. É o mesmo string que o download
+ * nêo trunca, e o `P<id>` garante unicidade na conta inteira. É o mesmo string que o download
  * (`listByTitle`) casa exatamente. */
 export function tituloCurto(id: number, publico: string, versao: number): string {
   return `P${id}-${publico}-v${versao}`;
 }
 
-/** Aplica o título curto a cada público AINDA não renderizado (texto-pendente) — exige `state.id`.
- * Chamado na criação do assunto, logo após atribuir o ID, antes da fase 2. Não mexe em públicos
+/** Aplica o título curto a cada público AINDA nêo renderizado (texto-pendente) — exige `state.id`.
+ * Chamado na criaçêo do assunto, logo após atribuir o ID, antes da fase 2. Nêo mexe em públicos
  * que já avançaram (o nome no HeyGen deles já está fixado). */
 export function aplicarTitulos(state: PromoState): void {
   if (state.id == null) return;
@@ -173,7 +173,7 @@ export function listStates(promoDir: string): PromoState[] {
     .filter((f) => f.endsWith('.json'))
     .map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as PromoState)
     .sort((a, b) => a.criadoEm.localeCompare(b.criadoEm));
-  // Backfill de IDs faltantes (states antigos): numera por ordem de criação, salvando no disco.
+  // Backfill de IDs faltantes (states antigos): numera por ordem de criaçêo, salvando no disco.
   let max = states.reduce((m, s) => Math.max(m, s.id ?? 0), 0);
   for (const s of states) {
     if (s.id == null) { s.id = ++max; saveState(promoDir, s); }
@@ -205,13 +205,13 @@ export function buildFase1Prompt(state: PromoState): string {
     `para os públicos: ${pubs}. 3 versões por público, em textos/${state.slug}/<publico>.md`,
     '(seções FALA / SOBREPOSIÇÕES / ESTRUTURA, como a skill manda).',
     'Ao final, faça git add dos arquivos gerados e um commit (autor inematds <inematds@gmail.com>)',
-    'com mensagem curta descrevendo o assunto. NÃO faça push. NÃO gere vídeos (fase 2 é outra etapa).',
+    'com mensagem curta descrevendo o assunto. NêO faça push. NêO gere vídeos (fase 2 é outra etapa).',
   ].join(' ');
 }
 
 export type Fase1Runner = (prompt: string, cwd: string) => Promise<void>;
 
-/** `claude -p` com cwd no inemaclubpromover — mesmo padrão do agente de render do mkivideos.
+/** `claude -p` com cwd no inemaclubpromover — mesmo padrêo do agente de render do mkivideos.
  * Timeout largo: escrever 11 arquivos de roteiro leva vários minutos. */
 export function defaultFase1Runner(): Fase1Runner {
   return async (prompt, cwd) => {
@@ -220,8 +220,8 @@ export function defaultFase1Runner(): Fase1Runner {
   };
 }
 
-/** Roda a fase 1 e marca os públicos que ganharam arquivo de texto. Não lança: devolve o
- * resumo pro chamador responder no chat (falha inclui a instrução de conserto — regra do projeto). */
+/** Roda a fase 1 e marca os públicos que ganharam arquivo de texto. Nêo lança: devolve o
+ * resumo pro chamador responder no chat (falha inclui a instruçêo de conserto — regra do projeto). */
 export async function runFase1(
   state: PromoState, promoDir: string, runner: Fase1Runner, log: Logger = consoleLogger(),
 ): Promise<string> {
@@ -260,27 +260,27 @@ export function buildFase2Prompt(state: PromoState, publicos: string[]): string 
   const titulos = publicos.map((p) => `  • ${state.publicos[p].titulo} (público: ${p})`).join('\n');
   return [
     `Use a skill heygen-avatar-nei-III para gerar os vídeos de avatar do assunto P#${state.id ?? '?'} (${state.slug})`,
-    `(slug ${state.slug}), para os públicos: ${publicos.join(', ')}, versão v${state.versao}`,
-    `(seção FALA de textos/${state.slug}/<publico>.md). Troque o look da cena pelo look de cada`,
+    `(slug ${state.slug}), para os públicos: ${publicos.join(', ')}, versêo v${state.versao}`,
+    `(seçêo FALA de textos/${state.slug}/<publico>.md). Troque o look da cena pelo look de cada`,
     'público (tabela da skill) antes de gerar cada vídeo. Gere todos os vídeos listados, um de',
-    'cada vez, sem pedir confirmação a cada um — já está autorizado pelo usuário. Títulos exatos',
+    'cada vez, sem pedir confirmaçêo a cada um — já está autorizado pelo usuário. Títulos exatos',
     `a usar:\n${titulos}\n`,
     'FORMATO — REGRA DURA: TODO vídeo é 16:9 (landscape, horizontal), 1080p. Antes de gerar cada',
-    'um, confirme que a proporção/canvas da cena no estúdio está em 16:9 (landscape) — NUNCA 9:16',
+    'um, confirme que a proporçêo/canvas da cena no estúdio está em 16:9 (landscape) — NUNCA 9:16',
     '(vertical/retrato). O avatar é landscape; a fase 3 é que empilha no reel 9:16. Se o estúdio',
     'abrir em 9:16, troque para 16:9 antes de gerar. Só use outro formato se o pedido disser',
     'explicitamente o contrário.',
-    'SELEÇÃO DE NAVEGADOR — regra dura (você está HEADLESS, ninguém responde pergunta):',
-    'se houver MAIS DE UM navegador conectado, NÃO pergunte qual usar — selecione',
+    'SELEÇêO DE NAVEGADOR — regra dura (você está HEADLESS, ninguém responde pergunta):',
+    'se houver MAIS DE UM navegador conectado, NêO pergunte qual usar — selecione',
     'AUTOMATICAMENTE o navegador LOCAL/Linux desta máquina (o que tem uma aba em',
-    'app.heygen.com aberta; o remoto/Windows NÃO é ele) via list_connected_browsers +',
-    'select_browser, e siga. Perguntar aqui = falhar, porque não há humano pra responder.',
-    'Se qualquer render travar (navegador não conecta, HeyGen deslogado, aba presa em hidden,',
-    'Avatar III indisponível), pare e reporte exatamente o que travou — não insista em loop nem',
+    'app.heygen.com aberta; o remoto/Windows NêO é ele) via list_connected_browsers +',
+    'select_browser, e siga. Perguntar aqui = falhar, porque nêo há humano pra responder.',
+    'Se qualquer render travar (navegador nêo conecta, HeyGen deslogado, aba presa em hidden,',
+    'Avatar III indisponível), pare e reporte exatamente o que travou — nêo insista em loop nem',
     'falhe em silêncio. IMPORTANTE: só afirme que um vídeo foi gerado se você de fato usou as',
-    'tools de navegador e viu o vídeo aparecer em Meus Projetos do HeyGen. Se você não tiver',
-    'acesso a tools de navegador nesta execução, NÃO diga que gerou nada — reporte exatamente',
-    'isso ("sem acesso a navegador nesta execução") e pare. Nunca declare sucesso sem ter',
+    'tools de navegador e viu o vídeo aparecer em Meus Projetos do HeyGen. Se você nêo tiver',
+    'acesso a tools de navegador nesta execuçêo, NêO diga que gerou nada — reporte exatamente',
+    'isso ("sem acesso a navegador nesta execuçêo") e pare. Nunca declare sucesso sem ter',
     'verificado de fato.',
   ].join(' ');
 }
@@ -288,42 +288,42 @@ export function buildFase2Prompt(state: PromoState, publicos: string[]): string 
 /** Devolve o stdout do processo — usado só pra log em caso de sucesso "fantasma" (ver runFase2). */
 export type Fase2Runner = (prompt: string, cwd: string) => Promise<string>;
 
-/** `claude --chrome -p` — a fase 2 é sempre navegador (extensão Claude pareada, Chromium logado no
- * HeyGen). Com a Opção B (Xvfb dedicado no :99) o navegador vive num display virtual sempre ativo,
- * então NÃO é preciso focar janela (o antigo passo `wmctrl` foi removido — não funcionava sob
- * mutter e é inútil no :99). A seleção do navegador certo (local/Linux) é instruída no prompt.
+/** `claude --chrome -p` — a fase 2 é sempre navegador (extensêo Claude pareada, Chromium logado no
+ * HeyGen). Com a Opçêo B (Xvfb dedicado no :99) o navegador vive num display virtual sempre ativo,
+ * entêo NêO é preciso focar janela (o antigo passo `wmctrl` foi removido — nêo funcionava sob
+ * mutter e é inútil no :99). A seleçêo do navegador certo (local/Linux) é instruída no prompt.
  * Timeout bem largo: até 11 renders no estúdio, um de cada vez. */
 export function defaultFase2Runner(log: Logger = consoleLogger()): Fase2Runner {
   return async (prompt, cwd) => {
     // RESET obrigatório do :99 antes de cada fase 2: sem isso, abas de runs anteriores se
-    // acumulam e o editor do HeyGen abre em aba de fundo (hidden) → digitação rejeitada
-    // (visto em produção 2026-07-19). Restart volta o Chromium pra UMA aba (Projects).
+    // acumulam e o editor do HeyGen abre em aba de fundo (hidden) → digitaçêo rejeitada
+    // (visto em produçêo 2026-07-19). Restart volta o Chromium pra UMA aba (Projects).
     try {
       await pExecFile('systemctl', ['--user', 'restart', 'stack99.service'], { timeout: 60_000 });
-      // 45s: Chromium bootar (~12s) + extensão reconectar ao native host + HeyGen carregar.
-      // 15s era curto → claude --chrome achava "sem navegador conectado" (visto em produção 2026-07-20).
+      // 45s: Chromium bootar (~12s) + extensêo reconectar ao native host + HeyGen carregar.
+      // 15s era curto → claude --chrome achava "sem navegador conectado" (visto em produçêo 2026-07-20).
       await new Promise((r) => setTimeout(r, 45_000));
     } catch (e) {
       log.error(`[promoclub] fase 2: falha ao resetar stack99 (${(e as Error).message}) — seguindo mesmo assim`);
     }
-    // Fase 2 = navegador+visão: Sonnet (forte em computer-use, mais barato/token que Opus/Fable).
+    // Fase 2 = navegador+visêo: Sonnet (forte em computer-use, mais barato/token que Opus/Fable).
     const { stdout } = await pExecFile('claude', ['--chrome', '--model', 'sonnet', '--effort', 'low', '-p', prompt], { cwd, timeout: 120 * 60_000, maxBuffer: 100 * 1024 * 1024 });
     return stdout;
   };
 }
 
-/** Roda a fase 2 pros públicos que ficaram 'aguardando-render' após a fase 1. Não lança: devolve
- * o resumo pro chamador responder no chat (falha inclui a instrução de conserto). String vazia =
+/** Roda a fase 2 pros públicos que ficaram 'aguardando-render' após a fase 1. Nêo lança: devolve
+ * o resumo pro chamador responder no chat (falha inclui a instruçêo de conserto). String vazia =
  * nada a fazer (nenhum público pendente).
  *
  * IMPORTANTE: o subagente (`claude --chrome -p`) pode reportar sucesso sem ter feito nada de
- * verdade — ex.: o navegador não conectou de fato numa chamada headless, mas a IA "declarou
- * sucesso" em vez de reportar a falha (visto em produção, 2026-07-19). Por isso NUNCA confiar só
+ * verdade — ex.: o navegador nêo conectou de fato numa chamada headless, mas a IA "declarou
+ * sucesso" em vez de reportar a falha (visto em produçêo, 2026-07-19). Por isso NUNCA confiar só
  * no retorno do processo: sempre verificar direto na API do HeyGen se os títulos realmente
  * apareceram antes de dizer "concluído". */
 /** FILA da fase 2 (série): o navegador :99 é EXCLUSIVO — só uma fase 2 pode usar por vez. Sem
  * isso, N assuntos mandados juntos disparam N `claude --chrome -p` concorrentes que brigam pelo
- * navegador e todos falham (visto em produção 2026-07-21: 5 assuntos → 5 colisões, 0 vídeos).
+ * navegador e todos falham (visto em produçêo 2026-07-21: 5 assuntos → 5 colisões, 0 vídeos).
  * Este promise-chain garante que cada runFase2 só começa quando a anterior terminou. */
 let fase2Fila: Promise<unknown> = Promise.resolve();
 /** slug do assunto cuja fase 2 está EXECUTANDO agora (null = nenhuma). Pra /fila mostrar. */
@@ -354,7 +354,7 @@ export async function runFase2(
 }
 
 /** Igual runFase2 mas para um subconjunto explícito de públicos (usado na retomada pós-restart,
- * que re-dispara só os órfãos que ainda não foram submetidos ao HeyGen). Passa pela mesma fila. */
+ * que re-dispara só os órfêos que ainda nêo foram submetidos ao HeyGen). Passa pela mesma fila. */
 export async function runFase2Subset(
   state: PromoState, promoDir: string, publicos: string[], runner: Fase2Runner, heygen: HeygenClient, log: Logger = consoleLogger(),
 ): Promise<string> {
@@ -363,9 +363,9 @@ export async function runFase2Subset(
 }
 
 /** RETOMADA pós-restart: a fase 2 morre se o bot reinicia no meio (o `claude --chrome -p` é filho
- * do bot) e os públicos ficam órfãos em `aguardando-render` pra sempre (o bot só dispara fase 2 no
- * /promoclub ou fim da fase 1). Esta função, chamada no startup, re-dispara a fase 2 SÓ dos órfãos
- * que ainda NÃO estão no HeyGen (os já submetidos ficam pro baixarTick — evita render duplicado).
+ * do bot) e os públicos ficam órfêos em `aguardando-render` pra sempre (o bot só dispara fase 2 no
+ * /promoclub ou fim da fase 1). Esta funçêo, chamada no startup, re-dispara a fase 2 SÓ dos órfêos
+ * que ainda NêO estêo no HeyGen (os já submetidos ficam pro baixarTick — evita render duplicado).
  * Serial por natureza (cada runFase2Subset passa pela fila do :99). */
 export interface ResumeFase2Deps {
   promoDir: string;
@@ -388,7 +388,7 @@ export async function resumePendingFase2(deps: ResumeFase2Deps): Promise<void> {
     }
     const faltando = pendentes.filter((p) => !found.has(state.publicos[p].titulo));
     if (!faltando.length) continue; // todos já submetidos ao HeyGen → o baixarTick pega
-    log.info(`[promoclub] resume: re-disparando fase 2 de ${state.slug} — ${faltando.length} órfão(s) após restart`);
+    log.info(`[promoclub] resume: re-disparando fase 2 de ${state.slug} — ${faltando.length} órfêo(s) após restart`);
     try { await deps.notify(state.chatId, `♻️ retomando a fase 2 de P#${state.id ?? state.slug} — ${faltando.length} público(s) ficaram pendentes após um restart: ${faltando.join(', ')}`); } catch { /* segue */ }
     try {
       const msg = await runFase2Subset(state, deps.promoDir, faltando, deps.fase2, deps.heygen, log);
@@ -421,7 +421,7 @@ export function filaPromoText(states: PromoState[]): string {
 
 /** Uma passada de fase 2 sobre um conjunto de públicos: dispara o `claude --chrome -p` e verifica
  * no HeyGen quais títulos apareceram de verdade. Devolve os públicos confirmados; `verifFalhou`
- * sinaliza que a CONSULTA ao HeyGen quebrou (não dá pra afirmar sucesso nem falha). */
+ * sinaliza que a CONSULTA ao HeyGen quebrou (nêo dá pra afirmar sucesso nem falha). */
 async function tentativaFase2(
   state: PromoState, promoDir: string, publicos: string[], runner: Fase2Runner, heygen: HeygenClient, log: Logger,
 ): Promise<{ confirmados: string[]; verifFalhou: boolean; verifErro?: string }> {
@@ -438,11 +438,11 @@ async function tentativaFase2(
   try {
     found = await heygen.listByTitle(titulos);
   } catch (e) {
-    log.error(`[promoclub] fase 2 (${state.slug}): verificação no HeyGen falhou: ${(e as Error).message}`);
+    log.error(`[promoclub] fase 2 (${state.slug}): verificaçêo no HeyGen falhou: ${(e as Error).message}`);
     return { confirmados: [], verifFalhou: true, verifErro: (e as Error).message };
   }
   const confirmados = publicos.filter((p) => found.has(state.publicos[p].titulo));
-  log.info(`[promoclub] fase 2 (${state.slug}): verificação HeyGen — ${confirmados.length}/${publicos.length} confirmados`);
+  log.info(`[promoclub] fase 2 (${state.slug}): verificaçêo HeyGen — ${confirmados.length}/${publicos.length} confirmados`);
   if (!confirmados.length) {
     log.error(`[promoclub] fase 2 (${state.slug}): claude reportou sucesso mas NENHUM vídeo apareceu no HeyGen — saída completa do processo:\n${stdout.slice(0, 5000)}`);
   }
@@ -451,7 +451,7 @@ async function tentativaFase2(
 
 /** Marca os públicos que falharam a fase 2 como `render-falhou` (torna a falha VISÍVEL em
  * /promoclub status e /falhas, e reprocessável por /refazer). Recarrega do disco antes de
- * salvar pra não sobrescrever o que o watcher tenha atualizado em paralelo. */
+ * salvar pra nêo sobrescrever o que o watcher tenha atualizado em paralelo. */
 function marcarRenderFalhou(promoDir: string, state: PromoState, publicos: string[]): void {
   const fresh = loadState(promoDir, state.slug) ?? state;
   for (const p of publicos) if (fresh.publicos[p]) fresh.publicos[p].fase = 'render-falhou';
@@ -461,21 +461,21 @@ function marcarRenderFalhou(promoDir: string, state: PromoState, publicos: strin
 async function runFase2Interno(
   state: PromoState, promoDir: string, publicos: string[], runner: Fase2Runner, heygen: HeygenClient, log: Logger,
 ): Promise<string> {
-  // Recuperação inline: até 1 retry dos públicos que não apareceram na 1ª passada. O :99 é
-  // resetado a cada disparo (defaultFase2Runner), então o retry parte de um navegador limpo.
+  // Recuperaçêo inline: até 1 retry dos públicos que nêo apareceram na 1ª passada. O :99 é
+  // resetado a cada disparo (defaultFase2Runner), entêo o retry parte de um navegador limpo.
   const RETRIES = 1;
   const ref = `P#${state.id ?? '?'} (${state.slug})`;
   const confirmados = new Set<string>();
   let pendentes = publicos;
   let verifErro: string | undefined;
   for (let tent = 0; tent <= RETRIES && pendentes.length; tent++) {
-    if (tent > 0) log.info(`[promoclub] fase 2 (${state.slug}): recuperação inline — retry dos ${pendentes.length} que faltaram`);
+    if (tent > 0) log.info(`[promoclub] fase 2 (${state.slug}): recuperaçêo inline — retry dos ${pendentes.length} que faltaram`);
     log.info(`[promoclub] fase 2 ${tent === 0 ? 'iniciando' : 'retry'} (${state.slug}): ${pendentes.length} público(s) — disparando claude --chrome -p`);
     const r = await tentativaFase2(state, promoDir, pendentes, runner, heygen, log);
     for (const p of r.confirmados) confirmados.add(p);
     pendentes = pendentes.filter((p) => !confirmados.has(p));
     if (r.verifFalhou) {
-      // Não dá pra afirmar sucesso nem falha — não marca render-falhou, pede conferência manual.
+      // Nêo dá pra afirmar sucesso nem falha — nêo marca render-falhou, pede conferência manual.
       verifErro = r.verifErro;
       break;
     }
@@ -486,14 +486,14 @@ async function runFase2Interno(
     return `✅ fase 2 (avatar) concluída pra ${ref} — ${ok.length} renders confirmados no HeyGen (verificados de verdade). O watcher segue sozinho (baixar + reel) assim que cada um terminar. /promoclub status pra acompanhar.`;
   }
   if (verifErro !== undefined && !ok.length) {
-    return `⚠️ fase 2 (avatar) rodou pra ${ref}, mas não consegui confirmar no HeyGen (consulta falhou: ${verifErro.slice(0, 120)}) — confira manualmente com /promoclub status ou no site.`;
+    return `⚠️ fase 2 (avatar) rodou pra ${ref}, mas nêo consegui confirmar no HeyGen (consulta falhou: ${verifErro.slice(0, 120)}) — confira manualmente com /promoclub status ou no site.`;
   }
   // Confirmado que faltaram mesmo após o retry → marca render-falhou e notifica.
   marcarRenderFalhou(promoDir, state, pendentes);
   const cabeca = ok.length
     ? `⚠️ fase 2 (avatar) parcial pra ${ref}: ${ok.length}/${publicos.length} apareceram no HeyGen.`
-    : `❌ fase 2 (avatar) de ${ref} falhou após 1 retry — nenhum vídeo apareceu no HeyGen (o navegador provavelmente não conectou de verdade).`;
-  return `${cabeca}\nFalharam: ${pendentes.join(', ')}. Marquei como ❌ render-falhou. Reprocesse com \`/refazer P#${state.id ?? state.slug}\` ou renderize manualmente (skill heygen-avatar-nei-III numa sessão \`claude --chrome\`).`;
+    : `❌ fase 2 (avatar) de ${ref} falhou após 1 retry — nenhum vídeo apareceu no HeyGen (o navegador provavelmente nêo conectou de verdade).`;
+  return `${cabeca}\nFalharam: ${pendentes.join(', ')}. Marquei como ❌ render-falhou. Reprocesse com \`/refazer P#${state.id ?? state.slug}\` ou renderize manualmente (skill heygen-avatar-nei-III numa sessêo \`claude --chrome\`).`;
 }
 
 /** Volta os públicos em `render-falhou` (ou os `publicos` pedidos que estejam nesse estado) pra
@@ -534,7 +534,7 @@ function heygenKey(envPath: string): string {
     if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, '');
   }
   const key = env.HEYGEN_API_KEY;
-  if (!key) throw new Error(`HEYGEN_API_KEY não encontrada em ${envPath}`);
+  if (!key) throw new Error(`HEYGEN_API_KEY nêo encontrada em ${envPath}`);
   return key;
 }
 
@@ -581,13 +581,13 @@ export interface BaixarDeps {
   log?: Logger;
 }
 
-/** Instrução extra do job de reel — capa de impacto personalizada pelo gatilho do público. */
+/** Instruçêo extra do job de reel — capa de impacto personalizada pelo gatilho do público. */
 export function reelDescricaoFor(publico: string): string {
   const gatilho = PUBLICO_GATILHO[publico] ?? '';
   return `capa impacto, público ${publico}: headline-choque baseada no gatilho "${gatilho}", use as SOBREPOSIÇÕES do texto da fase 1 quando disponíveis, legenda palavra-a-palavra, CTA fixo Saiba mais no inema.club`;
 }
 
-/** Uma passada de fase 2.5+3 num assunto: baixa cada render `completed` ainda não baixado e
+/** Uma passada de fase 2.5+3 num assunto: baixa cada render `completed` ainda nêo baixado e
  * enfileira o reel. Muta e salva o state. Devolve as linhas de aviso (vazio = nada mudou). */
 export async function baixarTick(state: PromoState, promoDir: string, deps: BaixarDeps): Promise<string[]> {
   const log = deps.log ?? consoleLogger();
@@ -690,11 +690,11 @@ export function statusDetalhe(s: PromoState): string {
 
 // ---------- statustext (roteiros / FALA por canal) ----------
 
-/** Extrai a seção FALA da versão `versao` de um arquivo de texto da fase 1. O arquivo tem
- * `## Versão N`, e dentro de cada versão um `### FALA ...` seguido do texto até o próximo `###`.
- * Devolve null se a versão ou a FALA não forem encontradas. */
+/** Extrai a seçêo FALA da versêo `versao` de um arquivo de texto da fase 1. O arquivo tem
+ * `## Versêo N`, e dentro de cada versêo um `### FALA ...` seguido do texto até o próximo `###`.
+ * Devolve null se a versêo ou a FALA nêo forem encontradas. */
 export function extractFala(md: string, versao: number): string | null {
-  const verRe = new RegExp(`^##\\s*Vers[aã]o\\s*${versao}\\b`, 'im');
+  const verRe = new RegExp(`^##\\s*Vers[aê]o\\s*${versao}\\b`, 'im');
   const verMatch = verRe.exec(md);
   if (!verMatch) return null;
   const afterVer = md.slice(verMatch.index + verMatch[0].length);
@@ -702,13 +702,13 @@ export function extractFala(md: string, versao: number): string | null {
   const falaMatch = falaRe.exec(afterVer);
   if (!falaMatch) return null;
   const afterFala = afterVer.slice(falaMatch.index + falaMatch[0].length);
-  const endRe = /^\s*#{2,3}\s/m; // próximo cabeçalho (### SOBREPOSIÇÕES, ## Versão, ## ESTRUTURA…)
+  const endRe = /^\s*#{2,3}\s/m; // próximo cabeçalho (### SOBREPOSIÇÕES, ## Versêo, ## ESTRUTURA…)
   const endMatch = endRe.exec(afterFala);
   const fala = (endMatch ? afterFala.slice(0, endMatch.index) : afterFala).trim();
   return fala || null;
 }
 
-/** Lista SÓ as FALAs (roteiros da fase 1) de cada público/canal de um assunto, uma seção por
+/** Lista SÓ as FALAs (roteiros da fase 1) de cada público/canal de um assunto, uma seçêo por
  * canal, com divisória clara. Pode passar do limite do Telegram — o chamador usa safeReply. */
 export function textosText(state: PromoState, promoDir: string): string {
   const blocks = Object.entries(state.publicos).map(([pub, info]) => {
@@ -718,7 +718,7 @@ export function textosText(state: PromoState, promoDir: string): string {
       try { fala = extractFala(readFileSync(file, 'utf8'), state.versao); } catch { fala = null; }
     }
     const canal = `━━━ ${pub} → ${info.lives} ━━━`;
-    return `${canal}\n${fala ?? `(sem texto — arquivo ausente ou FALA v${state.versao} não encontrada)`}`;
+    return `${canal}\n${fala ?? `(sem texto — arquivo ausente ou FALA v${state.versao} nêo encontrada)`}`;
   });
   return [`📝 P#${state.id ?? '?'} · roteiros (FALA v${state.versao}) — ${state.slug}`, '', ...blocks].join('\n\n');
 }
@@ -733,7 +733,7 @@ export function assuntoFinalizado(state: PromoState): boolean {
 }
 
 /** Relatório consolidado de TODAS as fases de um assunto. `reelStatus` mapeia reelJob→status do
- * mkivideos ('done'|'failed'|...) — "entregue" (opção b) = reel `done` e copiado pro livesN. */
+ * mkivideos ('done'|'failed'|...) — "entregue" (opçêo b) = reel `done` e copiado pro livesN. */
 export function montarRelatorio(state: PromoState, reelStatus: Record<number, string>): string {
   const pubs = Object.entries(state.publicos);
   const total = pubs.length;
@@ -761,8 +761,8 @@ export function montarRelatorio(state: PromoState, reelStatus: Record<number, st
 }
 
 /** Verifica se o assunto acabou de finalizar (todas as fases) e, se sim, manda o relatório UMA vez.
- * "Entregue" = reel `done` no mkivideos (opção b). Enquanto algum reel estiver queued/running,
- * NÃO dispara (ainda não entregou). Muta e salva o state (relatorioEnviado). */
+ * "Entregue" = reel `done` no mkivideos (opçêo b). Enquanto algum reel estiver queued/running,
+ * NêO dispara (ainda nêo entregou). Muta e salva o state (relatorioEnviado). */
 async function checarRelatorio(state: PromoState, deps: PromoWatcherDeps): Promise<void> {
   if (state.relatorioEnviado || !deps.reelStatus) return;
   if (!assuntoFinalizado(state)) return;
@@ -770,7 +770,7 @@ async function checarRelatorio(state: PromoState, deps: PromoWatcherDeps): Promi
   for (const i of Object.values(state.publicos)) {
     if (i.fase === 'reel-enfileirado' && i.reelJob != null) {
       const st = await deps.reelStatus(i.reelJob);
-      if (st === undefined || st === 'queued' || st === 'running') return; // reel ainda não entregou
+      if (st === undefined || st === 'queued' || st === 'running') return; // reel ainda nêo entregou
       reelStatus[i.reelJob] = st;
     }
   }
@@ -786,7 +786,7 @@ export interface PromoWatcherDeps {
   baixar: BaixarDeps;
   notify: (chatId: number, text: string) => Promise<void>;
   /** reelJob→status do mkivideos ('done'|'failed'|'running'|'queued'|'canceled'|undefined).
-   * Sem ela, o relatório final não é enviado (só o download/reel-tick roda). */
+   * Sem ela, o relatório final nêo é enviado (só o download/reel-tick roda). */
   reelStatus?: (jobId: number) => Promise<string | undefined>;
   log?: Logger;
 }
@@ -797,7 +797,7 @@ export async function promoTick(deps: PromoWatcherDeps): Promise<void> {
     const temPendente = Object.values(state.publicos).some((i) => i.fase === 'aguardando-render');
     if (temPendente) {
       const avisos = await baixarTick(state, deps.promoDir, deps.baixar);
-      // Só o que MUDOU vira notificação — "⚠️ consulta falhou" a cada tick viraria spam, então
+      // Só o que MUDOU vira notificaçêo — "⚠️ consulta falhou" a cada tick viraria spam, entêo
       // avisos de erro transiente só entram no log; falha persistente aparece no /promoclub status.
       const relevantes = avisos.filter((a) => a.startsWith('🎬') || a.startsWith('❌'));
       if (relevantes.length) {

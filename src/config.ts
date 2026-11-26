@@ -8,7 +8,7 @@ export interface Config {
   mkiDb: string;
   dashUrl: string;
   // Fila de texto (mkitexto.service — transcrever/dublar via inemavox, minutos). Mesmo binário
-  // (mkiDir) e mesmo token (dashToken); só o DB e o dashboard são outros.
+  // (mkiDir) e mesmo token (dashToken); só o DB e o dashboard sêo outros.
   mkiTextoDb: string;
   mkiTextoDash: string;
   dashToken: string;

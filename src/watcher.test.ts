@@ -44,7 +44,7 @@ describe('tick', () => {
       { state },
     );
     await tick(deps);
-    await tick(deps); // segunda rodada não repete
+    await tick(deps); // segunda rodada nêo repete
     expect(sent).toHaveLength(1);
     expect(sent[0]).toContain('V#1');
     expect(sent[0]).toContain('mkivideo-1.mp4');
@@ -72,7 +72,7 @@ describe('tick', () => {
     expect(sent).toHaveLength(0);
     expect(state.get('video', 3)?.lastStatus).toBe('running');
   });
-  it('erro no poll não derruba (fila fora do ar)', async () => {
+  it('erro no poll nêo derruba (fila fora do ar)', async () => {
     const state = new StateStore(':memory:');
     state.track({ queue: 'video', jobId: 4, chatId: 77, dest: null, destToken: null, pesquisa: false });
     await expect(tick(videoOnly({ jobs: async () => { throw new Error('down'); } }, async () => {}, { state }))).resolves.toBeUndefined();
@@ -99,7 +99,7 @@ describe('tick', () => {
     await tick(videoOnly({ jobs: async () => [] }, async () => {}, { state }));
     expect(state.pending().map((p) => p.jobId)).toContain(9);
   });
-  it('notify falha em job done: job continua pendente, status não é persistido, e uma tick seguinte com notify funcionando entrega a mensagem exatamente uma vez', async () => {
+  it('notify falha em job done: job continua pendente, status nêo é persistido, e uma tick seguinte com notify funcionando entrega a mensagem exatamente uma vez', async () => {
     const state = new StateStore(':memory:');
     state.track({ queue: 'video', jobId: 6, chatId: 77, dest: '/d/videos', destToken: 'lives3', pesquisa: false });
     const job = mkJob({ id: 6, status: 'done' as const, result_path: '/d/videos/mkivideo-6.mp4' });
@@ -114,12 +114,12 @@ describe('tick', () => {
     expect(sent).toHaveLength(1);
     expect(state.get('video', 6)?.lastStatus).toBe('done');
 
-    // uma terceira rodada não deve reenviar
+    // uma terceira rodada nêo deve reenviar
     await tick(videoOnly({ jobs: jobsFn }, async (_c, t) => { sent.push(t); }, { state }));
     expect(sent).toHaveLength(1);
   });
 
-  it('job done com narracaoPath existente: notifica e entrega a narração via sendNarration', async () => {
+  it('job done com narracaoPath existente: notifica e entrega a narraçêo via sendNarration', async () => {
     const state = new StateStore(':memory:');
     const narrPath = join(narrDir, 'roteiro.txt');
     writeFileSync(narrPath, 'era uma vez um roteiro');
@@ -136,7 +136,7 @@ describe('tick', () => {
     expect(state.get('video', 20)?.lastStatus).toBe('done');
   });
 
-  it('job done com narracaoPath mas arquivo não existe: avisa claramente e não chama sendNarration', async () => {
+  it('job done com narracaoPath mas arquivo nêo existe: avisa claramente e nêo chama sendNarration', async () => {
     const state = new StateStore(':memory:');
     const narrPath = join(narrDir, 'nao-existe.txt');
     state.track({ queue: 'video', jobId: 21, chatId: 77, dest: null, destToken: null, pesquisa: false, transcrever: false, narracaoPath: narrPath });
@@ -147,7 +147,7 @@ describe('tick', () => {
       async (_c, t) => { sent.push(t); },
       { state, sendNarration: async () => { narrationCalled = true; } },
     ));
-    expect(sent[0]).toContain('não gerou o arquivo');
+    expect(sent[0]).toContain('nêo gerou o arquivo');
     expect(sent[0]).not.toContain('enviando a seguir');
     expect(narrationCalled).toBe(false);
   });
@@ -163,7 +163,7 @@ describe('tick', () => {
     expect(state.get('video', 22)?.lastStatus).toBe('done');
   });
 
-  it('falha no sendNarration não derruba nem reverte a notificação principal já entregue', async () => {
+  it('falha no sendNarration nêo derruba nem reverte a notificaçêo principal já entregue', async () => {
     const state = new StateStore(':memory:');
     const narrPath = join(narrDir, 'roteiro3.txt');
     writeFileSync(narrPath, 'texto');
@@ -192,7 +192,7 @@ describe('tick', () => {
       notify: async (_c, t) => { sent.push(t); },
     };
     await tick(deps);
-    await tick(deps); // segunda rodada não repete nenhum dos dois
+    await tick(deps); // segunda rodada nêo repete nenhum dos dois
     expect(sent).toHaveLength(2);
     expect(sent.some((s) => s.includes('V#5'))).toBe(true);
     expect(sent.some((s) => s.includes('T#5'))).toBe(true);
@@ -200,7 +200,7 @@ describe('tick', () => {
     expect(state.get('texto', 5)?.lastStatus).toBe('done');
   });
 
-  it('poll de uma fila falhar não impede a notificação da outra fila', async () => {
+  it('poll de uma fila falhar nêo impede a notificaçêo da outra fila', async () => {
     const state = new StateStore(':memory:');
     state.track({ queue: 'video', jobId: 30, chatId: 77, dest: null, destToken: null, pesquisa: false });
     state.track({ queue: 'texto', jobId: 31, chatId: 77, dest: null, destToken: null, pesquisa: false });
@@ -235,7 +235,7 @@ describe('doneMessage', () => {
     expect(msg).toContain('📄 /d/videos/mkivideo-40.mp4');
   });
 
-  it('avisa quando o resultado NÃO caiu no destino pedido', () => {
+  it('avisa quando o resultado NêO caiu no destino pedido', () => {
     const msg = doneMessage(
       mkJob({ id: 5, status: 'done', result_path: '/outro/lugar/v.mp4' }),
       trackedVideo({ dest: '/d/videos', destToken: 'lives3' }),
@@ -243,7 +243,7 @@ describe('doneMessage', () => {
     expect(msg).toContain('/outro/lugar/v.mp4');
     expect(msg.toLowerCase()).toContain('fora do destino');
   });
-  it('não trata diretório irmão com prefixo igual como dentro do destino', () => {
+  it('nêo trata diretório irmêo com prefixo igual como dentro do destino', () => {
     const msg = doneMessage(
       mkJob({ id: 7, status: 'done', result_path: '/x/videos-old/f.mp4' }),
       trackedVideo({ jobId: 7, dest: '/x/videos', destToken: 'lives3' }),
@@ -251,19 +251,19 @@ describe('doneMessage', () => {
     expect(msg).toContain('/x/videos-old/f.mp4');
     expect(msg.toLowerCase()).toContain('fora do destino');
   });
-  it('inclui a duração quando started_at/finished_at estão presentes', () => {
+  it('inclui a duraçêo quando started_at/finished_at estêo presentes', () => {
     const msg = doneMessage(
       mkJob({ id: 9, status: 'done', result_path: '/v/v.mp4', started_at: 1000, finished_at: 1000 + 62 }),
       trackedVideo({ jobId: 9 }),
     );
     expect(msg).toContain('1m');
   });
-  it('omite a duração quando algum timestamp falta', () => {
+  it('omite a duraçêo quando algum timestamp falta', () => {
     const msg = doneMessage(
       mkJob({ id: 10, status: 'done', result_path: '/v/v.mp4' }),
       trackedVideo({ jobId: 10 }),
     );
-    expect(msg).not.toContain('duração');
+    expect(msg).not.toContain('duraçêo');
   });
   it('marca "com pesquisa" quando o job foi enfileirado com pesquisa', () => {
     const msg = doneMessage(
@@ -272,27 +272,27 @@ describe('doneMessage', () => {
     );
     expect(msg).toContain('com pesquisa');
   });
-  it('não menciona pesquisa quando o job não foi enfileirado com pesquisa', () => {
+  it('nêo menciona pesquisa quando o job nêo foi enfileirado com pesquisa', () => {
     const msg = doneMessage(
       mkJob({ id: 12, status: 'done', result_path: '/v/v.mp4' }),
       trackedVideo({ jobId: 12 }),
     );
     expect(msg).not.toContain('pesquisa');
   });
-  it('marca transcrição pedida (não afirma sucesso) quando o job foi enfileirado com transcrever', () => {
+  it('marca transcriçêo pedida (nêo afirma sucesso) quando o job foi enfileirado com transcrever', () => {
     const msg = doneMessage(
       mkJob({ id: 16, status: 'done', result_path: '/v/v.mp4' }),
       trackedVideo({ jobId: 16, transcrever: true }),
     );
-    expect(msg.toLowerCase()).toContain('transcrição');
+    expect(msg.toLowerCase()).toContain('transcriçêo');
     expect(msg.toLowerCase()).toContain('pedida');
   });
-  it('não menciona transcrição quando o job não foi enfileirado com transcrever', () => {
+  it('nêo menciona transcriçêo quando o job nêo foi enfileirado com transcrever', () => {
     const msg = doneMessage(
       mkJob({ id: 17, status: 'done', result_path: '/v/v.mp4' }),
       trackedVideo({ jobId: 17 }),
     );
-    expect(msg.toLowerCase()).not.toContain('transcrição');
+    expect(msg.toLowerCase()).not.toContain('transcriçêo');
   });
   it('narracaoPath setado + disponível: avisa que vai enviar', () => {
     const msg = doneMessage(
@@ -308,15 +308,15 @@ describe('doneMessage', () => {
       trackedVideo({ jobId: 14, narracaoPath: '/x/n.txt' }),
       false,
     );
-    expect(msg).toContain('não gerou o arquivo');
+    expect(msg).toContain('nêo gerou o arquivo');
     expect(msg).not.toContain('enviando a seguir');
   });
-  it('sem narracaoPath: nenhuma menção à narração', () => {
+  it('sem narracaoPath: nenhuma mençêo à narraçêo', () => {
     const msg = doneMessage(
       mkJob({ id: 15, status: 'done', result_path: '/v/v.mp4' }),
       trackedVideo({ jobId: 15 }),
     );
-    expect(msg).not.toContain('narração');
+    expect(msg).not.toContain('narraçêo');
   });
   it('id prefixado com V# pra job de vídeo, T# pra job de texto', () => {
     const msgVideo = doneMessage(mkJob({ id: 5, status: 'done', result_path: '/v/v.mp4' }), trackedVideo({ jobId: 5 }));
@@ -326,7 +326,7 @@ describe('doneMessage', () => {
   });
 });
 
-describe('reel — copy vs move (watcher, não CLI)', () => {
+describe('reel — copy vs move (watcher, nêo CLI)', () => {
   it('applyReelDest COPIA por default: original permanece, cópia aparece no destino', () => {
     const src = join(reelDir, 'origem', 'reel-1.mp4');
     mkdirSync(join(reelDir, 'origem'), { recursive: true });
@@ -349,7 +349,7 @@ describe('reel — copy vs move (watcher, não CLI)', () => {
     expect(existsSync(join(dest, 'reel-2.mp4'))).toBe(true);
   });
 
-  it('applyReelDest falha (origem inexistente): reporta erro, não finge sucesso', () => {
+  it('applyReelDest falha (origem inexistente): reporta erro, nêo finge sucesso', () => {
     const outcome = applyReelDest(join(reelDir, 'nao-existe.mp4'), join(reelDir, 'destino3'), false);
     expect(outcome.ok).toBe(false);
     expect(outcome.error).toBeTruthy();
@@ -392,7 +392,7 @@ describe('reel — copy vs move (watcher, não CLI)', () => {
     expect(existsSync(join(dest, 'reel-4.mp4'))).toBe(true);
   });
 
-  it('tick(): reel sem dest não mexe em nada (fica em output/, watcher não copia nem move)', async () => {
+  it('tick(): reel sem dest nêo mexe em nada (fica em output/, watcher nêo copia nem move)', async () => {
     const state = new StateStore(':memory:');
     const src = join(reelDir, 'render3', 'reel-5.mp4');
     mkdirSync(join(reelDir, 'render3'), { recursive: true });
@@ -414,9 +414,9 @@ describe('reel — copy vs move (watcher, não CLI)', () => {
     const src = join(reelDir, 'render4', 'reel-6.mp4');
     mkdirSync(join(reelDir, 'render4'), { recursive: true });
     writeFileSync(src, 'x');
-    // destino é um ARQUIVO existente, não um diretório — mkdirSync/copyFileSync vão falhar.
+    // destino é um ARQUIVO existente, nêo um diretório — mkdirSync/copyFileSync vêo falhar.
     const badDestParent = join(reelDir, 'arquivo-no-lugar-de-pasta');
-    writeFileSync(badDestParent, 'sou um arquivo, não uma pasta');
+    writeFileSync(badDestParent, 'sou um arquivo, nêo uma pasta');
     const dest = join(badDestParent, 'sub');
     state.track({ queue: 'video', jobId: 43, chatId: 77, dest, destToken: 'lives5', pesquisa: false, mover: false });
     const sent: string[] = [];

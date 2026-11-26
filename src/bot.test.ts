@@ -47,7 +47,7 @@ const baseInstr: Instruction = {
 };
 
 describe('submit', () => {
-  it('anexa a instrução de pesquisa ao input do job quando pesquisa=true', async () => {
+  it('anexa a instruçêo de pesquisa ao input do job quando pesquisa=true', async () => {
     const addedArgs: string[][] = [];
     const deps = makeDeps(addedArgs);
     await submit({ ...baseInstr, pesquisa: true }, 1, cfg, deps);
@@ -58,7 +58,7 @@ describe('submit', () => {
     expect(jobInput.split(/\s+/).some((tok) => tok.startsWith('--'))).toBe(false);
   });
 
-  it('não anexa nada ao input quando pesquisa=false', async () => {
+  it('nêo anexa nada ao input quando pesquisa=false', async () => {
     const addedArgs: string[][] = [];
     const deps = makeDeps(addedArgs);
     await submit({ ...baseInstr, pesquisa: false }, 1, cfg, deps);
@@ -66,13 +66,13 @@ describe('submit', () => {
     expect(jobInput).toBe('IA na saúde');
   });
 
-  it('narracao=true anexa instrução com caminho absoluto sem espaço, sem quebra de linha e sem token "--"', async () => {
+  it('narracao=true anexa instruçêo com caminho absoluto sem espaço, sem quebra de linha e sem token "--"', async () => {
     const addedArgs: string[][] = [];
     const deps = makeDeps(addedArgs);
     await submit({ ...baseInstr, narracao: true }, 1, cfg, deps);
     const jobInput = addedArgs[0][2];
     expect(jobInput).toContain('IA na saúde');
-    expect(jobInput.toLowerCase()).toContain('narração');
+    expect(jobInput.toLowerCase()).toContain('narraçêo');
     expect(jobInput).not.toMatch(/\n/);
     expect(jobInput.split(/\s+/).some((tok) => tok.startsWith('--'))).toBe(false);
     const match = jobInput.match(/"([^"]+)"/);
@@ -84,7 +84,7 @@ describe('submit', () => {
     expect(existsSync(narracoesDir)).toBe(true); // mkdirSync criou o diretório
   });
 
-  it('narracao=true grava o caminho da narração no state', async () => {
+  it('narracao=true grava o caminho da narraçêo no state', async () => {
     const addedArgs: string[][] = [];
     const deps = makeDeps(addedArgs);
     await submit({ ...baseInstr, narracao: true }, 1, cfg, deps);
@@ -93,7 +93,7 @@ describe('submit', () => {
     expect(tracked!.narracaoPath!.startsWith(narracoesDir)).toBe(true);
   });
 
-  it('narracao=false não grava caminho de narração no state', async () => {
+  it('narracao=false nêo grava caminho de narraçêo no state', async () => {
     const addedArgs: string[][] = [];
     const deps = makeDeps(addedArgs);
     await submit({ ...baseInstr, narracao: false }, 1, cfg, deps);
@@ -109,7 +109,7 @@ describe('submit', () => {
     expect(addedArgs).toHaveLength(0);
   });
 
-  it('transcrever=true (CAMPO do job de vídeo) anexa a instrução de transcrição ao input do job, sem quebra de linha e sem token "--"', async () => {
+  it('transcrever=true (CAMPO do job de vídeo) anexa a instruçêo de transcriçêo ao input do job, sem quebra de linha e sem token "--"', async () => {
     const addedArgs: string[][] = [];
     const deps = makeDeps(addedArgs);
     await submit({ ...baseInstr, transcrever: true }, 1, cfg, deps);
@@ -121,7 +121,7 @@ describe('submit', () => {
     expect(jobInput.split(/\s+/).some((tok) => tok.startsWith('--'))).toBe(false);
   });
 
-  it('transcrever=false não anexa nada ao input do job', async () => {
+  it('transcrever=false nêo anexa nada ao input do job', async () => {
     const addedArgs: string[][] = [];
     const deps = makeDeps(addedArgs);
     await submit({ ...baseInstr, transcrever: false }, 1, cfg, deps);
@@ -143,14 +143,14 @@ describe('submit', () => {
     const jobInput = addedArgs[0][2];
     expect(jobInput).toContain('IA na saúde');
     expect(jobInput.toLowerCase()).toContain('transcreva');
-    expect(jobInput.toLowerCase()).toContain('narração');
+    expect(jobInput.toLowerCase()).toContain('narraçêo');
     expect(jobInput).not.toMatch(/\n/);
     expect(jobInput.split(/\s+/).some((tok) => tok.startsWith('--'))).toBe(false);
   });
 
   // ---------------------------------------------------------------------------------------------
   // Roteamento: a fila usada é SEMPRE a `queue` da skill registrada (table lookup), nunca uma
-  // decisão do modelo — este bloco garante que o cliente CERTO (e só ele) recebe o add().
+  // decisêo do modelo — este bloco garante que o cliente CERTO (e só ele) recebe o add().
   // ---------------------------------------------------------------------------------------------
   it('skill da fila de vídeo (explicativo) vai pro videoClient, nunca pro textoClient', async () => {
     const videoAdded: string[][] = [];
@@ -199,7 +199,7 @@ describe('submit — reel', () => {
     expect(result).toContain('V#1');
   });
 
-  it('anexa a instrução do avatar ao input do job, sem quebra de linha e sem token "--"', async () => {
+  it('anexa a instruçêo do avatar ao input do job, sem quebra de linha e sem token "--"', async () => {
     const addedArgs: string[][] = [];
     const deps = makeDeps(addedArgs);
     await submit(reelInstr, 1, cfg, deps);
@@ -220,7 +220,7 @@ describe('submit — reel', () => {
     expect(jobInput.split(/\s+/).some((tok) => tok.startsWith('--'))).toBe(false);
   });
 
-  it('visuais=false não menciona Modo 3', async () => {
+  it('visuais=false nêo menciona Modo 3', async () => {
     const addedArgs: string[][] = [];
     const deps = makeDeps(addedArgs);
     await submit(reelInstr, 1, cfg, deps);
@@ -250,7 +250,7 @@ describe('submit — reel', () => {
 });
 
 // ---------------------------------------------------------------------------------------------
-// Testes de integração do bot: usamos bot.handleUpdate() (sem long polling, sem rede) com um
+// Testes de integraçêo do bot: usamos bot.handleUpdate() (sem long polling, sem rede) com um
 // transformer no bot.api que intercepta TODA chamada à API do Telegram (sendMessage etc.) — nunca
 // bate na rede real. `botInfo` é setado manualmente pra pular o `getMe()` que `bot.init()` faria.
 // ---------------------------------------------------------------------------------------------
@@ -311,23 +311,23 @@ function wireBot(botDeps: BotDeps): { bot: ReturnType<typeof createBot>; sent: s
 }
 
 describe('bot — pergunta sobre capacidades (bug: recusada mesmo sendo respondível)', () => {
-  it('"você consegue transcrever o áudio de um reel?" é respondida, NÃO recusada, e NÃO enfileira nada', async () => {
+  it('"você consegue transcrever o áudio de um reel?" é respondida, NêO recusada, e NêO enfileira nada', async () => {
     const addedArgs: string[][] = [];
     const deps = makeDeps(addedArgs);
     deps.interpret = (async () => ({ ok: true, kind: 'question', question: 'você consegue transcrever o áudio de um reel do Instagram?' })) as any;
-    deps.claude = (async () => 'Não, hoje eu só crio vídeos das skills registradas (explicativo) — não transcrevo áudio nem vídeo de terceiros.') as any;
+    deps.claude = (async () => 'Nêo, hoje eu só crio vídeos das skills registradas (explicativo) — nêo transcrevo áudio nem vídeo de terceiros.') as any;
     const { bot, sent } = wireBot(deps);
     await bot.handleUpdate(textUpdate(1, 'você consegue transcrever o áudio de um reel do Instagram?'));
     const finalReply = sent[sent.length - 1];
     expect(finalReply).not.toContain('❌');
-    expect(finalReply.toLowerCase()).toContain('não');
+    expect(finalReply.toLowerCase()).toContain('nêo');
     expect(addedArgs).toHaveLength(0);
   });
 
   it('"jogue xadrez comigo" continua recusado', async () => {
     const addedArgs: string[][] = [];
     const deps = makeDeps(addedArgs);
-    deps.interpret = (async () => ({ ok: false, error: 'não é pedido de vídeo nem pergunta sobre o serviço/capacidades' })) as any;
+    deps.interpret = (async () => ({ ok: false, error: 'nêo é pedido de vídeo nem pergunta sobre o serviço/capacidades' })) as any;
     const { bot, sent } = wireBot(deps);
     await bot.handleUpdate(textUpdate(1, 'jogue xadrez comigo'));
     const finalReply = sent[sent.length - 1];
@@ -356,7 +356,7 @@ describe('bot — message:document (bug: anexo sem resposta nenhuma)', () => {
     expect(sent.some((s) => s.includes('📥'))).toBe(true);
   });
 
-  it('documento SEM legenda pergunta o que fazer e NÃO enfileira nada', async () => {
+  it('documento SEM legenda pergunta o que fazer e NêO enfileira nada', async () => {
     const addedArgs: string[][] = [];
     const deps = makeDeps(addedArgs);
     let downloadCalled = false;
@@ -368,7 +368,7 @@ describe('bot — message:document (bug: anexo sem resposta nenhuma)', () => {
     expect(sent.some((s) => s.toLowerCase().includes('legenda'))).toBe(true);
   });
 
-  it('documento GRANDE demais é recusado com mensagem clara e NÃO enfileira nada nem baixa', async () => {
+  it('documento GRANDE demais é recusado com mensagem clara e NêO enfileira nada nem baixa', async () => {
     const addedArgs: string[][] = [];
     const deps = makeDeps(addedArgs);
     let downloadCalled = false;
@@ -380,7 +380,7 @@ describe('bot — message:document (bug: anexo sem resposta nenhuma)', () => {
     expect(sent.some((s) => s.includes('❌'))).toBe(true);
   });
 
-  it('chat fora do allowlist não recebe NENHUMA resposta a um documento (mantém o silêncio do allowlist)', async () => {
+  it('chat fora do allowlist nêo recebe NENHUMA resposta a um documento (mantém o silêncio do allowlist)', async () => {
     const addedArgs: string[][] = [];
     const deps = makeDeps(addedArgs);
     const { bot, sent } = wireBot(deps);
@@ -412,8 +412,8 @@ describe('bot — message:document (bug: anexo sem resposta nenhuma)', () => {
   });
 });
 
-describe('bot — duas filas: uma fora do ar não bloqueia a outra', () => {
-  it('fila de texto indisponível não impede um submit de vídeo', async () => {
+describe('bot — duas filas: uma fora do ar nêo bloqueia a outra', () => {
+  it('fila de texto indisponível nêo impede um submit de vídeo', async () => {
     const videoAdded: string[][] = [];
     const textoAdded: string[][] = [];
     const deps = makeDeps(videoAdded, textoAdded);
@@ -424,7 +424,7 @@ describe('bot — duas filas: uma fora do ar não bloqueia a outra', () => {
     expect(sent.some((s) => s.includes('📥'))).toBe(true);
   });
 
-  it('fila de vídeo indisponível não impede um submit de texto (transcrever)', async () => {
+  it('fila de vídeo indisponível nêo impede um submit de texto (transcrever)', async () => {
     const videoAdded: string[][] = [];
     const textoAdded: string[][] = [];
     const deps = makeDeps(videoAdded, textoAdded);
@@ -435,7 +435,7 @@ describe('bot — duas filas: uma fora do ar não bloqueia a outra', () => {
     expect(sent.some((s) => s.includes('📥'))).toBe(true);
   });
 
-  it('fila de vídeo indisponível recusa só a instrução de vídeo, com aviso claro', async () => {
+  it('fila de vídeo indisponível recusa só a instruçêo de vídeo, com aviso claro', async () => {
     const videoAdded: string[][] = [];
     const textoAdded: string[][] = [];
     const deps = makeDeps(videoAdded, textoAdded);
@@ -447,8 +447,8 @@ describe('bot — duas filas: uma fora do ar não bloqueia a outra', () => {
   });
 });
 
-describe('bot — comando /reel (bug 2: path + descrição na mesma frase)', () => {
-  it('/reel <path> <descrição com imagem ilustrativa> enfileira reel com o caminho certo e visuais=true', async () => {
+describe('bot — comando /reel (bug 2: path + descriçêo na mesma frase)', () => {
+  it('/reel <path> <descriçêo com imagem ilustrativa> enfileira reel com o caminho certo e visuais=true', async () => {
     const videoAdded: string[][] = [];
     const deps = makeDeps(videoAdded);
     const { bot, sent } = wireBot(deps);
@@ -469,7 +469,7 @@ describe('bot — comando /reel (bug 2: path + descrição na mesma frase)', () 
     expect(deps.state.get('video', 1)?.mover).toBe(true);
   });
 
-  it('/reel sem caminho e sem anexo orienta o usuário e NÃO enfileira nada', async () => {
+  it('/reel sem caminho e sem anexo orienta o usuário e NêO enfileira nada', async () => {
     const videoAdded: string[][] = [];
     const deps = makeDeps(videoAdded);
     const { bot, sent } = wireBot(deps);
@@ -478,7 +478,7 @@ describe('bot — comando /reel (bug 2: path + descrição na mesma frase)', () 
     expect(sent.some((s) => s.toLowerCase().includes('caminho'))).toBe(true);
   });
 
-  it('/reel com descrição mas sem token de caminho é recusado (não enfileira caminho bogus)', async () => {
+  it('/reel com descriçêo mas sem token de caminho é recusado (nêo enfileira caminho bogus)', async () => {
     const videoAdded: string[][] = [];
     const deps = makeDeps(videoAdded);
     const { bot, sent } = wireBot(deps);
@@ -487,7 +487,7 @@ describe('bot — comando /reel (bug 2: path + descrição na mesma frase)', () 
     expect(sent.some((s) => s.includes('❌') && s.toLowerCase().includes('caminho'))).toBe(true);
   });
 
-  it('chat fora do allowlist não recebe resposta a /reel (allowlist continua valendo)', async () => {
+  it('chat fora do allowlist nêo recebe resposta a /reel (allowlist continua valendo)', async () => {
     const videoAdded: string[][] = [];
     const deps = makeDeps(videoAdded);
     const { bot, sent } = wireBot(deps);
@@ -498,7 +498,7 @@ describe('bot — comando /reel (bug 2: path + descrição na mesma frase)', () 
 });
 
 describe('bot — comandos com id ambíguo entre filas (V#5 vs T#5)', () => {
-  it('/status com id nu existindo nas duas filas pergunta qual, e não age em nenhuma', async () => {
+  it('/status com id nu existindo nas duas filas pergunta qual, e nêo age em nenhuma', async () => {
     const deps = makeDeps([]);
     deps.state.track({ queue: 'video', jobId: 5, chatId: 1, dest: null, destToken: null, pesquisa: false });
     deps.state.track({ queue: 'texto', jobId: 5, chatId: 1, dest: null, destToken: null, pesquisa: false });
@@ -603,8 +603,8 @@ describe('bot — /enviar', () => {
 });
 
 // ---------------------------------------------------------------------------------------------
-// /reel <pasta> — modo pasta/batch: um job de reel por vídeo dentro da pasta (topo, não
-// recursivo), mesma descrição/flags pra todos, reusando o MESMO submit() do modo arquivo único.
+// /reel <pasta> — modo pasta/batch: um job de reel por vídeo dentro da pasta (topo, nêo
+// recursivo), mesma descriçêo/flags pra todos, reusando o MESMO submit() do modo arquivo único.
 // ---------------------------------------------------------------------------------------------
 describe('bot — /reel modo pasta (batch)', () => {
   const projetosDir = join(tmpdir(), 'inemaccvbot-test-reel-batch-projetos');
@@ -614,13 +614,13 @@ describe('bot — /reel modo pasta (batch)', () => {
   const bigFolderDir = join(tmpdir(), 'inemaccvbot-test-reel-batch-big');
   const noPermFolderDir = join(tmpdir(), 'inemaccvbot-test-reel-batch-noperm');
 
-  /** Igual a `makeDeps`, mas com jobId incremental (a fake padrão sempre devolve 1, o que colide
+  /** Igual a `makeDeps`, mas com jobId incremental (a fake padrêo sempre devolve 1, o que colide
    * ao enfileirar vários jobs na mesma fila — o daemon real nunca faria isso). */
   function makeBatchDeps(videoAdded: string[][]): BotDeps {
     let nextId = 0;
     return {
       videoClient: { add: async (args: string[]) => { videoAdded.push(args); nextId += 1; return nextId; }, ping: async () => true } as any,
-      textoClient: { add: async () => { throw new Error('não deveria enfileirar em texto'); }, ping: async () => true } as any,
+      textoClient: { add: async () => { throw new Error('nêo deveria enfileirar em texto'); }, ping: async () => true } as any,
       state: new StateStore(':memory:'),
       defs: DEFS,
       interpret: (async () => ({ ok: false, error: 'n/a' })) as any,
@@ -657,7 +657,7 @@ describe('bot — /reel modo pasta (batch)', () => {
     rmSync(noPermFolderDir, { recursive: true, force: true, ...(process.platform !== 'win32' ? {} : {}) });
   });
 
-  it('pasta com 3 vídeos + 1 não-vídeo + 1 dotfile enfileira exatamente 3 reels, propagando visuais e dest', async () => {
+  it('pasta com 3 vídeos + 1 nêo-vídeo + 1 dotfile enfileira exatamente 3 reels, propagando visuais e dest', async () => {
     const videoAdded: string[][] = [];
     const deps = makeBatchDeps(videoAdded);
     const { bot, sent } = wireBotWithCfg(deps, folderCfg);
@@ -676,7 +676,7 @@ describe('bot — /reel modo pasta (batch)', () => {
     expect(sent.some((s) => s.includes('📥') && s.includes('3 reels'))).toBe(true);
   });
 
-  it('path de arquivo único (não pasta) continua enfileirando só 1 reel (comportamento inalterado)', async () => {
+  it('path de arquivo único (nêo pasta) continua enfileirando só 1 reel (comportamento inalterado)', async () => {
     const videoAdded: string[][] = [];
     const deps = makeBatchDeps(videoAdded);
     const { bot, sent } = wireBotWithCfg(deps, folderCfg);
@@ -685,7 +685,7 @@ describe('bot — /reel modo pasta (batch)', () => {
     expect(sent.some((s) => s.includes('📥') && s.includes('V#1'))).toBe(true);
   });
 
-  it('pasta vazia não enfileira nada e responde com aviso claro', async () => {
+  it('pasta vazia nêo enfileira nada e responde com aviso claro', async () => {
     const videoAdded: string[][] = [];
     const deps = makeBatchDeps(videoAdded);
     const { bot, sent } = wireBotWithCfg(deps, folderCfg);
@@ -705,7 +705,7 @@ describe('bot — /reel modo pasta (batch)', () => {
     expect(finalReply.toLowerCase()).toContain('bastante tempo');
   });
 
-  it('pasta sem permissão de leitura responde com erro claro e não derruba o processo', async () => {
+  it('pasta sem permissêo de leitura responde com erro claro e nêo derruba o processo', async () => {
     mkdirSync(noPermFolderDir, { recursive: true });
     writeFileSync(join(noPermFolderDir, 'x.mp4'), 'fake');
     const { chmodSync } = await import('node:fs');
@@ -722,7 +722,7 @@ describe('bot — /reel modo pasta (batch)', () => {
     }
   });
 
-  it('resposta da pasta grande (35 refs) não estoura o limite de 4096 do Telegram', async () => {
+  it('resposta da pasta grande (35 refs) nêo estoura o limite de 4096 do Telegram', async () => {
     const videoAdded: string[][] = [];
     const deps = makeBatchDeps(videoAdded);
     const { bot, sent } = wireBotWithCfg(deps, folderCfg);

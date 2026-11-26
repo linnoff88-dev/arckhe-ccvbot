@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Bot Telegram fino (`@inemaccvbot`) que submete jobs de vídeo à fila `mkivideos`, informa fila/status, notifica conclusão e entrega o vídeo no destino `yt-pub-livesN/imports/videos`.
+**Goal:** Bot Telegram fino (`@inemaccvbot`) que submete jobs de vídeo à fila `mkivideos`, informa fila/status, notifica conclusêo e entrega o vídeo no destino `yt-pub-livesN/imports/videos`.
 
 **Architecture:** Cliente fino do daemon `mkivideos` (systemd já rodando). Submit via CLI (`node ~/projetos/mkivideos/dist/cli.js` com `MKIVIDEOS_DB`), consulta via API JSON do dashboard (`http://localhost:3142/api/video-jobs?token=...`). Parser leve linha-a-linha com fallback `claude -p` (Opus). Watcher com poll de 60s + SQLite local mínimo para saber quais jobs notificar em qual chat.
 
@@ -11,12 +11,12 @@
 ## Global Constraints
 
 - Spec: `docs/superpowers/specs/2026-07-16-inemaccvbot-design.md` — em conflito, o spec vence.
-- **Nunca criar conteúdo fora de uma skill registrada** — instrução sem skill mapeável é recusada com explicação.
+- **Nunca criar conteúdo fora de uma skill registrada** — instruçêo sem skill mapeável é recusada com explicaçêo.
 - Skills do lançamento: `explicativo`, `curso`, `demo` (mkivideos `skill: 'explicativo' | 'curso' | 'demo'`).
-- Acesso: só chat ids em `ALLOWED_CHAT_IDS`; mensagens de fora são ignoradas em silêncio (apenas log).
+- Acesso: só chat ids em `ALLOWED_CHAT_IDS`; mensagens de fora sêo ignoradas em silêncio (apenas log).
 - `.env` NUNCA commitado (`.gitignore` já cobre; conferir antes de todo commit).
-- Fallback de interpretação: `claude --model opus -p` (esforço médio é o default da conta — não passar flag de esforço).
-- **Decisão de implementação (refina o spec):** o move para o destino é delegado ao mkivideos via `--pasta <dest>` (recurso nativo, comprovado no job #40: `result_path` cai dentro do `dest`). O bot cria o diretório destino no submit (`mkdir -p`) e o watcher confere/notifica. Se `result_path` não estiver no destino, notifica com o caminho real (fallback do spec).
+- Fallback de interpretaçêo: `claude --model opus -p` (esforço médio é o default da conta — nêo passar flag de esforço).
+- **Decisêo de implementaçêo (refina o spec):** o move para o destino é delegado ao mkivideos via `--pasta <dest>` (recurso nativo, comprovado no job #40: `result_path` cai dentro do `dest`). O bot cria o diretório destino no submit (`mkdir -p`) e o watcher confere/notifica. Se `result_path` nêo estiver no destino, notifica com o caminho real (fallback do spec).
 - Autor git: `inematds <inematds@gmail.com>` (já configurado no repo).
 - Todo commit termina com `Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>`.
 
@@ -25,7 +25,7 @@
 - Daemon: `mkivideos.service` ativo; dashboard `http://localhost:3142`, token no `.env` (`MKIVIDEOS_TOKEN`).
 - CLI: `MKIVIDEOS_DB=/home/nmaldaner/projetos/mkivideos/mkivideos.db node /home/nmaldaner/projetos/mkivideos/dist/cli.js <cmd>`.
 - `add <explicativo|curso|demo> <input...> [--vertical] [--silencioso] [--pasta <dir>] [--curso <nome>] [--modulo <label>]` → stdout `enfileirado #ID (skill)...`.
-- `fila` / `stats` / `status <id>` / `cancelar <id>` → texto pronto pra repassar. `get <id>` → caminho do .mp4 (vazio se não pronto).
+- `fila` / `stats` / `status <id>` / `cancelar <id>` → texto pronto pra repassar. `get <id>` → caminho do .mp4 (vazio se nêo pronto).
 - `GET /api/video-jobs?token=$MKIVIDEOS_TOKEN` → `{"jobs":[{id, skill, input, opts, status, result_path, error, ...}]}`; `status ∈ queued|running|done|failed|canceled`.
 - O `input` é texto livre lido pelo agente do render — dá pra embutir instruções extras (ex.: caminho do briefing).
 
@@ -168,7 +168,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
 - [ ] **Step 5: Build + commit**
 
 Run: `npm run build && npm test`
-Expected: build OK; vitest reporta "no test files found" com exit 0 (se exitar 1 por não achar testes, adicione `passWithNoTests: true` no vitest.config.ts).
+Expected: build OK; vitest reporta "no test files found" com exit 0 (se exitar 1 por nêo achar testes, adicione `passWithNoTests: true` no vitest.config.ts).
 
 ```bash
 git add package.json package-lock.json tsconfig.json vitest.config.ts .env.example config/skills.json src/config.ts
@@ -187,7 +187,7 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 
 **Interfaces:**
 - Consumes: nada.
-- Produces: `resolveDest(token: string, projetosDir: string): string | null` — `'lives3'` → `<projetosDir>/yt-pub-lives3/imports/videos`; `null` se a pasta `yt-pub-lives3` não existir. `listDests(projetosDir: string): string[]` — tokens válidos (`['lives1','lives2',...]`) ordenados numericamente, a partir das pastas `yt-pub-lives<N>` existentes.
+- Produces: `resolveDest(token: string, projetosDir: string): string | null` — `'lives3'` → `<projetosDir>/yt-pub-lives3/imports/videos`; `null` se a pasta `yt-pub-lives3` nêo existir. `listDests(projetosDir: string): string[]` — tokens válidos (`['lives1','lives2',...]`) ordenados numericamente, a partir das pastas `yt-pub-lives<N>` existentes.
 
 - [ ] **Step 1: Escrever teste que falha**
 
@@ -204,7 +204,7 @@ const base = join(tmpdir(), 'inemaccvbot-test-dests');
 beforeAll(() => {
   rmSync(base, { recursive: true, force: true });
   for (const n of [1, 2, 10]) mkdirSync(join(base, `yt-pub-lives${n}`), { recursive: true });
-  mkdirSync(join(base, 'yt-pub-livesx'), { recursive: true }); // não numérico: ignorar
+  mkdirSync(join(base, 'yt-pub-livesx'), { recursive: true }); // nêo numérico: ignorar
 });
 
 describe('resolveDest', () => {
@@ -217,7 +217,7 @@ describe('resolveDest', () => {
   it('recusa lives inexistente', () => {
     expect(resolveDest('lives99', base)).toBeNull();
   });
-  it('recusa token que não é livesN', () => {
+  it('recusa token que nêo é livesN', () => {
     expect(resolveDest('qualquercoisa', base)).toBeNull();
   });
 });
@@ -232,7 +232,7 @@ describe('listDests', () => {
 - [ ] **Step 2: Rodar e ver falhar**
 
 Run: `npx vitest run src/dests.test.ts`
-Expected: FAIL (módulo `./dests.js` não existe).
+Expected: FAIL (módulo `./dests.js` nêo existe).
 
 - [ ] **Step 3: Implementar `src/dests.ts`**
 
@@ -240,7 +240,7 @@ Expected: FAIL (módulo `./dests.js` não existe).
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-/** 'lives3' → <projetosDir>/yt-pub-lives3/imports/videos (null se a pasta do projeto não existir). */
+/** 'lives3' → <projetosDir>/yt-pub-lives3/imports/videos (null se a pasta do projeto nêo existir). */
 export function resolveDest(token: string, projetosDir: string): string | null {
   const m = token.trim().toLowerCase().match(/^lives(\d+)$/);
   if (!m) return null;
@@ -300,7 +300,7 @@ export interface Instruction {
 }
 export type LineResult =
   | { kind: 'instr'; instr: Instruction }
-  | { kind: 'free'; line: string }            // não casou o padrão → fallback Claude
+  | { kind: 'free'; line: string }            // nêo casou o padrêo → fallback Claude
   | { kind: 'error'; line: string; message: string }; // casou mas é inválido (ex.: destino)
 export function parseLine(line: string, skills: string[], projetosDir: string): LineResult;
 export function parseMessage(text: string, skills: string[], projetosDir: string): LineResult[];
@@ -336,7 +336,7 @@ describe('parseLine', () => {
     expect(r.instr.dest).toBe(join(base, 'yt-pub-lives3', 'imports', 'videos'));
   });
   it('campos em qualquer ordem + flag pesquisa', () => {
-    const r = parseLine('explicativo: Computação quântica | pesquisa | 9:16', SKILLS, base);
+    const r = parseLine('explicativo: Computaçêo quântica | pesquisa | 9:16', SKILLS, base);
     expect(r.kind).toBe('instr');
     if (r.kind !== 'instr') return;
     expect(r.instr.pesquisa).toBe(true);
@@ -350,7 +350,7 @@ describe('parseLine', () => {
     expect(r.instr.modulo).toBe('t1m1');
     expect(r.instr.input).toBe('https://x.io/skillsx/');
   });
-  it('destino inexistente → error, não free', () => {
+  it('destino inexistente → error, nêo free', () => {
     const r = parseLine('explicativo: X | lives99', SKILLS, base);
     expect(r.kind).toBe('error');
     if (r.kind !== 'error') return;
@@ -365,7 +365,7 @@ describe('parseLine', () => {
 });
 
 describe('parseMessage', () => {
-  it('uma instrução por linha, ignora linhas vazias', () => {
+  it('uma instruçêo por linha, ignora linhas vazias', () => {
     const rs = parseMessage('explicativo: A | lives3\n\ndemo: https://b.com', SKILLS, base);
     expect(rs).toHaveLength(2);
     expect(rs.every((r) => r.kind === 'instr')).toBe(true);
@@ -376,7 +376,7 @@ describe('parseMessage', () => {
 - [ ] **Step 2: Rodar e ver falhar**
 
 Run: `npx vitest run src/parser.test.ts`
-Expected: FAIL (módulo não existe).
+Expected: FAIL (módulo nêo existe).
 
 - [ ] **Step 3: Implementar `src/parser.ts`**
 
@@ -402,7 +402,7 @@ export type LineResult =
 /** Formato: `<skill>: <assunto/link> [| campo]*` — campos: 9:16|vertical, pesquisa, livesN, modulo X, curso X. */
 export function parseLine(line: string, skills: string[], projetosDir: string): LineResult {
   const trimmed = line.trim();
-  const m = trimmed.match(/^([a-zA-Zçãõéíóú-]+)\s*:\s*(.+)$/);
+  const m = trimmed.match(/^([a-zA-Zçêõéíóú-]+)\s*:\s*(.+)$/);
   if (!m) return { kind: 'free', line: trimmed };
   const skill = m[1].toLowerCase();
   if (!skills.includes(skill)) return { kind: 'free', line: trimmed };
@@ -423,7 +423,7 @@ export function parseLine(line: string, skills: string[], projetosDir: string): 
     if (cur) { instr.curso = cur[1].trim(); continue; }
     if (/^lives\d+$/i.test(lower)) {
       const dest = resolveDest(lower, projetosDir);
-      if (!dest) return { kind: 'error', line: trimmed, message: `destino "${lower}" não existe (pasta yt-pub-${lower} não encontrada)` };
+      if (!dest) return { kind: 'error', line: trimmed, message: `destino "${lower}" nêo existe (pasta yt-pub-${lower} nêo encontrada)` };
       instr.dest = dest;
       instr.destToken = lower;
       continue;
@@ -433,7 +433,7 @@ export function parseLine(line: string, skills: string[], projetosDir: string): 
   return { kind: 'instr', instr };
 }
 
-/** Uma instrução por linha; linhas vazias ignoradas. */
+/** Uma instruçêo por linha; linhas vazias ignoradas. */
 export function parseMessage(text: string, skills: string[], projetosDir: string): LineResult[] {
   return text
     .split('\n')
@@ -510,7 +510,7 @@ describe('buildAddArgs', () => {
       .toEqual(['add', 'curso', 'https://c.io', '--silencioso', '--curso', 'skillsx', '--modulo', 't1m1']);
   });
   it('recusa skill fora do registro', () => {
-    expect(() => buildAddArgs({ ...base, skill: 'carrossel' }, DEFS)).toThrow(/não registrada/);
+    expect(() => buildAddArgs({ ...base, skill: 'carrossel' }, DEFS)).toThrow(/nêo registrada/);
   });
 });
 ```
@@ -518,7 +518,7 @@ describe('buildAddArgs', () => {
 - [ ] **Step 2: Rodar e ver falhar**
 
 Run: `npx vitest run src/skills.test.ts`
-Expected: FAIL (módulo não existe).
+Expected: FAIL (módulo nêo existe).
 
 - [ ] **Step 3: Implementar `src/skills.ts`**
 
@@ -540,10 +540,10 @@ export function skillCommands(defs: SkillDef[]): string[] {
   return defs.map((d) => d.command);
 }
 
-/** Instrução validada → args do CLI mkivideos. Notificação é do bot (watcher), então sempre --silencioso. */
+/** Instruçêo validada → args do CLI mkivideos. Notificaçêo é do bot (watcher), entêo sempre --silencioso. */
 export function buildAddArgs(instr: Instruction, defs: SkillDef[]): string[] {
   const def = defs.find((d) => d.command === instr.skill);
-  if (!def) throw new Error(`skill não registrada: ${instr.skill}`);
+  if (!def) throw new Error(`skill nêo registrada: ${instr.skill}`);
   const args = ['add', def.mkiSkill, instr.input, '--silencioso'];
   if (instr.vertical) args.push('--vertical');
   if (instr.dest) args.push('--pasta', instr.dest);
@@ -586,7 +586,7 @@ export interface TrackedJob {
 export class StateStore {
   constructor(dbPath: string);              // ':memory:' nos testes
   track(j: Omit<TrackedJob, 'lastStatus' | 'createdAt'>): void;  // lastStatus inicial 'queued'
-  pending(): TrackedJob[];                  // lastStatus não terminal (queued|running)
+  pending(): TrackedJob[];                  // lastStatus nêo terminal (queued|running)
   setStatus(jobId: number, status: string): void;
   get(jobId: number): TrackedJob | undefined;
   close(): void;
@@ -625,7 +625,7 @@ describe('StateStore', () => {
 - [ ] **Step 2: Rodar e ver falhar**
 
 Run: `npx vitest run src/state.test.ts`
-Expected: FAIL (módulo não existe).
+Expected: FAIL (módulo nêo existe).
 
 - [ ] **Step 3: Implementar `src/state.ts`**
 
@@ -719,7 +719,7 @@ export type ExecFn = (args: string[]) => Promise<string>; // roda o CLI mkivideo
 export function parseAddOutput(out: string): number | null; // 'enfileirado #41 (...)' → 41
 export class QueueClient {
   constructor(cfg: { mkiDir: string; mkiDb: string; dashUrl: string; dashToken: string }, execFn?: ExecFn, fetchFn?: typeof fetch);
-  add(args: string[]): Promise<number>;      // throws se não conseguir extrair id
+  add(args: string[]): Promise<number>;      // throws se nêo conseguir extrair id
   jobs(): Promise<MkiJob[]>;                 // GET /api/video-jobs
   job(id: number): Promise<MkiJob | undefined>;
   fila(): Promise<string>; stats(): Promise<string>; status(id: number): Promise<string>;
@@ -776,7 +776,7 @@ describe('QueueClient', () => {
 - [ ] **Step 2: Rodar e ver falhar**
 
 Run: `npx vitest run src/queue-client.test.ts`
-Expected: FAIL (módulo não existe).
+Expected: FAIL (módulo nêo existe).
 
 - [ ] **Step 3: Implementar `src/queue-client.ts`**
 
@@ -885,7 +885,7 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 export type ClaudeRunner = (prompt: string, extraArgs?: string[]) => Promise<string>;
 export function buildInterpretPrompt(text: string, defs: SkillDef[], dests: string[]): string;
 export function buildResearchPrompt(assunto: string): string;
-// Interpreta texto livre → instruções validadas. {error} quando não mapeia pra skill registrada.
+// Interpreta texto livre → instruções validadas. {error} quando nêo mapeia pra skill registrada.
 export function interpretFreeText(text: string, defs: SkillDef[], projetosDir: string, run: ClaudeRunner):
   Promise<{ ok: true; instrs: Instruction[] } | { ok: false; error: string }>;
 // Pesquisa web → escreve briefing em <briefingsDir>/briefing-<timestamp>.md e devolve o caminho.
@@ -940,11 +940,11 @@ describe('interpretFreeText', () => {
     expect(r.error).toContain('carrossel');
   });
   it('recusa quando o Claude responde RECUSAR', async () => {
-    const r = await interpretFreeText('joga xadrez', DEFS, base, async () => 'RECUSAR: não é pedido de vídeo');
+    const r = await interpretFreeText('joga xadrez', DEFS, base, async () => 'RECUSAR: nêo é pedido de vídeo');
     expect(r.ok).toBe(false);
   });
   it('erro claro quando o JSON vem quebrado', async () => {
-    const r = await interpretFreeText('x', DEFS, base, async () => 'não sei');
+    const r = await interpretFreeText('x', DEFS, base, async () => 'nêo sei');
     expect(r.ok).toBe(false);
   });
 });
@@ -952,7 +952,7 @@ describe('interpretFreeText', () => {
 describe('researchBriefing', () => {
   it('salva o briefing e devolve o caminho', async () => {
     const dir = join(base, 'briefings');
-    const path = await researchBriefing('computação quântica', dir, async () => '# Briefing\nfatos...');
+    const path = await researchBriefing('computaçêo quântica', dir, async () => '# Briefing\nfatos...');
     expect(existsSync(path)).toBe(true);
     expect(readFileSync(path, 'utf8')).toContain('Briefing');
   });
@@ -962,7 +962,7 @@ describe('researchBriefing', () => {
 - [ ] **Step 2: Rodar e ver falhar**
 
 Run: `npx vitest run src/interpret.test.ts`
-Expected: FAIL (módulo não existe).
+Expected: FAIL (módulo nêo existe).
 
 - [ ] **Step 3: Implementar `src/interpret.ts`**
 
@@ -991,13 +991,13 @@ export function defaultClaudeRunner(): ClaudeRunner {
 export function buildInterpretPrompt(text: string, defs: SkillDef[], dests: string[]): string {
   const skillList = defs.map((d) => `- ${d.command}: ${d.description} (ex.: ${d.example})`).join('\n');
   return [
-    'Você traduz um pedido de criação de vídeo em jobs para uma fila. Responda APENAS com JSON (array), sem markdown.',
+    'Você traduz um pedido de criaçêo de vídeo em jobs para uma fila. Responda APENAS com JSON (array), sem markdown.',
     'Skills registradas (as ÚNICAS permitidas):',
     skillList,
     `Destinos válidos (campo "dest", opcional): ${dests.join(', ') || '(nenhum)'}`,
     'Formato de cada item: {"skill": string, "input": string (assunto ou link), "vertical": boolean, "dest": string|null, "pesquisa": boolean}',
     '"pesquisa"=true somente se o pedido mandar pesquisar o assunto antes.',
-    'Se o pedido NÃO mapear para nenhuma skill registrada, responda exatamente: RECUSAR: <motivo curto>',
+    'Se o pedido NêO mapear para nenhuma skill registrada, responda exatamente: RECUSAR: <motivo curto>',
     '',
     'Pedido:',
     text,
@@ -1023,21 +1023,21 @@ export async function interpretFreeText(
   try {
     const jsonText = out.replace(/^```(json)?/m, '').replace(/```$/m, '').trim();
     items = JSON.parse(jsonText);
-    if (!Array.isArray(items)) throw new Error('não é array');
+    if (!Array.isArray(items)) throw new Error('nêo é array');
   } catch {
-    return { ok: false, error: `não entendi o pedido (resposta inválida do interpretador): ${out.slice(0, 200)}` };
+    return { ok: false, error: `nêo entendi o pedido (resposta inválida do interpretador): ${out.slice(0, 200)}` };
   }
   const instrs: Instruction[] = [];
   for (const it of items) {
     if (!defs.some((d) => d.command === it.skill)) {
-      return { ok: false, error: `skill "${it.skill}" não registrada — só sei: ${defs.map((d) => d.command).join(', ')}` };
+      return { ok: false, error: `skill "${it.skill}" nêo registrada — só sei: ${defs.map((d) => d.command).join(', ')}` };
     }
     if (!it.input || typeof it.input !== 'string') return { ok: false, error: 'item sem "input"' };
     let dest: string | null = null;
     let destToken: string | null = null;
     if (it.dest) {
       dest = resolveDest(String(it.dest), projetosDir);
-      if (!dest) return { ok: false, error: `destino "${it.dest}" não existe` };
+      if (!dest) return { ok: false, error: `destino "${it.dest}" nêo existe` };
       destToken = String(it.dest).toLowerCase();
     }
     instrs.push({
@@ -1067,7 +1067,7 @@ export async function researchBriefing(assunto: string, briefingsDir: string, ru
 }
 ```
 
-**Nota (ESM):** `require` não existe em ESM — na implementação real, troque o wrapper `listDestTokens` por `import { listDests } from './dests.js'` no topo (não há ciclo: `dests.ts` não importa `interpret.ts`). O código acima mostra a intenção; o import direto é a forma correta.
+**Nota (ESM):** `require` nêo existe em ESM — na implementaçêo real, troque o wrapper `listDestTokens` por `import { listDests } from './dests.js'` no topo (nêo há ciclo: `dests.ts` nêo importa `interpret.ts`). O código acima mostra a intençêo; o import direto é a forma correta.
 
 - [ ] **Step 4: Rodar e ver passar**
 
@@ -1100,7 +1100,7 @@ export interface WatcherDeps {
   state: StateStore;
   notify: (chatId: number, text: string) => Promise<void>; // bot.api.sendMessage
 }
-export function doneMessage(job: MkiJob, tracked: TrackedJob): string;   // conclusão (nome, caminho, destino)
+export function doneMessage(job: MkiJob, tracked: TrackedJob): string;   // conclusêo (nome, caminho, destino)
 export function failMessage(job: MkiJob, tracked: TrackedJob): string;   // falha resumida
 export async function tick(deps: WatcherDeps): Promise<void>;            // 1 rodada de poll
 export function startWatcher(deps: WatcherDeps, intervalMs: number): () => void; // setInterval; retorna stop
@@ -1131,7 +1131,7 @@ describe('tick', () => {
       notify: async (_chat: number, text: string) => { sent.push(text); },
     };
     await tick(deps);
-    await tick(deps); // segunda rodada não repete
+    await tick(deps); // segunda rodada nêo repete
     expect(sent).toHaveLength(1);
     expect(sent[0]).toContain('mkivideo-1.mp4');
     expect(sent[0]).toContain('lives3');
@@ -1157,7 +1157,7 @@ describe('tick', () => {
     expect(sent).toHaveLength(0);
     expect(state.get(3)?.lastStatus).toBe('running');
   });
-  it('erro no poll não derruba (fila fora do ar)', async () => {
+  it('erro no poll nêo derruba (fila fora do ar)', async () => {
     const state = new StateStore(':memory:');
     state.track({ jobId: 4, chatId: 77, dest: null, destToken: null, briefing: null });
     await expect(tick({ jobs: async () => { throw new Error('down'); }, state, notify: async () => {} })).resolves.toBeUndefined();
@@ -1165,7 +1165,7 @@ describe('tick', () => {
 });
 
 describe('doneMessage', () => {
-  it('avisa quando o resultado NÃO caiu no destino pedido', () => {
+  it('avisa quando o resultado NêO caiu no destino pedido', () => {
     const msg = doneMessage(
       mkJob({ id: 5, status: 'done', result_path: '/outro/lugar/v.mp4' }),
       { jobId: 5, chatId: 1, dest: '/d/videos', destToken: 'lives3', briefing: null, lastStatus: 'running', createdAt: '' },
@@ -1179,7 +1179,7 @@ describe('doneMessage', () => {
 - [ ] **Step 2: Rodar e ver falhar**
 
 Run: `npx vitest run src/watcher.test.ts`
-Expected: FAIL (módulo não existe).
+Expected: FAIL (módulo nêo existe).
 
 - [ ] **Step 3: Implementar `src/watcher.ts`**
 
@@ -1250,7 +1250,7 @@ Expected: PASS (5 testes).
 
 ```bash
 git add src/watcher.ts src/watcher.test.ts
-git commit -m "feat: watcher de conclusão (poll 60s, notifica done/failed/canceled 1x)
+git commit -m "feat: watcher de conclusêo (poll 60s, notifica done/failed/canceled 1x)
 
 Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 ```
@@ -1282,14 +1282,14 @@ const DEFS: SkillDef[] = [
 describe('helpText', () => {
   it('cobre formato, exemplos, comandos e destinos', () => {
     const h = helpText(DEFS, ['lives1', 'lives2']);
-    for (const s of ['explicativo: X | 9:16 | lives3', '/fila', '/status', '/cancelar', '/enviar', '/skills', '/help', 'lives1', 'pesquisa', 'uma instrução por linha']) {
+    for (const s of ['explicativo: X | 9:16 | lives3', '/fila', '/status', '/cancelar', '/enviar', '/skills', '/help', 'lives1', 'pesquisa', 'uma instruçêo por linha']) {
       expect(h).toContain(s);
     }
   });
 });
 
 describe('skillsText', () => {
-  it('lista comando, descrição e exemplo', () => {
+  it('lista comando, descriçêo e exemplo', () => {
     const t = skillsText(DEFS);
     expect(t).toContain('explicativo');
     expect(t).toContain('vídeo explicativo');
@@ -1300,7 +1300,7 @@ describe('skillsText', () => {
 - [ ] **Step 2: Rodar e ver falhar**
 
 Run: `npx vitest run src/help.test.ts`
-Expected: FAIL (módulo não existe).
+Expected: FAIL (módulo nêo existe).
 
 - [ ] **Step 3: Implementar `src/help.ts`**
 
@@ -1315,12 +1315,12 @@ export function helpText(defs: SkillDef[], dests: string[]): string {
   return [
     '🤖 inemaccvbot — fila de vídeos (mkivideos)',
     '',
-    'Mande instruções em texto — uma instrução por linha = um job:',
+    'Mande instruções em texto — uma instruçêo por linha = um job:',
     '  <skill>: <assunto ou link> [| 9:16] [| pesquisa] [| livesN] [| modulo X] [| curso X]',
     '',
     'Exemplos:',
     ...defs.map((d) => `  ${d.example}`),
-    '  explicativo: Computação quântica | pesquisa | lives2',
+    '  explicativo: Computaçêo quântica | pesquisa | lives2',
     '',
     'Campos (qualquer ordem):',
     '  9:16 ou vertical — formato Shorts/Reels (default 16:9)',
@@ -1330,8 +1330,8 @@ export function helpText(defs: SkillDef[], dests: string[]): string {
     'Texto livre também funciona (o bot interpreta), mas SÓ com as skills registradas — nada é criado fora delas.',
     '',
     'Comandos:',
-    '  /fila — running + queued com posição',
-    '  /status [id] — detalhe do job (sem id: visão geral + stats)',
+    '  /fila — running + queued com posiçêo',
+    '  /status [id] — detalhe do job (sem id: visêo geral + stats)',
     '  /cancelar <id> — cancela job na fila',
     '  /enviar <id> — recebe o MP4 aqui (≤50 MB; acima, só o caminho)',
     '  /skills — o que o bot sabe fazer',
@@ -1377,7 +1377,7 @@ export function createBot(cfg: Config, deps: BotDeps): Bot {
   bot.use(async (ctx, next) => {
     const id = ctx.chat?.id;
     if (id === undefined || !cfg.allowedChatIds.includes(id)) {
-      console.warn(`[acesso] ignorando chat não autorizado: ${id} (@${ctx.from?.username ?? '?'})`);
+      console.warn(`[acesso] ignorando chat nêo autorizado: ${id} (@${ctx.from?.username ?? '?'})`);
       return;
     }
     await next();
@@ -1409,7 +1409,7 @@ export function createBot(cfg: Config, deps: BotDeps): Bot {
     const id = Number(ctx.match?.toString().trim());
     if (!Number.isInteger(id)) return ctx.reply('uso: /enviar <id>');
     const path = await deps.client.getPath(id);
-    if (!path || !existsSync(path)) return ctx.reply(`#${id} ainda não tem arquivo pronto`);
+    if (!path || !existsSync(path)) return ctx.reply(`#${id} ainda nêo tem arquivo pronto`);
     const size = statSync(path).size;
     if (size > MAX_SEND_BYTES) {
       return ctx.reply(`arquivo tem ${(size / 1e6).toFixed(0)} MB (limite do bot: 50 MB)\ncaminho: ${path}`);
@@ -1421,7 +1421,7 @@ export function createBot(cfg: Config, deps: BotDeps): Bot {
   bot.on('message:text', async (ctx) => {
     const text = ctx.message.text;
     if (text.startsWith('/')) return; // comando desconhecido
-    if (!(await deps.client.ping())) return ctx.reply('⚠️ fila mkivideos indisponível — instrução NÃO enfileirada, tenta de novo depois');
+    if (!(await deps.client.ping())) return ctx.reply('⚠️ fila mkivideos indisponível — instruçêo NêO enfileirada, tenta de novo depois');
 
     const results = parseMessage(text, commands, cfg.projetosDir);
     const replies: string[] = [];
@@ -1436,7 +1436,7 @@ export function createBot(cfg: Config, deps: BotDeps): Bot {
     if (freeLines.length) {
       await ctx.reply('🧠 interpretando com Claude…');
       const out = await interpretFreeText(freeLines.join('\n'), deps.defs, cfg.projetosDir, deps.claude);
-      if (!out.ok) replies.push(`❌ não deu: ${out.error}\nveja /help e /skills`);
+      if (!out.ok) replies.push(`❌ nêo deu: ${out.error}\nveja /help e /skills`);
       else for (const instr of out.instrs) replies.push(await submit(instr, ctx.chat.id, cfg, deps));
     }
 
@@ -1513,14 +1513,14 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 ### Task 10: Deploy systemd + smoke test ponta a ponta + README
 
 **Files:**
-- Create: `.env` (a partir do `.env.example` — NÃO commitar), `deploy/inemaccvbot.service`, `README.md`
+- Create: `.env` (a partir do `.env.example` — NêO commitar), `deploy/inemaccvbot.service`, `README.md`
 
 **Interfaces:**
 - Consumes: tudo. Produces: serviço rodando.
 
 - [ ] **Step 1: Criar `.env` real**
 
-Copiar `.env.example` → `.env`; preencher `TELEGRAM_BOT_TOKEN` (o usuário já forneceu o token na conversa — está no histórico; NÃO colocar em nenhum arquivo commitado) e `ALLOWED_CHAT_IDS`. Para descobrir o chat id: rodar o bot em dev (`npm run dev`), mandar "oi" pro `@inemaccvbot` no Telegram e ler o id no log de acesso negado (`[acesso] ignorando chat não autorizado: <ID>`); colocar esse id no `.env` e reiniciar.
+Copiar `.env.example` → `.env`; preencher `TELEGRAM_BOT_TOKEN` (o usuário já forneceu o token na conversa — está no histórico; NêO colocar em nenhum arquivo commitado) e `ALLOWED_CHAT_IDS`. Para descobrir o chat id: rodar o bot em dev (`npm run dev`), mandar "oi" pro `@inemaccvbot` no Telegram e ler o id no log de acesso negado (`[acesso] ignorando chat nêo autorizado: <ID>`); colocar esse id no `.env` e reiniciar.
 
 - [ ] **Step 2: Criar `deploy/inemaccvbot.service`**
 
@@ -1558,9 +1558,9 @@ Pedir ao usuário para mandar no `@inemaccvbot`:
 1. `/help` → ajuda completa. `/skills` → 3 skills.
 2. `/fila` → estado da fila mkivideos real.
 3. `explicativo: O que é um bot de fila | 9:16 | lives3` → resposta `📥 #N na fila…`; conferir `mki.sh status N` mostra o job com `dest`.
-4. Aguardar conclusão → notificação ✅ com caminho dentro de `~/projetos/yt-pub-lives3/imports/videos/`.
+4. Aguardar conclusêo → notificaçêo ✅ com caminho dentro de `~/projetos/yt-pub-lives3/imports/videos/`.
 5. `/enviar N` → vídeo chega no chat (se ≤50 MB).
-6. `fazum: negócio aí` → interpretação Claude → recusa educada com /help (nada mapeável) OU linha `carrossel: X` → recusa por skill não registrada.
+6. `fazum: negócio aí` → interpretaçêo Claude → recusa educada com /help (nada mapeável) OU linha `carrossel: X` → recusa por skill nêo registrada.
 
 Expected: todos os passos como descrito. Registrar qualquer desvio antes de dar por pronto.
 
@@ -1602,7 +1602,7 @@ A skill precisa existir na fila mkivideos.
 
 ```bash
 git add deploy/inemaccvbot.service README.md
-git status   # conferir que .env NÃO aparece
+git status   # conferir que .env NêO aparece
 git commit -m "feat: deploy systemd (user unit) + README
 
 Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
@@ -1612,6 +1612,6 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 
 ## Self-Review (feito na escrita do plano)
 
-- **Cobertura do spec:** parser híbrido (T3+T7), skills plugáveis (T4), fila via CLI+API (T6), watcher/notificação (T8), move via `--pasta` + verificação (T8/T9, decisão registrada em Global Constraints), pesquisa+briefing (T7/T9), allowlist silenciosa (T9), `/fila /status /cancelar /enviar /skills /help` (T9), systemd + `.env` (T10), erros e casos-limite (ping antes de submeter T9; destino inválido T3; move fora do destino T8; restart retoma via SQLite T5+T8).
+- **Cobertura do spec:** parser híbrido (T3+T7), skills plugáveis (T4), fila via CLI+API (T6), watcher/notificaçêo (T8), move via `--pasta` + verificaçêo (T8/T9, decisêo registrada em Global Constraints), pesquisa+briefing (T7/T9), allowlist silenciosa (T9), `/fila /status /cancelar /enviar /skills /help` (T9), systemd + `.env` (T10), erros e casos-limite (ping antes de submeter T9; destino inválido T3; move fora do destino T8; restart retoma via SQLite T5+T8).
 - **Placeholders:** nenhum — todo step tem código/comando/expectativa completos.
 - **Consistência de tipos:** `Instruction` (T3) consumida por T4/T7/T9; `MkiJob`/`QueueClient` (T6) por T8/T9; `StateStore`/`TrackedJob` (T5) por T8/T9; `SkillDef` (T4) por T7/T9; assinaturas conferidas.

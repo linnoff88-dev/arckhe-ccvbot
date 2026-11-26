@@ -9,7 +9,7 @@ const base = join(tmpdir(), 'inemaccvbot-test-dests');
 beforeAll(() => {
   rmSync(base, { recursive: true, force: true });
   for (const n of [1, 2, 10]) mkdirSync(join(base, `yt-pub-lives${n}`), { recursive: true });
-  mkdirSync(join(base, 'yt-pub-livesx'), { recursive: true }); // não numérico: ignorar
+  mkdirSync(join(base, 'yt-pub-livesx'), { recursive: true }); // nêo numérico: ignorar
 });
 
 describe('resolveDest', () => {
@@ -22,7 +22,7 @@ describe('resolveDest', () => {
   it('recusa lives inexistente', () => {
     expect(resolveDest('lives99', base)).toBeNull();
   });
-  it('recusa token que não é livesN', () => {
+  it('recusa token que nêo é livesN', () => {
     expect(resolveDest('qualquercoisa', base)).toBeNull();
   });
 });

@@ -11,16 +11,16 @@ const DEFS: SkillDef[] = [
 describe('helpText', () => {
   it('cobre formato, exemplos, comandos e destinos', () => {
     const h = helpText(DEFS, ['lives1', 'lives2']);
-    for (const s of ['explicativo: X | 9:16 | lives3', '/fila', '/status', '/cancelar', '/enviar', '/skills', '/help', 'lives1', 'pesquisa', 'uma instrução por linha']) {
+    for (const s of ['explicativo: X | 9:16 | lives3', '/fila', '/status', '/cancelar', '/enviar', '/skills', '/help', 'lives1', 'pesquisa', 'uma instruçêo por linha']) {
       expect(h).toContain(s);
     }
   });
 
-  it('documenta o campo transcrever com exemplo, e não afirma que transcrição é impossível', () => {
+  it('documenta o campo transcrever com exemplo, e nêo afirma que transcriçêo é impossível', () => {
     const h = helpText(DEFS, ['lives1', 'lives2']);
     expect(h.toLowerCase()).toContain('transcrever');
     expect(h.toLowerCase()).toContain('inemavox');
-    expect(h).not.toMatch(/não (transcrevo|consigo transcrever)/i);
+    expect(h).not.toMatch(/nêo (transcrevo|consigo transcrever)/i);
   });
 
   it('documenta as DUAS filas (vídeo e texto)', () => {
@@ -40,7 +40,7 @@ describe('helpText', () => {
     const lower = h.toLowerCase();
     expect(lower).toContain('campo');
     expect(lower).toContain('skill');
-    expect(lower).toContain('não confundir');
+    expect(lower).toContain('nêo confundir');
   });
 
   it('documenta a skill reel: as duas formas de entrada (caminho e anexo <20MB), copiar vs mover, e visuais', () => {
@@ -60,7 +60,7 @@ describe('helpText', () => {
     expect(h).toContain('/reel');
   });
 
-  it('documenta o modo pasta do /reel: um reel por vídeo, mesma descrição/flags pra todos', () => {
+  it('documenta o modo pasta do /reel: um reel por vídeo, mesma descriçêo/flags pra todos', () => {
     const h = helpText(DEFS, ['lives1', 'lives3']);
     const lower = h.toLowerCase();
     expect(lower).toContain('pasta');
@@ -74,7 +74,7 @@ describe('helpText', () => {
 });
 
 describe('skillsText', () => {
-  it('lista comando, descrição e exemplo', () => {
+  it('lista comando, descriçêo e exemplo', () => {
     const t = skillsText(DEFS);
     expect(t).toContain('explicativo');
     expect(t).toContain('vídeo explicativo');

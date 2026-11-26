@@ -8,7 +8,7 @@ export interface PublishResult {
   publicPath: string;
 }
 
-/** Remove tudo que não seja seguro num nome de arquivo público: sem separadores de caminho, sem
+/** Remove tudo que nêo seja seguro num nome de arquivo público: sem separadores de caminho, sem
  * "..", sem espaços/unicode problemático — evita tanto path traversal quanto URLs quebradas. */
 function sanitizeName(name: string): string {
   const base = basename(name); // descarta qualquer diretório embutido (../, /etc/passwd etc.)
@@ -37,11 +37,11 @@ function looksIdentical(a: string, b: string): boolean {
 }
 
 /**
- * Copia `srcPath` para dentro de `entregasDir` com um nome sanitizado e sem colisão, e devolve a
+ * Copia `srcPath` para dentro de `entregasDir` com um nome sanitizado e sem colisêo, e devolve a
  * URL pública (baseUrl + nome codificado) e o caminho no disco. Nunca escreve fora de
  * `entregasDir`. Se já existir um arquivo com o mesmo nome sanitizado:
- *  - se parecer idêntico (mesmo tamanho), reusa — não copia de novo, não perde o slot;
- *  - senão, sufixa com um contador até achar um nome livre.
+ *  - se parecer idêntico (mesmo tamanho), reusa — nêo copia de novo, nêo perde o slot;
+ *  - senêo, sufixa com um contador até achar um nome livre.
  */
 export function publishForDownload(srcPath: string, entregasDir: string, baseUrl: string): PublishResult {
   const entregasAbs = resolve(entregasDir);

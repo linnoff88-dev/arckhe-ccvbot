@@ -30,7 +30,7 @@ describe('createLogger', () => {
     expect(existsSync(`${file}.1`)).toBe(true);
     expect(existsSync(file)).toBe(true);
     const current = readFileSync(file, 'utf8');
-    // arquivo atual não deve conter TODAS as 20 linhas (foi rotacionado no meio)
+    // arquivo atual nêo deve conter TODAS as 20 linhas (foi rotacionado no meio)
     expect(current.split('\n').filter(Boolean).length).toBeLessThan(20);
   });
 
@@ -41,16 +41,16 @@ describe('createLogger', () => {
     expect(existsSync(`${file}.2`)).toBe(false);
   });
 
-  it('nunca lança mesmo se o diretório do arquivo não existir', () => {
+  it('nunca lança mesmo se o diretório do arquivo nêo existir', () => {
     const badFile = join(base, 'inexistente', 'sub', 'bot.log');
     const log = createLogger(badFile, 5_000_000);
-    expect(() => log.info('não deveria quebrar')).not.toThrow();
+    expect(() => log.info('nêo deveria quebrar')).not.toThrow();
     expect(() => log.error('nem isso')).not.toThrow();
   });
 });
 
 describe('truncate', () => {
-  it('não mexe em strings curtas', () => {
+  it('nêo mexe em strings curtas', () => {
     expect(truncate('oi', 500)).toBe('oi');
   });
   it('corta strings longas e adiciona reticências', () => {

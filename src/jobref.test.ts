@@ -33,7 +33,7 @@ describe('resolveJobArg', () => {
     const tracked = [{ queue: 'video' as const, jobId: 5 }];
     expect(resolveJobArg('5', tracked)).toEqual({ kind: 'ok', ref: { queue: 'video', jobId: 5 } });
   });
-  it('id nu é ambíguo quando existe em V e T pro mesmo chat — não adivinha', () => {
+  it('id nu é ambíguo quando existe em V e T pro mesmo chat — nêo adivinha', () => {
     const tracked = [{ queue: 'video' as const, jobId: 5 }, { queue: 'texto' as const, jobId: 5 }];
     const r = resolveJobArg('5', tracked);
     expect(r.kind).toBe('ambiguous');
@@ -44,10 +44,10 @@ describe('resolveJobArg', () => {
       expect(r.candidates).toHaveLength(2);
     }
   });
-  it('id nu não rastreado devolve notfound', () => {
+  it('id nu nêo rastreado devolve notfound', () => {
     expect(resolveJobArg('99', [{ queue: 'video', jobId: 5 }])).toEqual({ kind: 'notfound' });
   });
-  it('argumento não numérico e sem prefixo devolve notfound', () => {
+  it('argumento nêo numérico e sem prefixo devolve notfound', () => {
     expect(resolveJobArg('abc', [])).toEqual({ kind: 'notfound' });
   });
 });

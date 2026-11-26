@@ -37,7 +37,7 @@ describe('parsePromoclubArg', () => {
     expect(parsePromoclubArg('status')).toEqual({ kind: 'status', assunto: null });
     expect(parsePromoclubArg('status avatar digital')).toEqual({ kind: 'status', assunto: 'avatar digital' });
   });
-  it('statuslog (não confunde com status)', () => {
+  it('statuslog (nêo confunde com status)', () => {
     expect(parsePromoclubArg('statuslog')).toEqual({ kind: 'statuslog' });
   });
   it('statustext exige assunto', () => {
@@ -96,7 +96,7 @@ describe('runFase1', () => {
     expect(msg).toContain('criadores');
     expect(loadState(dir, 'avatar')?.publicos.jovens.fase).toBe('aguardando-render');
   });
-  it('runner que lança → mensagem de falha com instrução de conserto, sem lançar', async () => {
+  it('runner que lança → mensagem de falha com instruçêo de conserto, sem lançar', async () => {
     const dir = tmp();
     const s = newPromoState('Avatar', ['jovens'], 1, 42);
     const msg = await runFase1(s, dir, vi.fn(async () => { throw new Error('claude explodiu'); }), { info: vi.fn(), warn: vi.fn(), error: vi.fn() });
@@ -139,7 +139,7 @@ describe('baixarTick', () => {
     expect(enqueueReel).toHaveBeenCalledWith(join(dir, 'output', 'avatar', 'avatares', 'avatar-jovens-v1.mp4'), 'jovens', s);
   });
 
-  it('render ainda processando → não faz nada', async () => {
+  it('render ainda processando → nêo faz nada', async () => {
     const dir = tmp();
     const s = ready(dir);
     const heygen = fakeHeygen({ listByTitle: async () => new Map([['avatar-jovens-v1', { videoId: 'abc', status: 'processing' }]]) });
@@ -170,7 +170,7 @@ describe('baixarTick', () => {
   });
 });
 
-describe('título curto na geração (fix truncamento/download)', () => {
+describe('título curto na geraçêo (fix truncamento/download)', () => {
   it('tituloCurto é P<id>-<publico>-v<N> e cabe folgado abaixo de 48 chars', () => {
     expect(tituloCurto(16, 'empreendedores', 1)).toBe('P16-empreendedores-v1');
     expect(tituloCurto(16, 'empreendedores', 1).length).toBeLessThan(48);
@@ -185,7 +185,7 @@ describe('título curto na geração (fix truncamento/download)', () => {
     expect(s.publicos.tecnicos.titulo).toBe('P7-tecnicos-v1');
   });
 
-  it('aplicarTitulos não mexe em público já renderizado', () => {
+  it('aplicarTitulos nêo mexe em público já renderizado', () => {
     const s = newPromoState('Assunto', ['jovens'], 1, 42);
     s.id = 3;
     s.publicos.jovens.fase = 'reel-enfileirado';
@@ -230,10 +230,10 @@ describe('relatório final por fases', () => {
     expect(notify.mock.calls[0][1]).toContain('RELATÓRIO P#9');
     expect(loadState(dir, 'assunto-final')!.relatorioEnviado).toBe(true);
     await promoTick(deps);
-    expect(notify).toHaveBeenCalledTimes(1); // não repete
+    expect(notify).toHaveBeenCalledTimes(1); // nêo repete
   });
 
-  it('promoTick NÃO manda relatório enquanto um reel ainda roda', async () => {
+  it('promoTick NêO manda relatório enquanto um reel ainda roda', async () => {
     const dir = tmp();
     const s = newPromoState('Rodando', ['jovens'], 1, 42);
     s.publicos.jovens.fase = 'reel-enfileirado'; s.publicos.jovens.reelJob = 201;
@@ -245,7 +245,7 @@ describe('relatório final por fases', () => {
 });
 
 describe('resumePendingFase2 (retomada pós-restart)', () => {
-  it('re-dispara SÓ os públicos que ainda não estão no HeyGen', async () => {
+  it('re-dispara SÓ os públicos que ainda nêo estêo no HeyGen', async () => {
     const dir = tmp();
     const s = newPromoState('Retomar', ['jovens', 'criadores'], 1, 42);
     s.publicos.jovens.fase = 'aguardando-render';
@@ -263,7 +263,7 @@ describe('resumePendingFase2 (retomada pós-restart)', () => {
     expect(runner.mock.calls[0][0]).not.toContain('jovens'); // já submetido, pulado
   });
 
-  it('NÃO re-dispara se todos já estão no HeyGen', async () => {
+  it('NêO re-dispara se todos já estêo no HeyGen', async () => {
     const dir = tmp();
     const s = newPromoState('Tudo Submetido', ['jovens'], 1, 42);
     s.publicos.jovens.fase = 'aguardando-render';
@@ -275,7 +275,7 @@ describe('resumePendingFase2 (retomada pós-restart)', () => {
   });
 });
 
-describe('runFase2 — recuperação inline + render-falhou', () => {
+describe('runFase2 — recuperaçêo inline + render-falhou', () => {
   function aguardando(assunto: string, dir: string): PromoState {
     const s = newPromoState(assunto, ['jovens'], 1, 42);
     s.publicos.jovens.fase = 'aguardando-render';
@@ -283,7 +283,7 @@ describe('runFase2 — recuperação inline + render-falhou', () => {
     return s;
   }
 
-  it('faz 1 retry e recupera quando o vídeo aparece na 2ª passada (não marca falha)', async () => {
+  it('faz 1 retry e recupera quando o vídeo aparece na 2ª passada (nêo marca falha)', async () => {
     const dir = tmp();
     const s = aguardando('Avatar', dir);
     const runner = vi.fn(async () => 'ok');
@@ -355,19 +355,19 @@ describe('statusText / descrições', () => {
     expect(statusText([])).toContain('/promoclub');
   });
   it('reelDescricao embute o gatilho do público', () => {
-    expect(reelDescricaoFor('jovens')).toContain('profissão que ainda está nascendo');
+    expect(reelDescricaoFor('jovens')).toContain('profissêo que ainda está nascendo');
   });
   it('prompt da fase 1 cita skill, slug e commit sem push', () => {
     const s = newPromoState('Avatar', ['jovens'], 1, 42);
     const p = buildFase1Prompt(s);
     expect(p).toContain('inemaclub-textos');
     expect(p).toContain('textos/avatar/');
-    expect(p).toContain('NÃO faça push');
+    expect(p).toContain('NêO faça push');
   });
 });
 
 describe('isComplete', () => {
-  it('true só quando todos os públicos estão em reel-enfileirado', () => {
+  it('true só quando todos os públicos estêo em reel-enfileirado', () => {
     const s = newPromoState('X', ['jovens', 'criadores'], 1, 42);
     expect(isComplete(s)).toBe(false);
     s.publicos.jovens.fase = 'reel-enfileirado';
@@ -381,33 +381,33 @@ describe('extractFala / textosText', () => {
   const md = [
     '# Título — jovens', '',
     'Assunto: contexto qualquer.', '',
-    '## Versão 1 — "gancho"',
+    '## Versêo 1 — "gancho"',
     '### FALA (texto para o HeyGen — falar exatamente isto)',
-    'Esta é a fala da versão um, uma frase só.',
-    '### SOBREPOSIÇÕES DE TELA (fase do reel — NÃO falar)',
-    '- Headline: NÃO DEVE APARECER',
-    '', '## Versão 2 — "outro"',
+    'Esta é a fala da versêo um, uma frase só.',
+    '### SOBREPOSIÇÕES DE TELA (fase do reel — NêO falar)',
+    '- Headline: NêO DEVE APARECER',
+    '', '## Versêo 2 — "outro"',
     '### FALA (texto para o HeyGen)',
-    'Fala da versão dois.',
+    'Fala da versêo dois.',
     '### SOBREPOSIÇÕES', '- x',
   ].join('\n');
 
-  it('extractFala pega só a FALA da versão pedida, sem sobreposições', () => {
-    expect(extractFala(md, 1)).toBe('Esta é a fala da versão um, uma frase só.');
-    expect(extractFala(md, 2)).toBe('Fala da versão dois.');
+  it('extractFala pega só a FALA da versêo pedida, sem sobreposições', () => {
+    expect(extractFala(md, 1)).toBe('Esta é a fala da versêo um, uma frase só.');
+    expect(extractFala(md, 2)).toBe('Fala da versêo dois.');
     expect(extractFala(md, 3)).toBeNull();
   });
 
-  it('textosText lista a FALA por canal e ignora quem não tem arquivo', () => {
+  it('textosText lista a FALA por canal e ignora quem nêo tem arquivo', () => {
     const dir = tmp();
     const s = newPromoState('Avatar', ['jovens', 'criadores'], 1, 42);
     mkdirSync(join(dir, 'textos', 'avatar'), { recursive: true });
     writeFileSync(join(dir, 'textos', 'avatar', 'jovens.md'), md);
     const txt = textosText(s, dir);
     expect(txt).toContain('jovens → lives22');
-    expect(txt).toContain('Esta é a fala da versão um');
-    expect(txt).not.toContain('NÃO DEVE APARECER');
+    expect(txt).toContain('Esta é a fala da versêo um');
+    expect(txt).not.toContain('NêO DEVE APARECER');
     expect(txt).toContain('criadores → lives30');
-    expect(txt).toContain('sem texto'); // criadores não tem arquivo
+    expect(txt).toContain('sem texto'); // criadores nêo tem arquivo
   });
 });

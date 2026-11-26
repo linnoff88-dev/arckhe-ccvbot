@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>inemaccvbot — bot Telegram fino da fila de vídeos</title>
-<meta name="description" content="Bot Telegram (@inemaccvbot) que enfileira vídeos na fila mkivideos a partir de instruções em texto — uma linha por job, skills registradas, notificação e entrega automática.">
+<meta name="description" content="Bot Telegram (@inemaccvbot) que enfileira vídeos na fila mkivideos a partir de instruções em texto — uma linha por job, skills registradas, notificaçêo e entrega automática.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -118,7 +118,7 @@
     <a class="sec" href="#oque">O que é</a>
     <a class="sec" href="#fluxo">Como funciona</a>
     <a class="sec" href="#guia">Guia de uso</a>
-    <a class="sec" href="#operacao">Operação</a>
+    <a class="sec" href="#operacao">Operaçêo</a>
     <a class="sec" href="#exemplos">Exemplos</a>
     <a class="sec" href="#roadmap">Roadmap</a>
     <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button>
@@ -132,7 +132,7 @@
     <div>
       <span class="chip">Bot Telegram · fila de vídeos</span>
       <h1>Uma linha no Telegram vira <span class="amb">um vídeo na fila</span></h1>
-      <p class="lead">@inemaccvbot é o cliente fino da fila mkivideos: manda instrução em texto,
+      <p class="lead">@inemaccvbot é o cliente fino da fila mkivideos: manda instruçêo em texto,
       ele enfileira, avisa quando termina e entrega o MP4 — sem renderizar nada por conta própria.</p>
       <div class="cta">
         <a class="btn" href="#guia">Começar o guia</a>
@@ -145,27 +145,27 @@
 
 <section id="oque"><div class="wrap">
   <span class="chip">O que é</span>
-  <h2>Cliente fino, não motor de fila</h2>
-  <p class="sub">O inemaccvbot não renderiza vídeo nenhum. Ele traduz mensagens do Telegram em jobs
+  <h2>Cliente fino, nêo motor de fila</h2>
+  <p class="sub">O inemaccvbot nêo renderiza vídeo nenhum. Ele traduz mensagens do Telegram em jobs
   para a fila <a href="https://github.com/inematds/mkivideos" target="_blank" rel="noopener">mkivideos</a>
   (daemon systemd já rodando), acompanha o andamento e entrega o resultado — nunca cria conteúdo
   fora de uma skill registrada.</p>
   <div class="grid g3">
-    <div class="card"><h3>📋 Uma linha, um job</h3><p>Cada linha da mensagem vira uma instrução independente — várias linhas enfileiram vários vídeos de uma vez.</p></div>
-    <div class="card"><h3>🔒 Skills registradas só</h3><p>Instrução que não mapeia para <code>explicativo</code>, <code>curso</code> ou <code>demo</code> é recusada com explicação — o bot enfileira o que consegue mapear e avisa o que não vai fazer.</p></div>
-    <div class="card"><h3>🔐 Allowlist silenciosa</h3><p>Só chat ids em <code>ALLOWED_CHAT_IDS</code> são atendidos; qualquer outro é ignorado em silêncio e logado.</p></div>
+    <div class="card"><h3>📋 Uma linha, um job</h3><p>Cada linha da mensagem vira uma instruçêo independente — várias linhas enfileiram vários vídeos de uma vez.</p></div>
+    <div class="card"><h3>🔒 Skills registradas só</h3><p>Instruçêo que nêo mapeia para <code>explicativo</code>, <code>curso</code> ou <code>demo</code> é recusada com explicaçêo — o bot enfileira o que consegue mapear e avisa o que nêo vai fazer.</p></div>
+    <div class="card"><h3>🔐 Allowlist silenciosa</h3><p>Só chat ids em <code>ALLOWED_CHAT_IDS</code> sêo atendidos; qualquer outro é ignorado em silêncio e logado.</p></div>
   </div>
 </div></section>
 
 <section id="fluxo"><div class="wrap">
   <span class="chip">Como funciona</span>
-  <h2>Telegram → fila → notificação</h2>
-  <p class="sub">O parser tenta primeiro o formato leve (uma linha por job); texto fora do padrão cai
+  <h2>Telegram → fila → notificaçêo</h2>
+  <p class="sub">O parser tenta primeiro o formato leve (uma linha por job); texto fora do padrêo cai
   no fallback <code>claude -p</code> (Opus, esforço médio), que só traduz — nunca pesquisa nem
   renderiza.</p>
   <div class="diagram">
-    <svg viewBox="-10 -20 1140 700" role="img" aria-label="Diagrama: você manda instrução no Telegram; o inemaccvbot (allowlist, parser ou Claude, ping de saúde) só enfileira via mkivideos add, sem renderizar; a fila mkivideos (externa) serializa e distribui pra 4 caminhos de skill conforme o comando — explicativo/curso/demo usam as skills de vídeo com pesquisa web e narração opcionais, transcrever/dublar delegam pro inemavox, reel usa a skill reel-edita-inema (reel empilhado a partir de avatar), reelinematds usa a skill reel-edita-inematds (reel pessoal produzido a partir de um bruto vertical); o resultado pronto vai para o destino (livesN ou pasta padrão da skill); o watcher do bot faz poll a cada 60s e notifica de volta no Telegram.">
-      <title>Fluxo do inemaccvbot: Telegram → bot (fino) → fila mkivideos → 4 caminhos de skill → destino → notificação de volta</title>
+    <svg viewBox="-10 -20 1140 700" role="img" aria-label="Diagrama: você manda instruçêo no Telegram; o inemaccvbot (allowlist, parser ou Claude, ping de saúde) só enfileira via mkivideos add, sem renderizar; a fila mkivideos (externa) serializa e distribui pra 4 caminhos de skill conforme o comando — explicativo/curso/demo usam as skills de vídeo com pesquisa web e narraçêo opcionais, transcrever/dublar delegam pro inemavox, reel usa a skill reel-edita-inema (reel empilhado a partir de avatar), reelinematds usa a skill reel-edita-inematds (reel pessoal produzido a partir de um bruto vertical); o resultado pronto vai para o destino (livesN ou pasta padrêo da skill); o watcher do bot faz poll a cada 60s e notifica de volta no Telegram.">
+      <title>Fluxo do inemaccvbot: Telegram → bot (fino) → fila mkivideos → 4 caminhos de skill → destino → notificaçêo de volta</title>
       <defs>
         <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path class="arrowhead" d="M0,0 L6,3 L0,6 Z"/></marker>
         <marker id="arrowhead-back" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path class="arrowhead back" d="M0,0 L6,3 L0,6 Z"/></marker>
@@ -208,7 +208,7 @@
       <text class="sub" x="730" y="63" text-anchor="middle">agente claude -p usa</text>
       <text class="sub" x="730" y="77" text-anchor="middle">video-explicativo / videos-cursos-inema /</text>
       <text class="sub" x="730" y="91" text-anchor="middle">video-demonstrativo</text>
-      <text class="sub" x="730" y="109" text-anchor="middle">+ pesquisa web / narração (opcionais)</text>
+      <text class="sub" x="730" y="109" text-anchor="middle">+ pesquisa web / narraçêo (opcionais)</text>
 
       <!-- lane 2: inemavox -->
       <rect class="box club" x="595" y="150" width="270" height="110" rx="10"/>
@@ -216,7 +216,7 @@
       <text class="sub" x="730" y="200" text-anchor="middle">delega direto pro inemavox</text>
       <text class="sub" x="730" y="214" text-anchor="middle">transcrever_v1.py → .txt/.srt</text>
       <text class="sub" x="730" y="228" text-anchor="middle">dublar_pro_v5.py → .mp4 dublado</text>
-      <text class="sub" x="730" y="246" text-anchor="middle" style="font-weight:700">fila "texto" (não é vídeo)</text>
+      <text class="sub" x="730" y="246" text-anchor="middle" style="font-weight:700">fila "texto" (nêo é vídeo)</text>
 
       <!-- lane 3: reel-edita-inema -->
       <rect class="box bot" x="595" y="280" width="270" height="110" rx="10"/>
@@ -239,7 +239,7 @@
       <rect class="box" x="925" y="225" width="150" height="110" rx="10"/>
       <text class="lbl" x="1000" y="263" text-anchor="middle">Destino</text>
       <text class="sub" x="1000" y="283" text-anchor="middle">livesN, ou pasta</text>
-      <text class="sub" x="1000" y="297" text-anchor="middle">padrão da skill</text>
+      <text class="sub" x="1000" y="297" text-anchor="middle">padrêo da skill</text>
       <text class="sub" x="1000" y="313" text-anchor="middle">(MP4/TXT/SRT)</text>
 
       <!-- forward: você -> bot -> fila -->
@@ -260,15 +260,15 @@
 
       <!-- back arrow: watcher notifica -->
       <path class="arrow back" d="M1000,335 C 1000,600 272,600 272,342"/>
-      <text class="sub" x="636" y="614" text-anchor="middle" style="fill:var(--sky)">watcher.ts do bot faz poll a cada 60s e notifica de volta (nome, caminho, duração, destino, narração/transcrição ou motivo da falha)</text>
-      <text class="sub" x="636" y="630" text-anchor="middle" style="fill:var(--sky)">reel e reelinematds são sempre CÓPIA por padrão — nunca movidos, o original fica intacto</text>
+      <text class="sub" x="636" y="614" text-anchor="middle" style="fill:var(--sky)">watcher.ts do bot faz poll a cada 60s e notifica de volta (nome, caminho, duraçêo, destino, narraçêo/transcriçêo ou motivo da falha)</text>
+      <text class="sub" x="636" y="630" text-anchor="middle" style="fill:var(--sky)">reel e reelinematds sêo sempre CÓPIA por padrêo — nunca movidos, o original fica intacto</text>
     </svg>
   </div>
   <div class="grid g3" style="margin-top:26px">
-    <div class="card"><h3>🔎 pesquisa</h3><p>Não roda no bot — só anexa uma instrução ao job. É o agente de render do mkivideos que pesquisa a web antes de escrever o roteiro (só nas skills de vídeo: explicativo/curso/demo).</p></div>
-    <div class="card"><h3>📝 narração/texto</h3><p>O bot escolhe um caminho em <code>NARRACOES_DIR</code> e pede ao agente para salvar ali a narração completa; o watcher entrega o arquivo (mensagem ou documento) quando o job termina.</p></div>
+    <div class="card"><h3>🔎 pesquisa</h3><p>Nêo roda no bot — só anexa uma instruçêo ao job. É o agente de render do mkivideos que pesquisa a web antes de escrever o roteiro (só nas skills de vídeo: explicativo/curso/demo).</p></div>
+    <div class="card"><h3>📝 narraçêo/texto</h3><p>O bot escolhe um caminho em <code>NARRACOES_DIR</code> e pede ao agente para salvar ali a narraçêo completa; o watcher entrega o arquivo (mensagem ou documento) quando o job termina.</p></div>
     <div class="card"><h3>🎯 livesN</h3><p>Ao terminar, o watcher move (skills de vídeo/inemavox) ou copia (<code>reel</code>/<code>reelinematds</code>, que preservam o original em <code>~/projetos/output/.../&lt;slug&gt;/</code>) o resultado pra <code>~/projetos/yt-pub-livesN/imports/videos</code>.</p></div>
-    <div class="card"><h3>🎬 reel vs reelinematds</h3><p><code>reel</code> monta um reel empilhado (headline + avatar + explicativo) a partir de um avatar HeyGen já pronto. <code>reelinematds</code> converte um bruto vertical seu (rosto falando, gravado sem edição) num reel produzido do zero — corte, tratamento visual, B-roll, legendas, cold open, CTA — com revisor independente antes de entregar.</p></div>
+    <div class="card"><h3>🎬 reel vs reelinematds</h3><p><code>reel</code> monta um reel empilhado (headline + avatar + explicativo) a partir de um avatar HeyGen já pronto. <code>reelinematds</code> converte um bruto vertical seu (rosto falando, gravado sem ediçêo) num reel produzido do zero — corte, tratamento visual, B-roll, legendas, cold open, CTA — com revisor independente antes de entregar.</p></div>
   </div>
 </div></section>
 
@@ -276,19 +276,19 @@
   <span class="chip">Pré-requisitos</span>
   <h2>O que precisa estar no ar</h2>
   <p class="sub">O bot é só a ponte — sem qualquer um destes, ele recusa enfileirar ou nem sobe. Nenhum
-  deles é opcional de fato, mesmo quando o bot não trava por causa deles no boot.</p>
+  deles é opcional de fato, mesmo quando o bot nêo trava por causa deles no boot.</p>
   <div class="grid g3">
-    <div class="card"><h3>Node 20+</h3><p>Runtime do bot (grammY + better-sqlite3). Testado com Node 24; <code>tsconfig.json</code> compila para ES2022/NodeNext, então qualquer LTS ativo (≥20) funciona.</p><pre><span class="c"># checar versão</span>
+    <div class="card"><h3>Node 20+</h3><p>Runtime do bot (grammY + better-sqlite3). Testado com Node 24; <code>tsconfig.json</code> compila para ES2022/NodeNext, entêo qualquer LTS ativo (≥20) funciona.</p><pre><span class="c"># checar versêo</span>
 <span class="k">node -v</span></pre></div>
-    <div class="card"><h3>Daemon mkivideos</h3><p>É o motor de verdade: dono da fila, do worker e do render. O bot faz <code>ping()</code> (<code>GET /api/stats</code>) antes de qualquer instrução — se estiver fora do ar, <strong>recusa enfileirar</strong> em vez de perder a mensagem em silêncio.</p><pre><span class="c"># status do daemon</span>
+    <div class="card"><h3>Daemon mkivideos</h3><p>É o motor de verdade: dono da fila, do worker e do render. O bot faz <code>ping()</code> (<code>GET /api/stats</code>) antes de qualquer instruçêo — se estiver fora do ar, <strong>recusa enfileirar</strong> em vez de perder a mensagem em silêncio.</p><pre><span class="c"># status do daemon</span>
 <span class="k">systemctl --user status mkivideos</span></pre></div>
-    <div class="card"><h3>CLI <code>claude</code></h3><p>Usado em <strong>dois</strong> pontos: o bot chama <code>claude --model opus -p</code> pra interpretar texto livre; e o próprio agente de render do mkivideos roda como sessão <code>claude -p</code> — é essa sessão que dá acesso à web quando a flag <code>pesquisa</code> é usada. Sem <code>claude</code> no PATH, nenhum dos dois funciona.</p><pre><span class="c"># checar instalação</span>
+    <div class="card"><h3>CLI <code>claude</code></h3><p>Usado em <strong>dois</strong> pontos: o bot chama <code>claude --model opus -p</code> pra interpretar texto livre; e o próprio agente de render do mkivideos roda como sessêo <code>claude -p</code> — é essa sessêo que dá acesso à web quando a flag <code>pesquisa</code> é usada. Sem <code>claude</code> no PATH, nenhum dos dois funciona.</p><pre><span class="c"># checar instalaçêo</span>
 <span class="k">claude --version</span></pre></div>
-    <div class="card"><h3>Skills envolvidas</h3><p>O bot só <strong>nomeia</strong> as skills em <code>config/skills.json</code> — quem precisa tê-las instaladas e utilizáveis é o <strong>agente de render do mkivideos</strong>, não o bot: <code>video-explicativo</code>, <code>videos-cursos-inema</code>, <code>video-demonstrativo</code> (vídeo), <code>reel-edita-inema</code> (reel empilhado, comando <code>reel</code>) e <code>reel-edita-inematds</code> (reel pessoal produzido, comando <code>reelinematds</code>). <code>transcrever</code>/<code>dublar</code> não usam skill do Claude Code — delegam direto pros scripts do inemavox.</p></div>
-    <div class="card"><h3>Token do BotFather + chat id</h3><p>Token do <code>@inemaccvbot</code> criado no <code>@BotFather</code>, mais o(s) chat id(s) autorizados — ambos vão no <code>.env</code>. Ver o passo 3 do guia abaixo pra descobrir o chat id sem cair na armadilha.</p><pre><span class="c"># nunca commitado</span>
+    <div class="card"><h3>Skills envolvidas</h3><p>O bot só <strong>nomeia</strong> as skills em <code>config/skills.json</code> — quem precisa tê-las instaladas e utilizáveis é o <strong>agente de render do mkivideos</strong>, nêo o bot: <code>video-explicativo</code>, <code>videos-cursos-inema</code>, <code>video-demonstrativo</code> (vídeo), <code>reel-edita-inema</code> (reel empilhado, comando <code>reel</code>) e <code>reel-edita-inematds</code> (reel pessoal produzido, comando <code>reelinematds</code>). <code>transcrever</code>/<code>dublar</code> nêo usam skill do Claude Code — delegam direto pros scripts do inemavox.</p></div>
+    <div class="card"><h3>Token do BotFather + chat id</h3><p>Token do <code>@inemaccvbot</code> criado no <code>@BotFather</code>, mais o(s) chat id(s) autorizados — ambos vêo no <code>.env</code>. Ver o passo 3 do guia abaixo pra descobrir o chat id sem cair na armadilha.</p><pre><span class="c"># nunca commitado</span>
 <span class="k">TELEGRAM_BOT_TOKEN=&lt;seu-token-do-botfather&gt;
 ALLOWED_CHAT_IDS=&lt;seu-chat-id&gt;</span></pre></div>
-    <div class="card"><h3>Pastas <code>yt-pub-lives&lt;N&gt;</code></h3><p>Só necessárias se você usar o campo <code>livesN</code> (destino) numa instrução. Sem a pasta, o vídeo fica no output padrão da skill mesmo — e a instrução com <code>livesN</code> inexistente é recusada listando os destinos válidos.</p></div>
+    <div class="card"><h3>Pastas <code>yt-pub-lives&lt;N&gt;</code></h3><p>Só necessárias se você usar o campo <code>livesN</code> (destino) numa instruçêo. Sem a pasta, o vídeo fica no output padrêo da skill mesmo — e a instruçêo com <code>livesN</code> inexistente é recusada listando os destinos válidos.</p></div>
     <div class="card"><h3><code>better-sqlite3</code> nativo</h3><p>Guarda o estado local (<code>job id ↔ chat id/flags</code>) em <code>state.db</code>. É um binário nativo — <code>npm i</code> compila/baixa um addon C++ pra sua plataforma (em geral já vem pronto via prebuilt binary do pacote, sem precisar de toolchain de build).</p></div>
   </div>
 </div></section>
@@ -300,7 +300,7 @@ ALLOWED_CHAT_IDS=&lt;seu-chat-id&gt;</span></pre></div>
 
   <div class="step"><div class="b">1</div><div>
     <h3>Clonar, instalar, copiar o <code>.env</code></h3>
-    <p>Instala as dependências de produção (grammY, dotenv, better-sqlite3) e cria o arquivo de config.</p>
+    <p>Instala as dependências de produçêo (grammY, dotenv, better-sqlite3) e cria o arquivo de config.</p>
 <pre><span class="k">git clone https://github.com/inematds/inemaccvbot.git
 cd inemaccvbot
 npm i
@@ -315,8 +315,8 @@ cp .env.example .env</span>  <span class="c"># depois preenche token, chat id et
 
   <div class="step"><div class="b">3</div><div>
     <h3>Descobrir seu chat id (a armadilha)</h3>
-    <p>O bot <strong>exige</strong> <code>ALLOWED_CHAT_IDS</code> pra sequer subir (<code>loadConfig</code> lança erro se faltar) — ou seja, não dá pra rodar o bot e ler o chat id no log dele, porque ele nem inicia sem essa variável. O jeito é perguntar direto pra API do Telegram, com o próprio token:</p>
-<pre><span class="c"># 1. mande qualquer mensagem pro seu bot no Telegram (ele não responde ainda, tudo bem)
+    <p>O bot <strong>exige</strong> <code>ALLOWED_CHAT_IDS</code> pra sequer subir (<code>loadConfig</code> lança erro se faltar) — ou seja, nêo dá pra rodar o bot e ler o chat id no log dele, porque ele nem inicia sem essa variável. O jeito é perguntar direto pra API do Telegram, com o próprio token:</p>
+<pre><span class="c"># 1. mande qualquer mensagem pro seu bot no Telegram (ele nêo responde ainda, tudo bem)
 # 2. rode isto (timeout=25 é um long-poll — sem ele, costuma voltar vazio):</span>
 <span class="k">curl "https://api.telegram.org/bot&lt;seu-token-do-botfather&gt;/getUpdates?timeout=25"</span>
 <span class="c"># 3. no JSON, o chat id está em result[0].message.chat.id</span></pre>
@@ -334,7 +334,7 @@ cp .env.example .env</span>  <span class="c"># depois preenche token, chat id et
 
   <div class="step"><div class="b">5</div><div>
     <h3>Instalar como serviço systemd (uso contínuo)</h3>
-    <p>Registra a unit de usuário. Ver a seção <a href="#operacao">Operação do serviço</a> logo abaixo pra deixar isso realmente sempre ativo (inclusive após logout/reboot) e pro dia a dia de reiniciar/depurar.</p>
+    <p>Registra a unit de usuário. Ver a seçêo <a href="#operacao">Operaçêo do serviço</a> logo abaixo pra deixar isso realmente sempre ativo (inclusive após logout/reboot) e pro dia a dia de reiniciar/depurar.</p>
 <pre><span class="k">mkdir -p ~/.config/systemd/user
 cp deploy/inemaccvbot.service ~/.config/systemd/user/
 systemctl --user daemon-reload
@@ -345,7 +345,7 @@ systemctl --user enable --now inemaccvbot</span></pre>
     <h3>Mandar instruções no Telegram</h3>
     <p>Uma linha por job — cabem várias na mesma mensagem.</p>
 <pre><span class="k">explicativo: O que é RAG | 9:16 | lives3
-explicativo: Computação quântica | pesquisa | narracao | lives2
+explicativo: Computaçêo quântica | pesquisa | narracao | lives2
 curso: https://inematds.github.io/skillsx/ | modulo t1m1
 demo: https://app.exemplo.com | lives7</span></pre>
   </div></div>
@@ -353,20 +353,20 @@ demo: https://app.exemplo.com | lives7</span></pre>
   <div class="step"><div class="b">7</div><div>
     <h3>Acompanhar e receber</h3>
     <p>Comandos de controle da fila e entrega do resultado.</p>
-<pre><span class="k">/fila</span>            <span class="c"># running + queued com posição</span>
-<span class="k">/status &lt;id&gt;</span>     <span class="c"># detalhe do job (sem id: visão geral + stats)</span>
+<pre><span class="k">/fila</span>            <span class="c"># running + queued com posiçêo</span>
+<span class="k">/status &lt;id&gt;</span>     <span class="c"># detalhe do job (sem id: visêo geral + stats)</span>
 <span class="k">/cancelar &lt;id&gt;</span>   <span class="c"># cancela job na fila</span>
-<span class="k">/enviar &lt;id&gt;</span>     <span class="c"># manda o MP4 aqui (≤50 MB, senão só o caminho)</span>
+<span class="k">/enviar &lt;id&gt;</span>     <span class="c"># manda o MP4 aqui (≤50 MB, senêo só o caminho)</span>
 <span class="k">/skills</span>          <span class="c"># o que o bot sabe fazer</span>
 <span class="k">/help</span>            <span class="c"># ajuda completa (ou /start)</span></pre>
   </div></div>
 </div></section>
 
 <section id="operacao"><div class="wrap">
-  <span class="chip">Operação do serviço · systemd --user</span>
+  <span class="chip">Operaçêo do serviço · systemd --user</span>
   <h2>Deixar sempre ativo e saber reiniciar</h2>
   <p class="sub"><code>deploy/inemaccvbot.service</code> roda <code>node dist/index.js</code> com um <code>PATH</code>
-  explícito no unit — necessário porque uma unit de usuário do systemd <strong>não herda o PATH do seu
+  explícito no unit — necessário porque uma unit de usuário do systemd <strong>nêo herda o PATH do seu
   shell</strong>, e o bot chama <code>claude</code> e <code>node</code> via shell-out.</p>
 
   <div class="grid g2">
@@ -381,9 +381,9 @@ loginctl enable-linger $USER</span></pre>
       boot/login; <code>--now</code> já inicia agora. <code>Restart=on-failure</code> + <code>RestartSec=10</code>
       (já no unit) faz o bot voltar sozinho se o processo morrer.</p>
       <p><strong><code>loginctl enable-linger $USER</code> é o passo fácil de esquecer.</strong> Sem ele, uma
-      unit <code>--user</code> só existe enquanto você tem sessão de login aberta: o bot <strong>morre ao
-      deslogar</strong> e <strong>não sobe num reboot sem ninguém logado</strong>. Com o linger habilitado,
-      o systemd mantém os serviços <code>--user</code> rodando independente de sessão.</p>
+      unit <code>--user</code> só existe enquanto você tem sessêo de login aberta: o bot <strong>morre ao
+      deslogar</strong> e <strong>nêo sobe num reboot sem ninguém logado</strong>. Com o linger habilitado,
+      o systemd mantém os serviços <code>--user</code> rodando independente de sessêo.</p>
 <pre><span class="c"># conferir que está ativo</span>
 <span class="k">systemctl --user status inemaccvbot</span></pre>
     </div>
@@ -393,22 +393,22 @@ loginctl enable-linger $USER</span></pre>
 <span class="k">systemctl --user stop inemaccvbot</span>     <span class="c"># para</span>
 <span class="k">systemctl --user start inemaccvbot</span>    <span class="c"># inicia de novo</span>
 <span class="k">systemctl --user disable --now inemaccvbot</span>  <span class="c"># para de subir sozinho E para agora</span></pre>
-      <p><strong>Mudou código-fonte?</strong> Restart sozinho não basta — o serviço roda <code>dist/</code>,
-      não <code>src/</code>: <code>npm run build &amp;&amp; systemctl --user restart inemaccvbot</code>.
+      <p><strong>Mudou código-fonte?</strong> Restart sozinho nêo basta — o serviço roda <code>dist/</code>,
+      nêo <code>src/</code>: <code>npm run build &amp;&amp; systemctl --user restart inemaccvbot</code>.
       <strong>Mudou só o <code>.env</code>?</strong> Um <code>restart</code> simples já é suficiente
       (lido no boot do processo via <code>dotenv/config</code>).</p>
 <pre><span class="k">journalctl --user -u inemaccvbot -f</span>  <span class="c"># log do systemd, ao vivo</span>
-<span class="k">tail -f inemaccvbot.log</span>              <span class="c"># log próprio do bot (LOG_FILE), com rotação</span></pre>
+<span class="k">tail -f inemaccvbot.log</span>              <span class="c"># log próprio do bot (LOG_FILE), com rotaçêo</span></pre>
     </div>
   </div>
 
   <div class="card" style="margin-top:16px">
-    <h3>⚠️ Se o serviço não sobe</h3>
+    <h3>⚠️ Se o serviço nêo sobe</h3>
     <p>O erro aparece no <code>journalctl --user -u inemaccvbot -f</code>. As duas causas mais comuns:
     <strong>variável obrigatória faltando no <code>.env</code></strong> — <code>loadConfig</code> lança
     <code>variável obrigatória ausente no .env: &lt;NOME&gt;</code> explicitamente, sem precisar adivinhar; ou
-    <strong>o daemon mkivideos fora do ar</strong> — o bot ainda sobe (não depende do mkivideos pra iniciar),
-    mas toda instrução é recusada com "fila mkivideos indisponível" até <code>systemctl --user status
+    <strong>o daemon mkivideos fora do ar</strong> — o bot ainda sobe (nêo depende do mkivideos pra iniciar),
+    mas toda instruçêo é recusada com "fila mkivideos indisponível" até <code>systemctl --user status
     mkivideos</code> voltar a ficar ativo.</p>
   </div>
 </div></section>
@@ -419,23 +419,23 @@ loginctl enable-linger $USER</span></pre>
   <p class="sub">O formato é <code>&lt;skill&gt;: &lt;assunto ou link&gt; | campo | campo | ...</code>. Texto livre
   também funciona — Claude interpreta, mas só mapeando para skills registradas.</p>
   <div class="grid g2">
-    <div class="card"><h3>🎬 explicativo</h3><p><code>explicativo: O que é RAG | 9:16 | lives3</code><br>Vídeo explicativo PT-BR (skill <code>video-explicativo</code>). Campos aceitos por qualquer skill: <code>9:16</code>/<code>vertical</code> (default é <code>16:9</code>/<code>horizontal</code>), <code>pesquisa</code>/<code>pesquisar</code>, <code>narracao</code>/<code>narração</code>/<code>texto</code>, <code>livesN</code>.</p></div>
+    <div class="card"><h3>🎬 explicativo</h3><p><code>explicativo: O que é RAG | 9:16 | lives3</code><br>Vídeo explicativo PT-BR (skill <code>video-explicativo</code>). Campos aceitos por qualquer skill: <code>9:16</code>/<code>vertical</code> (default é <code>16:9</code>/<code>horizontal</code>), <code>pesquisa</code>/<code>pesquisar</code>, <code>narracao</code>/<code>narraçêo</code>/<code>texto</code>, <code>livesN</code>.</p></div>
     <div class="card"><h3>🎓 curso</h3><p><code>curso: https://inematds.github.io/skillsx/ | modulo t1m1</code><br>Vídeo de curso INEMA a partir do link (skill <code>videos-cursos-inema</code>). Campos: <code>modulo X</code>, <code>curso X</code>.</p></div>
     <div class="card"><h3>🖥️ demo</h3><p><code>demo: https://app.exemplo.com | lives7</code><br>Vídeo demonstrativo de um app/site (skill <code>video-demonstrativo</code>).</p></div>
     <div class="card"><h3>🎬 reel</h3><p><code>/reel /home/user/avatar.mp4 quero com texto e imagem ilustrativa</code><br>Reel 9:16 empilhado a partir de avatar HeyGen (skill <code>reel-edita-inema</code>). Também aceita <code>reel: &lt;caminho&gt; | lives3</code> ou anexo &lt;20 MB com legenda "reel".</p></div>
     <div class="card"><h3>🚀 reelinematds</h3><p><code>/reelinematds /home/user/bruto.mp4 sem música</code><br>Reel pessoal produzido a partir de um bruto vertical (skill <code>reel-edita-inematds</code>) — corte, PiP/B-roll, legendas, cold open, CTA final, revisor. Mesmos campos do <code>reel</code>.</p></div>
-    <div class="card"><h3>💬 texto livre</h3><p><code>&lt;url&gt; crie um vídeo explicativo ... e me retorne também a narração em texto</code><br>Cai no fallback Claude — extrai todo job que mapeia e avisa <code>⚠️ não vou fazer: ...</code> só para o que sobra fora do escopo.</p></div>
+    <div class="card"><h3>💬 texto livre</h3><p><code>&lt;url&gt; crie um vídeo explicativo ... e me retorne também a narraçêo em texto</code><br>Cai no fallback Claude — extrai todo job que mapeia e avisa <code>⚠️ nêo vou fazer: ...</code> só para o que sobra fora do escopo.</p></div>
   </div>
 </div></section>
 
 <section id="roadmap"><div class="wrap">
   <span class="chip">Roadmap</span>
   <h2>O que vem depois</h2>
-  <p class="sub">O v1 (spec <code>docs/superpowers/specs/2026-07-16-inemaccvbot-design.md</code>) está implementado e revisado. Itens abaixo são evolução, não bug — ver <code>docs/V2-BACKLOG.md</code>.</p>
-  <div class="phase"><div class="tag">v2</div><div class="d"><strong>Skill de carrossel</strong><span>Virá de uma parte do <code>timesmkt3</code> (ainda não existe). Quando existir, basta adicionar entrada em <code>config/skills.json</code> e reiniciar — o registro é plugável, sem mudança de código.</span></div></div>
-  <div class="phase"><div class="tag">residual</div><div class="d"><strong>Guarda de espaço em <code>--pasta</code></strong><span>Único slot argv sem validação de espaço (só alcançável via <code>PROJETOS_DIR</code>, config de operador — não input de usuário).</span></div></div>
+  <p class="sub">O v1 (spec <code>docs/superpowers/specs/2026-07-16-inemaccvbot-design.md</code>) está implementado e revisado. Itens abaixo sêo evoluçêo, nêo bug — ver <code>docs/V2-BACKLOG.md</code>.</p>
+  <div class="phase"><div class="tag">v2</div><div class="d"><strong>Skill de carrossel</strong><span>Virá de uma parte do <code>timesmkt3</code> (ainda nêo existe). Quando existir, basta adicionar entrada em <code>config/skills.json</code> e reiniciar — o registro é plugável, sem mudança de código.</span></div></div>
+  <div class="phase"><div class="tag">residual</div><div class="d"><strong>Guarda de espaço em <code>--pasta</code></strong><span>Único slot argv sem validaçêo de espaço (só alcançável via <code>PROJETOS_DIR</code>, config de operador — nêo input de usuário).</span></div></div>
   <div class="phase"><div class="tag">residual</div><div class="d"><strong>Token <code>--</code> no assunto</strong><span>É engolido pelo loop de flags do mkivideos (pré-existente, cosmético, só afeta usuários da allowlist).</span></div></div>
-  <div class="phase"><div class="tag">residual</div><div class="d"><strong>Log de <code>ALLOWED_CHAT_IDS</code></strong><span>Entrada malformada falha fechado em silêncio (seguro, mas um typo vira "o bot não responde" sem explicação); sugestão é logar os ids carregados no boot.</span></div></div>
+  <div class="phase"><div class="tag">residual</div><div class="d"><strong>Log de <code>ALLOWED_CHAT_IDS</code></strong><span>Entrada malformada falha fechado em silêncio (seguro, mas um typo vira "o bot nêo responde" sem explicaçêo); sugestêo é logar os ids carregados no boot.</span></div></div>
 </div></section>
 
 <footer>

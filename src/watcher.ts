@@ -18,13 +18,13 @@ export interface WatcherDeps {
   queues: QueueSource[];
   state: StateStore;
   notify: (chatId: number, text: string) => Promise<void>;
-  /** Entrega a narração salva pelo agente de render (texto curto inline ou arquivo). Opcional —
-   * quando ausente, `tick` segue funcionando normalmente (só não entrega narração). */
+  /** Entrega a narraçêo salva pelo agente de render (texto curto inline ou arquivo). Opcional —
+   * quando ausente, `tick` segue funcionando normalmente (só nêo entrega narraçêo). */
   sendNarration?: (chatId: number, path: string) => Promise<void>;
   log?: Logger;
 }
 
-/** `14m` / `1h2m` / `45s` — null se algum timestamp faltar (nunca inventa duração). */
+/** `14m` / `1h2m` / `45s` — null se algum timestamp faltar (nunca inventa duraçêo). */
 export function formatDuration(startedAt?: number | null, finishedAt?: number | null): string | null {
   if (startedAt == null || finishedAt == null) return null;
   const totalSeconds = finishedAt - startedAt;
@@ -37,14 +37,14 @@ export function formatDuration(startedAt?: number | null, finishedAt?: number | 
   return `${s}s`;
 }
 
-/** Resultado da cópia/movimentação feita pelo WATCHER pra jobs `reel` (nunca `--pasta` — ver
+/** Resultado da cópia/movimentaçêo feita pelo WATCHER pra jobs `reel` (nunca `--pasta` — ver
  * skills.ts). `ok:false` nunca é silencioso: `doneMessage` sempre relata a falha mantendo o
- * caminho original, nunca afirmando sucesso que não aconteceu. */
+ * caminho original, nunca afirmando sucesso que nêo aconteceu. */
 export interface ReelDestOutcome { mode: 'copy' | 'move'; ok: boolean; error?: string }
 
 /**
  * Copia (default) ou move (`mover`=true) `resultPath` pra dentro de `destDir`. Idempotente pro caso
- * de MOVE: se uma tick anterior já moveu o arquivo (notify falhou depois, então a tick rodou de
+ * de MOVE: se uma tick anterior já moveu o arquivo (notify falhou depois, entêo a tick rodou de
  * novo) — original sumiu mas o destino já existe — trata como sucesso sem tentar de novo.
  */
 export function applyReelDest(resultPath: string, destDir: string, mover: boolean): ReelDestOutcome {
@@ -62,16 +62,16 @@ export function applyReelDest(resultPath: string, destDir: string, mover: boolea
 }
 
 /** `narrationAvailable` só é relevante quando `tracked.narracaoPath` está setado — indica se o
- * arquivo de narração existe no disco (o watcher checa isso no momento do tick, antes de chamar
- * esta função pura). Sem isso, nunca afirma que a narração foi entregue.
- * `reelOutcome` (só pra jobs `reel` com destino): resultado real da cópia/movimentação feita pelo
+ * arquivo de narraçêo existe no disco (o watcher checa isso no momento do tick, antes de chamar
+ * esta funçêo pura). Sem isso, nunca afirma que a narraçêo foi entregue.
+ * `reelOutcome` (só pra jobs `reel` com destino): resultado real da cópia/movimentaçêo feita pelo
  * watcher — quando presente, substitui a lógica legada de "ficou dentro/fora do destino" (que
  * assume que `--pasta` já moveu o arquivo, o que NUNCA acontece pra `reel`). */
 export function doneMessage(job: MkiJob, tracked: TrackedJob, narrationAvailable?: boolean, reelOutcome?: ReelDestOutcome): string {
   const ref = formatJobRef({ queue: tracked.queue, jobId: job.id });
   const lines = [`✅ ${ref} pronto (${job.skill})`, `📄 ${job.result_path ?? '(sem caminho)'}`];
   const duration = formatDuration(job.started_at, job.finished_at);
-  if (duration) lines.push(`⏱ duração: ${duration}`);
+  if (duration) lines.push(`⏱ duraçêo: ${duration}`);
   if (reelOutcome) {
     if (reelOutcome.ok) {
       lines.push(reelOutcome.mode === 'move'
@@ -89,11 +89,11 @@ export function doneMessage(job: MkiJob, tracked: TrackedJob, narrationAvailable
     }
   }
   if (tracked.pesquisa) lines.push('🔎 com pesquisa');
-  if (tracked.transcrever) lines.push('🎙️ com transcrição pedida');
+  if (tracked.transcrever) lines.push('🎙️ com transcriçêo pedida');
   if (tracked.narracaoPath) {
     lines.push(narrationAvailable
-      ? '📝 narração em texto: enviando a seguir'
-      : '⚠️ narração em texto pedida, mas o agente não gerou o arquivo — nada foi entregue');
+      ? '📝 narraçêo em texto: enviando a seguir'
+      : '⚠️ narraçêo em texto pedida, mas o agente nêo gerou o arquivo — nada foi entregue');
   }
   lines.push(`use /enviar ${ref} para receber o arquivo`);
   return lines.join('\n');
@@ -137,7 +137,7 @@ export async function tick(deps: WatcherDeps): Promise<void> {
       if (!job && src.jobById) {
         // Job caiu fora da janela de 50 de jobs() (ex.: várias linhas numa mensagem só
         // empurraram jobs mais velhos pra fora) — busca individual em vez de pular,
-        // senão o job fica pending() pra sempre e nunca notifica.
+        // senêo o job fica pending() pra sempre e nunca notifica.
         try { job = await src.jobById(t.jobId); } catch (e) {
           log.error(`[watcher] jobById falhou (${src.queue}): ${(e as Error).message}`);
         }
@@ -161,27 +161,27 @@ export async function tick(deps: WatcherDeps): Promise<void> {
         : null;
 
       if (terminalMessage === null) {
-        // Transição não-terminal (ex.: queued -> running): nada a notificar, nada a perder.
+        // Transiçêo nêo-terminal (ex.: queued -> running): nada a notificar, nada a perder.
         deps.state.setStatus(t.queue, t.jobId, job.status);
         continue;
       }
 
       try {
         await deps.notify(t.chatId, terminalMessage);
-        // Só persiste o status terminal DEPOIS do notify ter sucesso, senão o job
-        // some de pending() e a notificação nunca é reentregue.
+        // Só persiste o status terminal DEPOIS do notify ter sucesso, senêo o job
+        // some de pending() e a notificaçêo nunca é reentregue.
         deps.state.setStatus(t.queue, t.jobId, job.status);
         log.info(`[notificado] chat ${t.chatId}: job ${ref} -> ${job.status}`);
       } catch (e) {
         log.error(`[watcher] notify falhou (job ${ref}): ${(e as Error).message}`);
-        continue; // não tenta entregar narração sem antes garantir o aviso principal
+        continue; // nêo tenta entregar narraçêo sem antes garantir o aviso principal
       }
 
-      // Entrega da narração é best-effort e NÃO pode derrubar o aviso principal (já entregue acima).
+      // Entrega da narraçêo é best-effort e NêO pode derrubar o aviso principal (já entregue acima).
       if (job.status === 'done' && narrationAvailable && t.narracaoPath && deps.sendNarration) {
         try {
           await deps.sendNarration(t.chatId, t.narracaoPath);
-          log.info(`[narração entregue] chat ${t.chatId}: job ${ref}`);
+          log.info(`[narraçêo entregue] chat ${t.chatId}: job ${ref}`);
         } catch (e) {
           log.error(`[watcher] sendNarration falhou (job ${ref}): ${(e as Error).message}`);
         }
