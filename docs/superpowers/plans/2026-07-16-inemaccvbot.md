@@ -17,7 +17,7 @@
 - `.env` NUNCA commitado (`.gitignore` já cobre; conferir antes de todo commit).
 - Fallback de interpretação: `claude --model opus -p` (esforço médio é o default da conta — não passar flag de esforço).
 - **Decisão de implementação (refina o spec):** o move para o destino é delegado ao mkivideos via `--pasta <dest>` (recurso nativo, comprovado no job #40: `result_path` cai dentro do `dest`). O bot cria o diretório destino no submit (`mkdir -p`) e o watcher confere/notifica. Se `result_path` não estiver no destino, notifica com o caminho real (fallback do spec).
-- Autor git: `inematds <inematds@gmail.com>` (já configurado no repo).
+- Autor git: `linnoff88-dev <linnoff88-dev@gmail.com>` (já configurado no repo).
 - Todo commit termina com `Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>`.
 
 ### Fatos do mkivideos (verificados em 2026-07-16)
@@ -115,7 +115,7 @@ PROJETOS_DIR=/home/nmaldaner/projetos
     "command": "curso",
     "mkiSkill": "curso",
     "description": "vídeo de curso INEMA a partir do link (skill videos-cursos-inema)",
-    "example": "curso: https://inematds.github.io/skillsx/ | modulo t1m1"
+    "example": "curso: https://linnoff88-dev.github.io/arckhe-skillsx/ | modulo t1m1"
   },
   {
     "command": "demo",
@@ -1586,7 +1586,7 @@ notifica quando termina e move o vídeo para `yt-pub-livesN/imports/videos`.
 ## Uso (no Telegram)
 
     explicativo: O que é RAG | 9:16 | lives3
-    curso: https://inematds.github.io/skillsx/ | modulo t1m1
+    curso: https://linnoff88-dev.github.io/arckhe-skillsx/ | modulo t1m1
     demo: https://app.exemplo.com | lives7
 
 Comandos: `/fila`, `/status [id]`, `/cancelar <id>`, `/enviar <id>`, `/skills`, `/help`.

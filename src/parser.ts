@@ -44,16 +44,16 @@ export function parseLine(line: string, skills: string[], projetosDir: string): 
   if (!input) return { kind: 'error', line: trimmed, message: 'faltou o assunto/link depois do ":"' };
   const fields = rawFields.filter(Boolean);
 
-  // `reel`/`reelinematds`: o "input" é um CAMINHO de MP4 (avatar HeyGen / bruto vertical), não um
+  // `reel`/`reellinnoff88-dev`: o "input" é um CAMINHO de MP4 (avatar HeyGen / bruto vertical), não um
   // assunto/link — mas o usuário frequentemente digita o caminho seguido de uma descrição livre na
   // mesma frase (sem usar "|"), ex.: "reel: /p/a.mp4 quero com texto e imagem ilustrativa".
   // Separamos o PRIMEIRO token que parece caminho (começa com "/" ou "~") do resto: em `reel` isso
   // vira descrição mapeada pra "visuais" quando pede imagem/ilustração (modo 3 da reel-edita-inema)
-  // ou contexto extra; em `reelinematds` (skill sem modos) o resto sempre vira contexto extra —
-  // a skill reel-edita-inematds decide sozinha o tratamento, só recebe a instrução verbatim.
+  // ou contexto extra; em `reellinnoff88-dev` (skill sem modos) o resto sempre vira contexto extra —
+  // a skill reel-edita-linnoff88-dev decide sozinha o tratamento, só recebe a instrução verbatim.
   let reelDescricao: string | undefined;
   let reelVisuaisFromDesc = false;
-  if (skill === 'reel' || skill === 'reelinematds') {
+  if (skill === 'reel' || skill === 'reellinnoff88-dev') {
     const pathSplit = input.match(/^(\S+)(?:\s+([\s\S]*))?$/);
     const token = pathSplit ? pathSplit[1] : '';
     const rest = (pathSplit?.[2] ?? '').trim();
@@ -113,9 +113,9 @@ export function parseLine(line: string, skills: string[], projetosDir: string): 
     }
     return { kind: 'error', line: trimmed, message: `campo desconhecido: "${f}"` };
   }
-  // `reel`/`reelinematds`: o "input" é um CAMINHO de MP4, não um assunto/link — confere no disco
+  // `reel`/`reellinnoff88-dev`: o "input" é um CAMINHO de MP4, não um assunto/link — confere no disco
   // antes de enfileirar (a forma anexo já chega com o caminho baixado, então sempre existe).
-  if ((skill === 'reel' || skill === 'reelinematds') && !existsSync(instr.input)) {
+  if ((skill === 'reel' || skill === 'reellinnoff88-dev') && !existsSync(instr.input)) {
     return { kind: 'error', line: trimmed, message: `arquivo não encontrado: "${instr.input}" — confira o caminho` };
   }
   return { kind: 'instr', instr };

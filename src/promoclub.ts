@@ -204,7 +204,7 @@ export function buildFase1Prompt(state: PromoState): string {
     `Use a skill inemaclub-textos para gerar os roteiros do assunto P#${state.id ?? '?'} (${state.slug}) (slug ${state.slug})`,
     `para os públicos: ${pubs}. 3 versões por público, em textos/${state.slug}/<publico>.md`,
     '(seções FALA / SOBREPOSIÇÕES / ESTRUTURA, como a skill manda).',
-    'Ao final, faça git add dos arquivos gerados e um commit (autor inematds <inematds@gmail.com>)',
+    'Ao final, faça git add dos arquivos gerados e um commit (autor linnoff88-dev <linnoff88-dev@gmail.com>)',
     'com mensagem curta descrevendo o assunto. NÃO faça push. NÃO gere vídeos (fase 2 é outra etapa).',
   ].join(' ');
 }

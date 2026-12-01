@@ -36,8 +36,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .inema:hover{filter:brightness(1.15)}
+  nav .arckhe{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .arckhe:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -110,9 +110,9 @@
   <a class="brand" href="#top"><span class="emoji">🎬</span> inemaccvbot</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ</a>
     <span class="sep">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">PRO</a>
   </span>
   <div class="links">
     <a class="sec" href="#oque">O que é</a>
@@ -122,7 +122,7 @@
     <a class="sec" href="#exemplos">Exemplos</a>
     <a class="sec" href="#roadmap">Roadmap</a>
     <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button>
-    <a class="btn" href="https://github.com/inematds/inemaccvbot" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-inemaccvbot" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -136,7 +136,7 @@
       ele enfileira, avisa quando termina e entrega o MP4 — sem renderizar nada por conta própria.</p>
       <div class="cta">
         <a class="btn" href="#guia">Começar o guia</a>
-        <a class="btn ghost" href="https://github.com/inematds/inemaccvbot" target="_blank" rel="noopener">Ver no GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-inemaccvbot" target="_blank" rel="noopener">Ver no GitHub</a>
       </div>
     </div>
     <figure><img src="assets/hero.png" alt="inemaccvbot — bot Telegram cliente da fila mkivideos"></figure>
@@ -147,7 +147,7 @@
   <span class="chip">O que é</span>
   <h2>Cliente fino, não motor de fila</h2>
   <p class="sub">O inemaccvbot não renderiza vídeo nenhum. Ele traduz mensagens do Telegram em jobs
-  para a fila <a href="https://github.com/inematds/mkivideos" target="_blank" rel="noopener">mkivideos</a>
+  para a fila <a href="https://github.com/linnoff88-dev/arckhe-mkivideos" target="_blank" rel="noopener">mkivideos</a>
   (daemon systemd já rodando), acompanha o andamento e entrega o resultado — nunca cria conteúdo
   fora de uma skill registrada.</p>
   <div class="grid g3">
@@ -164,7 +164,7 @@
   no fallback <code>claude -p</code> (Opus, esforço médio), que só traduz — nunca pesquisa nem
   renderiza.</p>
   <div class="diagram">
-    <svg viewBox="-10 -20 1140 700" role="img" aria-label="Diagrama: você manda instrução no Telegram; o inemaccvbot (allowlist, parser ou Claude, ping de saúde) só enfileira via mkivideos add, sem renderizar; a fila mkivideos (externa) serializa e distribui pra 4 caminhos de skill conforme o comando — explicativo/curso/demo usam as skills de vídeo com pesquisa web e narração opcionais, transcrever/dublar delegam pro inemavox, reel usa a skill reel-edita-inema (reel empilhado a partir de avatar), reelinematds usa a skill reel-edita-inematds (reel pessoal produzido a partir de um bruto vertical); o resultado pronto vai para o destino (livesN ou pasta padrão da skill); o watcher do bot faz poll a cada 60s e notifica de volta no Telegram.">
+    <svg viewBox="-10 -20 1140 700" role="img" aria-label="Diagrama: você manda instrução no Telegram; o inemaccvbot (allowlist, parser ou Claude, ping de saúde) só enfileira via mkivideos add, sem renderizar; a fila mkivideos (externa) serializa e distribui pra 4 caminhos de skill conforme o comando — explicativo/curso/demo usam as skills de vídeo com pesquisa web e narração opcionais, transcrever/dublar delegam pro inemavox, reel usa a skill reel-edita-arckhe (reel empilhado a partir de avatar), reellinnoff88-dev usa a skill reel-edita-linnoff88-dev (reel pessoal produzido a partir de um bruto vertical); o resultado pronto vai para o destino (livesN ou pasta padrão da skill); o watcher do bot faz poll a cada 60s e notifica de volta no Telegram.">
       <title>Fluxo do inemaccvbot: Telegram → bot (fino) → fila mkivideos → 4 caminhos de skill → destino → notificação de volta</title>
       <defs>
         <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path class="arrowhead" d="M0,0 L6,3 L0,6 Z"/></marker>
@@ -206,7 +206,7 @@
       <rect class="box" x="595" y="20" width="270" height="110" rx="10"/>
       <text class="lbl" x="730" y="44" text-anchor="middle">explicativo · curso · demo</text>
       <text class="sub" x="730" y="63" text-anchor="middle">agente claude -p usa</text>
-      <text class="sub" x="730" y="77" text-anchor="middle">video-explicativo / videos-cursos-inema /</text>
+      <text class="sub" x="730" y="77" text-anchor="middle">video-explicativo / videos-cursos-arckhe /</text>
       <text class="sub" x="730" y="91" text-anchor="middle">video-demonstrativo</text>
       <text class="sub" x="730" y="109" text-anchor="middle">+ pesquisa web / narração (opcionais)</text>
 
@@ -218,18 +218,18 @@
       <text class="sub" x="730" y="228" text-anchor="middle">dublar_pro_v5.py → .mp4 dublado</text>
       <text class="sub" x="730" y="246" text-anchor="middle" style="font-weight:700">fila "texto" (não é vídeo)</text>
 
-      <!-- lane 3: reel-edita-inema -->
+      <!-- lane 3: reel-edita-arckhe -->
       <rect class="box bot" x="595" y="280" width="270" height="110" rx="10"/>
       <text class="lbl" x="730" y="310" text-anchor="middle">reel</text>
-      <text class="sub" x="730" y="330" text-anchor="middle">skill reel-edita-inema</text>
+      <text class="sub" x="730" y="330" text-anchor="middle">skill reel-edita-arckhe</text>
       <text class="sub" x="730" y="344" text-anchor="middle">reel 9:16 empilhado a partir de</text>
       <text class="sub" x="730" y="358" text-anchor="middle">avatar HeyGen (topo · avatar · explicativo)</text>
       <text class="sub" x="730" y="376" text-anchor="middle" style="font-weight:700">input = caminho do avatar.mp4</text>
 
-      <!-- lane 4: reel-edita-inematds -->
+      <!-- lane 4: reel-edita-linnoff88-dev -->
       <rect class="box bot" x="595" y="410" width="270" height="130" rx="10"/>
-      <text class="lbl" x="730" y="438" text-anchor="middle">reelinematds</text>
-      <text class="sub" x="730" y="458" text-anchor="middle">skill reel-edita-inematds</text>
+      <text class="lbl" x="730" y="438" text-anchor="middle">reellinnoff88-dev</text>
+      <text class="sub" x="730" y="458" text-anchor="middle">skill reel-edita-linnoff88-dev</text>
       <text class="sub" x="730" y="472" text-anchor="middle">reel pessoal produzido: corte + PiP/</text>
       <text class="sub" x="730" y="486" text-anchor="middle">B-roll real ou gerado + legendas grandes</text>
       <text class="sub" x="730" y="500" text-anchor="middle">+ cold open + CTA inema.club</text>
@@ -261,14 +261,14 @@
       <!-- back arrow: watcher notifica -->
       <path class="arrow back" d="M1000,335 C 1000,600 272,600 272,342"/>
       <text class="sub" x="636" y="614" text-anchor="middle" style="fill:var(--sky)">watcher.ts do bot faz poll a cada 60s e notifica de volta (nome, caminho, duração, destino, narração/transcrição ou motivo da falha)</text>
-      <text class="sub" x="636" y="630" text-anchor="middle" style="fill:var(--sky)">reel e reelinematds são sempre CÓPIA por padrão — nunca movidos, o original fica intacto</text>
+      <text class="sub" x="636" y="630" text-anchor="middle" style="fill:var(--sky)">reel e reellinnoff88-dev são sempre CÓPIA por padrão — nunca movidos, o original fica intacto</text>
     </svg>
   </div>
   <div class="grid g3" style="margin-top:26px">
     <div class="card"><h3>🔎 pesquisa</h3><p>Não roda no bot — só anexa uma instrução ao job. É o agente de render do mkivideos que pesquisa a web antes de escrever o roteiro (só nas skills de vídeo: explicativo/curso/demo).</p></div>
     <div class="card"><h3>📝 narração/texto</h3><p>O bot escolhe um caminho em <code>NARRACOES_DIR</code> e pede ao agente para salvar ali a narração completa; o watcher entrega o arquivo (mensagem ou documento) quando o job termina.</p></div>
-    <div class="card"><h3>🎯 livesN</h3><p>Ao terminar, o watcher move (skills de vídeo/inemavox) ou copia (<code>reel</code>/<code>reelinematds</code>, que preservam o original em <code>~/projetos/output/.../&lt;slug&gt;/</code>) o resultado pra <code>~/projetos/yt-pub-livesN/imports/videos</code>.</p></div>
-    <div class="card"><h3>🎬 reel vs reelinematds</h3><p><code>reel</code> monta um reel empilhado (headline + avatar + explicativo) a partir de um avatar HeyGen já pronto. <code>reelinematds</code> converte um bruto vertical seu (rosto falando, gravado sem edição) num reel produzido do zero — corte, tratamento visual, B-roll, legendas, cold open, CTA — com revisor independente antes de entregar.</p></div>
+    <div class="card"><h3>🎯 livesN</h3><p>Ao terminar, o watcher move (skills de vídeo/inemavox) ou copia (<code>reel</code>/<code>reellinnoff88-dev</code>, que preservam o original em <code>~/projetos/output/.../&lt;slug&gt;/</code>) o resultado pra <code>~/projetos/yt-pub-livesN/imports/videos</code>.</p></div>
+    <div class="card"><h3>🎬 reel vs reellinnoff88-dev</h3><p><code>reel</code> monta um reel empilhado (headline + avatar + explicativo) a partir de um avatar HeyGen já pronto. <code>reellinnoff88-dev</code> converte um bruto vertical seu (rosto falando, gravado sem edição) num reel produzido do zero — corte, tratamento visual, B-roll, legendas, cold open, CTA — com revisor independente antes de entregar.</p></div>
   </div>
 </div></section>
 
@@ -284,7 +284,7 @@
 <span class="k">systemctl --user status mkivideos</span></pre></div>
     <div class="card"><h3>CLI <code>claude</code></h3><p>Usado em <strong>dois</strong> pontos: o bot chama <code>claude --model opus -p</code> pra interpretar texto livre; e o próprio agente de render do mkivideos roda como sessão <code>claude -p</code> — é essa sessão que dá acesso à web quando a flag <code>pesquisa</code> é usada. Sem <code>claude</code> no PATH, nenhum dos dois funciona.</p><pre><span class="c"># checar instalação</span>
 <span class="k">claude --version</span></pre></div>
-    <div class="card"><h3>Skills envolvidas</h3><p>O bot só <strong>nomeia</strong> as skills em <code>config/skills.json</code> — quem precisa tê-las instaladas e utilizáveis é o <strong>agente de render do mkivideos</strong>, não o bot: <code>video-explicativo</code>, <code>videos-cursos-inema</code>, <code>video-demonstrativo</code> (vídeo), <code>reel-edita-inema</code> (reel empilhado, comando <code>reel</code>) e <code>reel-edita-inematds</code> (reel pessoal produzido, comando <code>reelinematds</code>). <code>transcrever</code>/<code>dublar</code> não usam skill do Claude Code — delegam direto pros scripts do inemavox.</p></div>
+    <div class="card"><h3>Skills envolvidas</h3><p>O bot só <strong>nomeia</strong> as skills em <code>config/skills.json</code> — quem precisa tê-las instaladas e utilizáveis é o <strong>agente de render do mkivideos</strong>, não o bot: <code>video-explicativo</code>, <code>videos-cursos-arckhe</code>, <code>video-demonstrativo</code> (vídeo), <code>reel-edita-arckhe</code> (reel empilhado, comando <code>reel</code>) e <code>reel-edita-linnoff88-dev</code> (reel pessoal produzido, comando <code>reellinnoff88-dev</code>). <code>transcrever</code>/<code>dublar</code> não usam skill do Claude Code — delegam direto pros scripts do inemavox.</p></div>
     <div class="card"><h3>Token do BotFather + chat id</h3><p>Token do <code>@inemaccvbot</code> criado no <code>@BotFather</code>, mais o(s) chat id(s) autorizados — ambos vão no <code>.env</code>. Ver o passo 3 do guia abaixo pra descobrir o chat id sem cair na armadilha.</p><pre><span class="c"># nunca commitado</span>
 <span class="k">TELEGRAM_BOT_TOKEN=&lt;seu-token-do-botfather&gt;
 ALLOWED_CHAT_IDS=&lt;seu-chat-id&gt;</span></pre></div>
@@ -301,7 +301,7 @@ ALLOWED_CHAT_IDS=&lt;seu-chat-id&gt;</span></pre></div>
   <div class="step"><div class="b">1</div><div>
     <h3>Clonar, instalar, copiar o <code>.env</code></h3>
     <p>Instala as dependências de produção (grammY, dotenv, better-sqlite3) e cria o arquivo de config.</p>
-<pre><span class="k">git clone https://github.com/inematds/inemaccvbot.git
+<pre><span class="k">git clone https://github.com/linnoff88-dev/arckhe-inemaccvbot.git
 cd inemaccvbot
 npm i
 cp .env.example .env</span>  <span class="c"># depois preenche token, chat id etc.</span></pre>
@@ -346,7 +346,7 @@ systemctl --user enable --now inemaccvbot</span></pre>
     <p>Uma linha por job — cabem várias na mesma mensagem.</p>
 <pre><span class="k">explicativo: O que é RAG | 9:16 | lives3
 explicativo: Computação quântica | pesquisa | narracao | lives2
-curso: https://inematds.github.io/skillsx/ | modulo t1m1
+curso: https://linnoff88-dev.github.io/arckhe-skillsx/ | modulo t1m1
 demo: https://app.exemplo.com | lives7</span></pre>
   </div></div>
 
@@ -420,10 +420,10 @@ loginctl enable-linger $USER</span></pre>
   também funciona — Claude interpreta, mas só mapeando para skills registradas.</p>
   <div class="grid g2">
     <div class="card"><h3>🎬 explicativo</h3><p><code>explicativo: O que é RAG | 9:16 | lives3</code><br>Vídeo explicativo PT-BR (skill <code>video-explicativo</code>). Campos aceitos por qualquer skill: <code>9:16</code>/<code>vertical</code> (default é <code>16:9</code>/<code>horizontal</code>), <code>pesquisa</code>/<code>pesquisar</code>, <code>narracao</code>/<code>narração</code>/<code>texto</code>, <code>livesN</code>.</p></div>
-    <div class="card"><h3>🎓 curso</h3><p><code>curso: https://inematds.github.io/skillsx/ | modulo t1m1</code><br>Vídeo de curso INEMA a partir do link (skill <code>videos-cursos-inema</code>). Campos: <code>modulo X</code>, <code>curso X</code>.</p></div>
+    <div class="card"><h3>🎓 curso</h3><p><code>curso: https://linnoff88-dev.github.io/arckhe-skillsx/ | modulo t1m1</code><br>Vídeo de curso INEMA a partir do link (skill <code>videos-cursos-inema</code>). Campos: <code>modulo X</code>, <code>curso X</code>.</p></div>
     <div class="card"><h3>🖥️ demo</h3><p><code>demo: https://app.exemplo.com | lives7</code><br>Vídeo demonstrativo de um app/site (skill <code>video-demonstrativo</code>).</p></div>
-    <div class="card"><h3>🎬 reel</h3><p><code>/reel /home/user/avatar.mp4 quero com texto e imagem ilustrativa</code><br>Reel 9:16 empilhado a partir de avatar HeyGen (skill <code>reel-edita-inema</code>). Também aceita <code>reel: &lt;caminho&gt; | lives3</code> ou anexo &lt;20 MB com legenda "reel".</p></div>
-    <div class="card"><h3>🚀 reelinematds</h3><p><code>/reelinematds /home/user/bruto.mp4 sem música</code><br>Reel pessoal produzido a partir de um bruto vertical (skill <code>reel-edita-inematds</code>) — corte, PiP/B-roll, legendas, cold open, CTA final, revisor. Mesmos campos do <code>reel</code>.</p></div>
+    <div class="card"><h3>🎬 reel</h3><p><code>/reel /home/user/avatar.mp4 quero com texto e imagem ilustrativa</code><br>Reel 9:16 empilhado a partir de avatar HeyGen (skill <code>reel-edita-arckhe</code>). Também aceita <code>reel: &lt;caminho&gt; | lives3</code> ou anexo &lt;20 MB com legenda "reel".</p></div>
+    <div class="card"><h3>🚀 reellinnoff88-dev</h3><p><code>/reellinnoff88-dev /home/user/bruto.mp4 sem música</code><br>Reel pessoal produzido a partir de um bruto vertical (skill <code>reel-edita-linnoff88-dev</code>) — corte, PiP/B-roll, legendas, cold open, CTA final, revisor. Mesmos campos do <code>reel</code>.</p></div>
     <div class="card"><h3>💬 texto livre</h3><p><code>&lt;url&gt; crie um vídeo explicativo ... e me retorne também a narração em texto</code><br>Cai no fallback Claude — extrai todo job que mapeia e avisa <code>⚠️ não vou fazer: ...</code> só para o que sobra fora do escopo.</p></div>
   </div>
 </div></section>
@@ -442,8 +442,8 @@ loginctl enable-linger $USER</span></pre>
   <div class="wrap">
     <div class="pill">Node 20+</div><div class="pill">TypeScript</div><div class="pill">grammY</div><div class="pill">better-sqlite3</div>
     <p style="margin-top:18px">inemaccvbot · cliente fino da fila mkivideos ·
-      <a href="https://github.com/inematds/inemaccvbot">inematds/inemaccvbot</a> ·
-      <a href="https://inema.club">INEMA.CLUB</a></p>
+      <a href="https://github.com/linnoff88-dev/arckhe-inemaccvbot">linnoff88-dev/inemaccvbot</a> ·
+      <a href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ</a></p>
   </div>
 </footer>
 

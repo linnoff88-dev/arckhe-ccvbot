@@ -104,18 +104,18 @@ function reelCaptionLine(caption: string, localPath: string): string | null {
   return `reel: ${localPath}${rest ? ` ${rest}` : ''}`;
 }
 
-/** Instrução pra `reelinematds` (skill sem modos — só o caminho do bruto + instrução extra opcional). */
+/** Instrução pra `reellinnoff88-dev` (skill sem modos — só o caminho do bruto + instrução extra opcional). */
 function reelInematdsInstruction(brutoPath: string, descricao?: string): string {
   const extra = descricao ? ` (pedido adicional do usuário: ${descricao})` : '';
   return `IMPORTANTE: use o vídeo bruto em "${brutoPath}" como base do reel${extra}.`;
 }
 
-/** Mesmo padrão de `reelCaptionLine`, pra `reelinematds`/"/reelinematds" (bare) ou com campos/descrição. */
+/** Mesmo padrão de `reelCaptionLine`, pra `reellinnoff88-dev`/"/reellinnoff88-dev" (bare) ou com campos/descrição. */
 function reelInematdsCaptionLine(caption: string, localPath: string): string | null {
-  const m = caption.trim().match(/^\/?reelinematds\b\s*(.*)$/i);
+  const m = caption.trim().match(/^\/?reellinnoff88-dev\b\s*(.*)$/i);
   if (!m) return null;
   const rest = m[1]?.trim() ?? '';
-  return `reelinematds: ${localPath}${rest ? ` ${rest}` : ''}`;
+  return `reellinnoff88-dev: ${localPath}${rest ? ` ${rest}` : ''}`;
 }
 
 /** Anexa `note` ao "input" de uma instrução já resolvida (job estruturado OU job vindo do
@@ -329,16 +329,16 @@ export function createBot(cfg: Config, deps: BotDeps): Bot {
     }
   });
 
-  bot.command('reelinematds', async (ctx) => {
+  bot.command('reellinnoff88-dev', async (ctx) => {
     try {
       const arg = ctx.match?.toString().trim() ?? '';
       if (!arg) {
-        await ctx.reply('uso: /reelinematds <caminho do bruto> [descrição] — ex.: /reelinematds /home/user/bruto.mp4 sem música\nou anexe o MP4 com a legenda "/reelinematds" (ou "reelinematds").');
+        await ctx.reply('uso: /reellinnoff88-dev <caminho do bruto> [descrição] — ex.: /reellinnoff88-dev /home/user/bruto.mp4 sem música\nou anexe o MP4 com a legenda "/reellinnoff88-dev" (ou "reellinnoff88-dev").');
         return;
       }
-      await processInstructionText(ctx, `reelinematds: ${arg}`);
+      await processInstructionText(ctx, `reellinnoff88-dev: ${arg}`);
     } catch (e) {
-      await ctx.reply(`❌ falha ao processar /reelinematds: ${(e as Error).message.slice(0, 200)}`);
+      await ctx.reply(`❌ falha ao processar /reellinnoff88-dev: ${(e as Error).message.slice(0, 200)}`);
     }
   });
 
@@ -689,7 +689,7 @@ export async function submit(instr: Instruction, chatId: number, cfg: Config, de
       const avatarPath = instr.input;
       instr = { ...instr, input: `${instr.input}. ${reelInstruction(avatarPath, Boolean(instr.visuais), instr.reelDescricao)}` };
     }
-    if (instr.skill === 'reelinematds') {
+    if (instr.skill === 'reellinnoff88-dev') {
       const brutoPath = instr.input;
       instr = { ...instr, input: `${instr.input}. ${reelInematdsInstruction(brutoPath, instr.reelDescricao)}` };
     }
@@ -709,7 +709,7 @@ export async function submit(instr: Instruction, chatId: number, cfg: Config, de
     deps.state.track({ queue, jobId, chatId, dest: instr.dest, destToken: instr.destToken, pesquisa: instr.pesquisa, transcrever: instr.transcrever, narracaoPath, mover: instr.mover });
     const ref = formatJobRef({ queue, jobId });
     const isReel = instr.skill === 'reel';
-    const isReelLike = isReel || instr.skill === 'reelinematds';
+    const isReelLike = isReel || instr.skill === 'reellinnoff88-dev';
     const extras = [instr.vertical ? '9:16' : '16:9', instr.pesquisa ? 'com pesquisa 🔎' : null,
       instr.narracao ? 'com narração em texto 📝' : null, instr.transcrever ? 'transcrição pedida 🎙️' : null,
       isReel && instr.visuais ? 'modo 3 (visuais) 🎨' : null,
