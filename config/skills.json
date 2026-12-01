@@ -11,7 +11,7 @@
     "mkiSkill": "curso",
     "queue": "video",
     "description": "vídeo de curso ARCKHÉ a partir do link (skill videos-cursos-ARCKHÉ)",
-    "example": "curso: https://linnoff88-dev.github.io/arckhe-/ | modulo t1m1"
+    "example": "curso: https://linnoff88-dev.github.io/arckhe-arckheccvbot/arckhe-/ | modulo t1m1"
   },
   {
     "command": "demo",

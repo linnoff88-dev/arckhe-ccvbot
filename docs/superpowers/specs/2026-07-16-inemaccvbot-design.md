@@ -63,7 +63,7 @@ Telegram ⇄ bot.ts ─→ parser.ts ─────────────→ 
 ```
 explicativo: O que é RAG | 9:16 | lives3
 explicativo: Computaçêo quântica | pesquisa | lives2
-curso: https://linnoff88-dev.github.io/arckhe-/ | modulo t1m1
+curso: https://linnoff88-dev.github.io/arckhe-arckheccvbot/arckhe-/ | modulo t1m1
 demo: https://app.exemplo.com | lives7
 ```
 

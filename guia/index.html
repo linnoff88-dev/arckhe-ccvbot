@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ARCKHÉccvbot — bot Telegram fino da fila de vídeos</title>
@@ -10,13 +11,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -45,7 +46,7 @@
   nav .links a.sec{color:var(--mut)} nav .links a.sec:hover{color:var(--txt)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -74,7 +75,7 @@
   pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
   pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
   .step{display:grid;grid-template-columns:46px 1fr;gap:16px;margin-bottom:26px}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -346,7 +347,7 @@ systemctl --user enable --now ARCKHÉccvbot</span></pre>
     <p>Uma linha por job — cabem várias na mesma mensagem.</p>
 <pre><span class="k">explicativo: O que é RAG | 9:16 | lives3
 explicativo: Computaçêo quântica | pesquisa | narracao | lives2
-curso: https://linnoff88-dev.github.io/arckhe-/ | modulo t1m1
+curso: https://linnoff88-dev.github.io/arckhe-arckheccvbot/arckhe-/ | modulo t1m1
 demo: https://app.exemplo.com | lives7</span></pre>
   </div></div>
 
@@ -420,7 +421,7 @@ loginctl enable-linger $USER</span></pre>
   também funciona — Claude interpreta, mas só mapeando para skills registradas.</p>
   <div class="grid g2">
     <div class="card"><h3>🎬 explicativo</h3><p><code>explicativo: O que é RAG | 9:16 | lives3</code><br>Vídeo explicativo PT-BR (skill <code>video-explicativo</code>). Campos aceitos por qualquer skill: <code>9:16</code>/<code>vertical</code> (default é <code>16:9</code>/<code>horizontal</code>), <code>pesquisa</code>/<code>pesquisar</code>, <code>narracao</code>/<code>narraçêo</code>/<code>texto</code>, <code>livesN</code>.</p></div>
-    <div class="card"><h3>🎓 curso</h3><p><code>curso: https://linnoff88-dev.github.io/arckhe-/ | modulo t1m1</code><br>Vídeo de curso ARCKHÉ a partir do link (skill <code>videos-cursos-ARCKHÉ</code>). Campos: <code>modulo X</code>, <code>curso X</code>.</p></div>
+    <div class="card"><h3>🎓 curso</h3><p><code>curso: https://linnoff88-dev.github.io/arckhe-arckheccvbot/arckhe-/ | modulo t1m1</code><br>Vídeo de curso ARCKHÉ a partir do link (skill <code>videos-cursos-ARCKHÉ</code>). Campos: <code>modulo X</code>, <code>curso X</code>.</p></div>
     <div class="card"><h3>🖥️ demo</h3><p><code>demo: https://app.exemplo.com | lives7</code><br>Vídeo demonstrativo de um app/site (skill <code>video-demonstrativo</code>).</p></div>
     <div class="card"><h3>🎬 reel</h3><p><code>/reel /home/user/avatar.mp4 quero com texto e imagem ilustrativa</code><br>Reel 9:16 empilhado a partir de avatar HeyGen (skill <code>reel-edita-ARCKHÉ</code>). Também aceita <code>reel: &lt;caminho&gt; | lives3</code> ou anexo &lt;20 MB com legenda "reel".</p></div>
     <div class="card"><h3>🚀 reellinnoff88-dev</h3><p><code>/reellinnoff88-dev /home/user/bruto.mp4 sem música</code><br>Reel pessoal produzido a partir de um bruto vertical (skill <code>reel-edita-linnoff88-dev</code>) — corte, PiP/B-roll, legendas, cold open, CTA final, revisor. Mesmos campos do <code>reel</code>.</p></div>

@@ -115,7 +115,7 @@ PROJETOS_DIR=/home/nmaldaner/projetos
     "command": "curso",
     "mkiSkill": "curso",
     "description": "vídeo de curso ARCKHÉ a partir do link (skill videos-cursos-ARCKHÉ)",
-    "example": "curso: https://linnoff88-dev.github.io/arckhe-/ | modulo t1m1"
+    "example": "curso: https://linnoff88-dev.github.io/arckhe-arckheccvbot/arckhe-/ | modulo t1m1"
   },
   {
     "command": "demo",
@@ -1586,7 +1586,7 @@ notifica quando termina e move o vídeo para `yt-pub-livesN/imports/videos`.
 ## Uso (no Telegram)
 
     explicativo: O que é RAG | 9:16 | lives3
-    curso: https://linnoff88-dev.github.io/arckhe-/ | modulo t1m1
+    curso: https://linnoff88-dev.github.io/arckhe-arckheccvbot/arckhe-/ | modulo t1m1
     demo: https://app.exemplo.com | lives7
 
 Comandos: `/fila`, `/status [id]`, `/cancelar <id>`, `/enviar <id>`, `/skills`, `/help`.
