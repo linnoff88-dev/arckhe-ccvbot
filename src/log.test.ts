@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createLogger, truncate } from './log.js';
 
-const base = join(tmpdir(), 'ARCKHÉccvbot-test-log');
+const base = join(tmpdir(), 'inemaccvbot-test-log');
 const file = join(base, 'bot.log');
 
 beforeEach(() => {
@@ -30,7 +30,7 @@ describe('createLogger', () => {
     expect(existsSync(`${file}.1`)).toBe(true);
     expect(existsSync(file)).toBe(true);
     const current = readFileSync(file, 'utf8');
-    // arquivo atual nêo deve conter TODAS as 20 linhas (foi rotacionado no meio)
+    // arquivo atual não deve conter TODAS as 20 linhas (foi rotacionado no meio)
     expect(current.split('\n').filter(Boolean).length).toBeLessThan(20);
   });
 
@@ -41,16 +41,16 @@ describe('createLogger', () => {
     expect(existsSync(`${file}.2`)).toBe(false);
   });
 
-  it('nunca lança mesmo se o diretório do arquivo nêo existir', () => {
+  it('nunca lança mesmo se o diretório do arquivo não existir', () => {
     const badFile = join(base, 'inexistente', 'sub', 'bot.log');
     const log = createLogger(badFile, 5_000_000);
-    expect(() => log.info('nêo deveria quebrar')).not.toThrow();
+    expect(() => log.info('não deveria quebrar')).not.toThrow();
     expect(() => log.error('nem isso')).not.toThrow();
   });
 });
 
 describe('truncate', () => {
-  it('nêo mexe em strings curtas', () => {
+  it('não mexe em strings curtas', () => {
     expect(truncate('oi', 500)).toBe('oi');
   });
   it('corta strings longas e adiciona reticências', () => {

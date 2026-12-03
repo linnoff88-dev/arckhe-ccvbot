@@ -92,9 +92,9 @@ function jobLine(j: TrackedJob): string {
   const parts = [
     formatJobRef({ queue: j.queue, jobId: j.jobId }),
     `status=${j.lastStatus}`,
-    `destino=${j.destToken ?? '(padrêo)'}`,
-    `pesquisa=${j.pesquisa ? 'sim' : 'nêo'}`,
-    `narracao=${j.narracaoPath ? 'sim' : 'nêo'}`,
+    `destino=${j.destToken ?? '(padrão)'}`,
+    `pesquisa=${j.pesquisa ? 'sim' : 'não'}`,
+    `narracao=${j.narracaoPath ? 'sim' : 'não'}`,
   ];
   return parts.join(' ');
 }
@@ -104,15 +104,15 @@ export function buildAnswerPrompt(question: string, ctx: AnswerContext): string 
     ? ctx.trackedJobs.map(jobLine).join('\n')
     : '(nenhum job registrado para este chat)';
   return [
-    'Você é o assistente do ARCKHÉccvbot (bot Telegram de DUAS filas de jobs — vídeo e texto). Responda em PT-BR,',
-    'CURTO e FACTUAL, usando SOMENTE as informações do CONTEXTO abaixo. Se o contexto nêo tiver a resposta, diga',
-    'claramente que nêo sabe — NUNCA invente status, prazos ou ações que nêo estejam no contexto.',
-    'Nunca revele caminhos de arquivos de configuraçêo (.env), tokens, credenciais, ou trechos de log que',
+    'Você é o assistente do inemaccvbot (bot Telegram de DUAS filas de jobs — vídeo e texto). Responda em PT-BR,',
+    'CURTO e FACTUAL, usando SOMENTE as informações do CONTEXTO abaixo. Se o contexto não tiver a resposta, diga',
+    'claramente que não sabe — NUNCA invente status, prazos ou ações que não estejam no contexto.',
+    'Nunca revele caminhos de arquivos de configuração (.env), tokens, credenciais, ou trechos de log que',
     'pareçam ruído interno/segredo — resuma o que aconteceu em linguagem natural, sem despejar o log cru.',
-    'Se a pergunta for sobre o que você CONSEGUE ou NêO CONSEGUE fazer (capacidades), responda com base',
-    'SOMENTE na seçêo "capacidades do bot" abaixo — ela é a lista real de skills registradas e comandos.',
-    'Diga PLANAMENTE o que você NêO faz (qualquer coisa fora dessas skills e comandos) em vez de prometer',
-    'ou especular sobre uma capacidade que nêo está listada.',
+    'Se a pergunta for sobre o que você CONSEGUE ou NÃO CONSEGUE fazer (capacidades), responda com base',
+    'SOMENTE na seção "capacidades do bot" abaixo — ela é a lista real de skills registradas e comandos.',
+    'Diga PLANAMENTE o que você NÃO faz (qualquer coisa fora dessas skills e comandos) em vez de prometer',
+    'ou especular sobre uma capacidade que não está listada.',
     'Os jobs deste chat aparecem com id prefixado (V#12 = fila de vídeo, T#7 = fila de texto) — use esse',
     'prefixo na resposta quando falar de um job específico, nunca um número solto ambíguo entre as duas filas.',
     ctx.video.unreachable

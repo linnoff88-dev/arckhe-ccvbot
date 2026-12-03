@@ -84,7 +84,7 @@ export class QueueClient {
   /**
    * Busca UM job pelo `mkivideos status <id>` (via CLI, sem o cap de 50 da API/lista).
    * Usada como fallback quando um job pendente saiu da janela de /api/video-jobs.
-   * Parsing defensivo: resposta nêo reconhecida → undefined ("ainda desconhecido, tenta de novo").
+   * Parsing defensivo: resposta não reconhecida → undefined ("ainda desconhecido, tenta de novo").
    */
   async jobById(id: number): Promise<MkiJob | undefined> {
     let out: string;

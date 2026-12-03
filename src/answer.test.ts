@@ -7,7 +7,7 @@ import { StateStore } from './state.js';
 import type { QueueClient } from './queue-client.js';
 import type { SkillDef } from './skills.js';
 
-const base = join(tmpdir(), 'ARCKHÉccvbot-test-answer');
+const base = join(tmpdir(), 'inemaccvbot-test-answer');
 const logFile = join(base, 'bot.log');
 const DEFS: SkillDef[] = [
   { command: 'explicativo', mkiSkill: 'explicativo', queue: 'video', description: 'vídeo explicativo', example: 'explicativo: X' },
@@ -52,7 +52,7 @@ describe('readLogTail', () => {
     expect(tail.endsWith('…')).toBe(true);
   });
 
-  it('nêo lê o arquivo inteiro pra memória — funciona mesmo em arquivo grande, lendo só o final', () => {
+  it('não lê o arquivo inteiro pra memória — funciona mesmo em arquivo grande, lendo só o final', () => {
     // ~1MB de linhas, bem acima do chunk default usado no teste (pequeno de propósito)
     const chunk = 'a'.repeat(200);
     for (let i = 0; i < 6000; i++) appendFileSync(logFile, `${chunk} linha=${i}\n`);
@@ -82,7 +82,7 @@ function fakeClient(overrides: Partial<QueueClient> = {}): QueueClient {
 const textoFakeDefault = fakeClient({ fila: async () => 'fila texto: 1 rodando', stats: async () => 'stats texto: 3 concluídos' });
 
 describe('buildAnswerContext', () => {
-  it('junta fila/stats/jobs do chat/log das DUAS filas quando estêo no ar', async () => {
+  it('junta fila/stats/jobs do chat/log das DUAS filas quando estão no ar', async () => {
     writeFileSync(logFile, 'linha de log\n');
     const state = new StateStore(':memory:');
     state.track({ queue: 'video', jobId: 1, chatId: 111, dest: null, destToken: 'lives2', pesquisa: false });
@@ -97,7 +97,7 @@ describe('buildAnswerContext', () => {
     state.close();
   });
 
-  it('escopa jobs ao chat que perguntou — nêo vaza jobs de outro chat', async () => {
+  it('escopa jobs ao chat que perguntou — não vaza jobs de outro chat', async () => {
     const state = new StateStore(':memory:');
     state.track({ queue: 'video', jobId: 1, chatId: 111, dest: null, destToken: null, pesquisa: false });
     state.track({ queue: 'video', jobId: 2, chatId: 222, dest: null, destToken: null, pesquisa: false });
@@ -153,7 +153,7 @@ describe('answerQuestion', () => {
       texto: { filaText: '', statsText: '', unreachable: false },
       trackedJobs: [], logTail: '(sem log ainda)', capabilitiesText: 'skills: explicativo',
     });
-    expect(prompt.toLowerCase()).toContain('nêo sabe');
+    expect(prompt.toLowerCase()).toContain('não sabe');
     expect(prompt).toContain('quanto falta?');
   });
 
@@ -177,7 +177,7 @@ describe('answerQuestion', () => {
     expect(prompt.toUpperCase()).toContain('TEXTO');
   });
 
-  it('inclui as capacidades reais (skills/help) no prompt, pra pergunta de capacidade nêo inventar', () => {
+  it('inclui as capacidades reais (skills/help) no prompt, pra pergunta de capacidade não inventar', () => {
     const prompt = buildAnswerPrompt('você consegue transcrever áudio de um reel?', {
       video: { filaText: '', statsText: '', unreachable: false },
       texto: { filaText: '', statsText: '', unreachable: false },
@@ -185,7 +185,7 @@ describe('answerQuestion', () => {
       capabilitiesText: 'skills registradas: explicativo',
     });
     expect(prompt).toContain('skills registradas: explicativo');
-    expect(prompt.toLowerCase()).toContain('nêo faz');
+    expect(prompt.toLowerCase()).toContain('não faz');
   });
 
   it('buildAnswerContext popula capabilitiesText com as skills e o /help reais', async () => {

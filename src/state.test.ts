@@ -22,7 +22,7 @@ describe('StateStore', () => {
     expect(s.pending()).toHaveLength(1);
     s.close();
   });
-  it('V#5 e T#5 sêo jobs distintos — mesma jobId, filas diferentes', () => {
+  it('V#5 e T#5 são jobs distintos — mesma jobId, filas diferentes', () => {
     const s = new StateStore(':memory:');
     s.track({ queue: 'video', jobId: 5, chatId: 1, dest: null, destToken: null, pesquisa: false });
     s.track({ queue: 'texto', jobId: 5, chatId: 1, dest: null, destToken: null, pesquisa: false });
@@ -34,7 +34,7 @@ describe('StateStore', () => {
     expect(s.get('texto', 5)?.lastStatus).toBe('queued');
     s.close();
   });
-  it('mover: default false quando nêo informado, true quando pedido (copy vs move do reel)', () => {
+  it('mover: default false quando não informado, true quando pedido (copy vs move do reel)', () => {
     const s = new StateStore(':memory:');
     s.track({ queue: 'video', jobId: 50, chatId: 1, dest: '/x/lives3', destToken: 'lives3', pesquisa: false });
     s.track({ queue: 'video', jobId: 51, chatId: 1, dest: '/x/lives3', destToken: 'lives3', pesquisa: false, mover: true });

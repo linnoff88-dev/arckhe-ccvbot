@@ -24,7 +24,7 @@ const botDeps: BotDeps = {
 };
 const bot = createBot(cfg, botDeps);
 
-// Telegram limita mensagens a 4096 chars — abaixo de ~3500 manda como texto, senêo como documento.
+// Telegram limita mensagens a 4096 chars — abaixo de ~3500 manda como texto, senão como documento.
 const NARRATION_INLINE_MAX_CHARS = 3500;
 
 const stopWatcher = startWatcher(
@@ -60,9 +60,9 @@ const stopPromoWatcher = startPromoWatcher(
   cfg.promoPollMs,
 );
 
-// Retomada pós-restart: se o bot reiniciou no meio de uma fase 2, os públicos ficaram órfêos em
+// Retomada pós-restart: se o bot reiniciou no meio de uma fase 2, os públicos ficaram órfãos em
 // aguardando-render (o `claude --chrome -p` era filho do bot e morreu). Re-dispara só os que ainda
-// nêo estêo no HeyGen. Fora do caminho crítico do boot (void), serial pela fila do :99.
+// não estão no HeyGen. Fora do caminho crítico do boot (void), serial pela fila do :99.
 if (botDeps.promo?.fase2) {
   const fase2 = botDeps.promo.fase2;
   void resumePendingFase2({
@@ -71,7 +71,7 @@ if (botDeps.promo?.fase2) {
     heygen: botDeps.promo.heygen,
     notify: (chatId, text) => bot.api.sendMessage(chatId, text).then(() => {}),
     log,
-  }).catch((e) => log.error(`[ARCKHÉccvbot] resume fase 2 falhou: ${(e as Error).message}`));
+  }).catch((e) => log.error(`[inemaccvbot] resume fase 2 falhou: ${(e as Error).message}`));
 }
 
 function shutdown(): void {
@@ -84,11 +84,11 @@ function shutdown(): void {
 process.on('SIGTERM', shutdown);
 process.on('SIGINT', shutdown);
 process.on('unhandledRejection', (reason) => {
-  log.error(`[ARCKHÉccvbot] unhandledRejection: ${String(reason)}`);
+  log.error(`[inemaccvbot] unhandledRejection: ${String(reason)}`);
 });
 
-log.info('[ARCKHÉccvbot] iniciando (long polling)…');
+log.info('[inemaccvbot] iniciando (long polling)…');
 bot.start().catch((err) => {
-  log.error(`[ARCKHÉccvbot] falha ao iniciar o bot: ${(err as Error).message}`);
+  log.error(`[inemaccvbot] falha ao iniciar o bot: ${(err as Error).message}`);
   process.exit(1);
 });

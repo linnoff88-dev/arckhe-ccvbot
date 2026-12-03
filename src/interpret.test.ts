@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { buildInterpretPrompt, interpretFreeText } from './interpret.js';
 import type { SkillDef } from './skills.js';
 
-const base = join(tmpdir(), 'ARCKHÉccvbot-test-interpret');
+const base = join(tmpdir(), 'inemaccvbot-test-interpret');
 const DEFS: SkillDef[] = [
   { command: 'explicativo', mkiSkill: 'explicativo', queue: 'video', description: 'vídeo explicativo', example: 'explicativo: X' },
 ];
@@ -41,11 +41,11 @@ describe('interpretFreeText', () => {
     expect(r.error).toContain('carrossel');
   });
   it('recusa quando o Claude responde RECUSAR', async () => {
-    const r = await interpretFreeText('joga xadrez', DEFS, base, async () => 'RECUSAR: nêo é pedido de vídeo');
+    const r = await interpretFreeText('joga xadrez', DEFS, base, async () => 'RECUSAR: não é pedido de vídeo');
     expect(r.ok).toBe(false);
   });
   it('erro claro quando o JSON vem quebrado', async () => {
-    const r = await interpretFreeText('x', DEFS, base, async () => 'nêo sei');
+    const r = await interpretFreeText('x', DEFS, base, async () => 'não sei');
     expect(r.ok).toBe(false);
   });
   it('recusa curso com espaço vindo do Claude', async () => {
@@ -69,9 +69,9 @@ describe('interpretFreeText', () => {
     if (r.ok) return;
     expect(r.error).toContain('lives2');
   });
-  it('narracao=true vindo do Claude é propagado pra instruçêo', async () => {
+  it('narracao=true vindo do Claude é propagado pra instrução', async () => {
     const run = async () => JSON.stringify([{ skill: 'explicativo', input: 'x', narracao: true }]);
-    const r = await interpretFreeText('vídeo com a narraçêo em texto', DEFS, base, run);
+    const r = await interpretFreeText('vídeo com a narração em texto', DEFS, base, run);
     expect(r.ok).toBe(true);
     if (!r.ok || r.kind !== 'jobs') return;
     expect(r.instrs[0].narracao).toBe(true);
@@ -81,14 +81,14 @@ describe('interpretFreeText', () => {
       jobs: [{ skill: 'explicativo', input: 'IA na saúde', narracao: true }],
       ignorado: 'mandar o vídeo por e-mail',
     });
-    const r = await interpretFreeText('faz um vídeo sobre IA na saúde, com a narraçêo em texto, e manda por e-mail', DEFS, base, run);
+    const r = await interpretFreeText('faz um vídeo sobre IA na saúde, com a narração em texto, e manda por e-mail', DEFS, base, run);
     expect(r.ok).toBe(true);
     if (!r.ok || r.kind !== 'jobs') return;
     expect(r.instrs).toHaveLength(1);
     expect(r.instrs[0]).toMatchObject({ skill: 'explicativo', narracao: true });
     expect(r.ignorado).toContain('e-mail');
   });
-  it('envelope com ignorado null nêo seta ignorado no resultado', async () => {
+  it('envelope com ignorado null não seta ignorado no resultado', async () => {
     const run = async () => JSON.stringify({ jobs: [{ skill: 'explicativo', input: 'x' }], ignorado: null });
     const r = await interpretFreeText('faz um vídeo', DEFS, base, run);
     expect(r.ok).toBe(true);
@@ -103,7 +103,7 @@ describe('interpretFreeText', () => {
     expect(r.instrs).toHaveLength(1);
     expect(r.ignorado).toBeUndefined();
   });
-  it('classifica pergunta sobre o serviço ("terminou?") como question, nêo job', async () => {
+  it('classifica pergunta sobre o serviço ("terminou?") como question, não job', async () => {
     const run = async () => JSON.stringify({ pergunta: 'terminou?' });
     const r = await interpretFreeText('terminou?', DEFS, base, run);
     expect(r.ok).toBe(true);
@@ -131,7 +131,7 @@ describe('interpretFreeText', () => {
     if (!r.ok) return;
     expect(r.kind).toBe('jobs');
   });
-  it('transcrever=true vindo do Claude é propagado pra instruçêo (pedido de transcrever o áudio)', async () => {
+  it('transcrever=true vindo do Claude é propagado pra instrução (pedido de transcrever o áudio)', async () => {
     const run = async () => JSON.stringify([{ skill: 'explicativo', input: 'https://instagram.com/reel/x', transcrever: true }]);
     const r = await interpretFreeText('transcreva o áudio desse reel e faz um vídeo', DEFS, base, run);
     expect(r.ok).toBe(true);
@@ -143,11 +143,11 @@ describe('interpretFreeText', () => {
     expect(p).toContain('transcrever');
   });
   it('"jogue xadrez comigo" ainda é recusado', async () => {
-    const r = await interpretFreeText('jogue xadrez comigo', DEFS, base, async () => 'RECUSAR: nêo é pedido de vídeo nem pergunta sobre o serviço');
+    const r = await interpretFreeText('jogue xadrez comigo', DEFS, base, async () => 'RECUSAR: não é pedido de vídeo nem pergunta sobre o serviço');
     expect(r.ok).toBe(false);
   });
 
-  it('bug 1: objeto único sem wrapper de array vira uma instruçêo, nêo é recusado', async () => {
+  it('bug 1: objeto único sem wrapper de array vira uma instrução, não é recusado', async () => {
     const run = async () => JSON.stringify({ skill: 'explicativo', input: 'IA na saúde', vertical: true });
     const r = await interpretFreeText('faz um vídeo sobre IA na saúde', DEFS, base, run);
     expect(r.ok).toBe(true);

@@ -29,8 +29,8 @@ describe('QueueClient', () => {
     expect(await c.refazer(263)).toBe(264);
     expect(calls[0]).toEqual(['refazer', '263']);
   });
-  it('refazer lança quando o CLI nêo devolve um novo id', async () => {
-    const c = new QueueClient(cfg, async () => '#263 nêo existe');
+  it('refazer lança quando o CLI não devolve um novo id', async () => {
+    const c = new QueueClient(cfg, async () => '#263 não existe');
     await expect(c.refazer(263)).rejects.toThrow(/refazer falhou/);
   });
   it('jobs consulta a API com token', async () => {
@@ -54,8 +54,8 @@ describe('QueueClient', () => {
     const job = await c.jobById(99);
     expect(job).toMatchObject({ id: 99, status: 'done', skill: 'explicativo', result_path: '/v/mkivideo-99.mp4' });
   });
-  it('jobById devolve undefined numa resposta nêo reconhecida (nunca inventa status terminal)', async () => {
-    const c = new QueueClient(cfg, async () => '#99 nêo existe');
+  it('jobById devolve undefined numa resposta não reconhecida (nunca inventa status terminal)', async () => {
+    const c = new QueueClient(cfg, async () => '#99 não existe');
     expect(await c.jobById(99)).toBeUndefined();
   });
 });
@@ -65,7 +65,7 @@ describe('parseStatusOutput', () => {
     const j = parseStatusOutput('#41 [failed] demo · entrada=X · erro=render explodiu');
     expect(j).toMatchObject({ id: 41, status: 'failed', skill: 'demo', error: 'render explodiu' });
   });
-  it('undefined quando nêo bate o formato esperado', () => {
+  it('undefined quando não bate o formato esperado', () => {
     expect(parseStatusOutput('erro: uso: ...')).toBeUndefined();
     expect(parseStatusOutput('#5 [status-invalido] x')).toBeUndefined();
   });

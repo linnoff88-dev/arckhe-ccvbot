@@ -7,7 +7,7 @@ describe('splitForTelegram', () => {
     expect(splitForTelegram(text)).toEqual([text]);
   });
 
-  it('texto vazio nêo gera chunk nenhum', () => {
+  it('texto vazio não gera chunk nenhum', () => {
     expect(splitForTelegram('')).toEqual([]);
   });
 
@@ -20,7 +20,7 @@ describe('splitForTelegram', () => {
       expect(c.length).toBeGreaterThan(0);
       expect(c.length).toBeLessThanOrEqual(4000);
     }
-    // Rejoin nêo perde nada (as quebras de linha originais sêo preservadas dentro dos chunks).
+    // Rejoin não perde nada (as quebras de linha originais são preservadas dentro dos chunks).
     expect(chunks.join('')).toBe(text);
   });
 

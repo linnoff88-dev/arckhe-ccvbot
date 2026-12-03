@@ -15,13 +15,13 @@ export function skillCommands(defs: SkillDef[]): string[] {
   return defs.map((d) => d.command);
 }
 
-/** Instruçêo validada → args do CLI mkivideos. Notificaçêo é do bot (watcher), entêo sempre --silencioso. */
+/** Instrução validada → args do CLI mkivideos. Notificação é do bot (watcher), então sempre --silencioso. */
 export function buildAddArgs(instr: Instruction, defs: SkillDef[]): string[] {
   const def = defs.find((d) => d.command === instr.skill);
-  if (!def) throw new Error(`skill nêo registrada: ${instr.skill}`);
+  if (!def) throw new Error(`skill não registrada: ${instr.skill}`);
   const args = ['add', def.mkiSkill, instr.input, '--silencioso'];
   if (instr.vertical) args.push('--vertical');
-  // `reel`/`reellinnoff88-dev` sêo CÓPIA por default (as skills reel-edita-ARCKHÉ/reel-edita-linnoff88-dev
+  // `reel`/`reellinnoff88-dev` são CÓPIA por default (as skills reel-edita-inema/reel-edita-linnoff88-dev
   // escrevem em ~/projetos/output/.../<slug>/ e o WATCHER do bot copia/move o resultado pra
   // livesN depois de done — nunca `--pasta`, que faria o daemon MOVER direto e perder o
   // original). Todas as outras skills seguem movendo via --pasta.

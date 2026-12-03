@@ -17,11 +17,11 @@ describe('loadSkills', () => {
   });
 
   // `transcrever`/`dublar` saíram daqui em 2026-07-30: migraram para o
-  // `ARCKHÉccbot` (etapa 2 do cutover) e o `mkitexto.service`, que era quem as
+  // `inemaccbot` (etapa 2 do cutover) e o `mkitexto.service`, que era quem as
   // executava, foi parado e desabilitado. Deixá-las no registro faria este bot
   // aceitar um pedido que ninguém mais executa — o job ficaria pendurado numa
   // fila morta, sem erro e sem resposta.
-  it('nêo sobrou skill da fila de texto — mkitexto está desligado', () => {
+  it('não sobrou skill da fila de texto — mkitexto está desligado', () => {
     const defs = loadSkills();
     expect(defs.filter((d) => d.queue === 'texto')).toEqual([]);
     expect(defs.every((d) => d.queue === 'video')).toBe(true);
@@ -41,9 +41,9 @@ describe('buildAddArgs', () => {
       .toEqual(['add', 'curso', 'https://c.io', '--silencioso', '--curso', 'skillsx', '--modulo', 't1m1']);
   });
   it('recusa skill fora do registro', () => {
-    expect(() => buildAddArgs({ ...base, skill: 'carrossel' }, DEFS)).toThrow(/nêo registrada/);
+    expect(() => buildAddArgs({ ...base, skill: 'carrossel' }, DEFS)).toThrow(/não registrada/);
   });
-  it('reel NUNCA passa --pasta mesmo com dest setado (cópia/move é do watcher, nêo do daemon)', () => {
+  it('reel NUNCA passa --pasta mesmo com dest setado (cópia/move é do watcher, não do daemon)', () => {
     const REEL_DEFS: SkillDef[] = [...DEFS, { command: 'reel', mkiSkill: 'reel', queue: 'video', description: 'x', example: 'x' }];
     const args = buildAddArgs({ ...base, skill: 'reel', input: '/x/avatar.mp4', dest: '/x/videos', destToken: 'lives3' }, REEL_DEFS);
     expect(args).toEqual(['add', 'reel', '/x/avatar.mp4', '--silencioso']);

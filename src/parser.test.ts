@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { parseLine, parseMessage } from './parser.js';
 
-const base = join(tmpdir(), 'ARCKHÉccvbot-test-parser');
+const base = join(tmpdir(), 'inemaccvbot-test-parser');
 const SKILLS = ['explicativo', 'curso', 'demo', 'timesmkt3', 'reel'];
 const avatarPath = join(base, 'avatar.mp4');
 
@@ -26,7 +26,7 @@ describe('parseLine', () => {
     expect(r.instr.dest).toBe(join(base, 'yt-pub-lives3', 'imports', 'videos'));
   });
   it('campos em qualquer ordem + flag pesquisa', () => {
-    const r = parseLine('explicativo: Computaçêo quântica | pesquisa | 9:16', SKILLS, base);
+    const r = parseLine('explicativo: Computação quântica | pesquisa | 9:16', SKILLS, base);
     expect(r.kind).toBe('instr');
     if (r.kind !== 'instr') return;
     expect(r.instr.pesquisa).toBe(true);
@@ -40,7 +40,7 @@ describe('parseLine', () => {
     expect(r.instr.modulo).toBe('t1m1');
     expect(r.instr.input).toBe('https://x.io/skillsx/');
   });
-  it('destino inexistente → error, nêo free', () => {
+  it('destino inexistente → error, não free', () => {
     const r = parseLine('explicativo: X | lives99', SKILLS, base);
     expect(r.kind).toBe('error');
     if (r.kind !== 'error') return;
@@ -52,13 +52,13 @@ describe('parseLine', () => {
   it('texto livre → free', () => {
     expect(parseLine('pesquisa sobre IA e faz um vídeo', SKILLS, base).kind).toBe('free');
   });
-  it('assunto vazio (campo depois do skill some) → error, nêo vira instr com input errado', () => {
+  it('assunto vazio (campo depois do skill some) → error, não vira instr com input errado', () => {
     const r = parseLine('explicativo: | 9:16', SKILLS, base);
     expect(r.kind).toBe('error');
     if (r.kind !== 'error') return;
     expect(r.message).toContain('faltou o assunto/link');
   });
-  it('"explicativo:" sem nada depois → error, nêo free', () => {
+  it('"explicativo:" sem nada depois → error, não free', () => {
     const r = parseLine('explicativo:', SKILLS, base);
     expect(r.kind).toBe('error');
     if (r.kind !== 'error') return;
@@ -96,7 +96,7 @@ describe('parseLine', () => {
     if (r.kind !== 'error') return;
     expect(r.message).toContain('espaço');
   });
-  it('flag narracao marca a instruçêo', () => {
+  it('flag narracao marca a instrução', () => {
     const r = parseLine('explicativo: X | narracao', SKILLS, base);
     expect(r.kind).toBe('instr');
     if (r.kind !== 'instr') return;
@@ -114,15 +114,15 @@ describe('parseLine', () => {
     if (r.kind !== 'instr') return;
     expect(r.instr.narracao).toBe(false);
   });
-  it('flag transcrever marca a instruçêo', () => {
+  it('flag transcrever marca a instrução', () => {
     const r = parseLine('explicativo: https://x.io/reel | transcrever', SKILLS, base);
     expect(r.kind).toBe('instr');
     if (r.kind !== 'instr') return;
     expect(r.instr.transcrever).toBe(true);
   });
-  it('sinônimo transcricao/transcriçêo também marca transcrever', () => {
+  it('sinônimo transcricao/transcrição também marca transcrever', () => {
     const r1 = parseLine('explicativo: X | transcricao', SKILLS, base);
-    const r2 = parseLine('explicativo: X | transcriçêo', SKILLS, base);
+    const r2 = parseLine('explicativo: X | transcrição', SKILLS, base);
     if (r1.kind !== 'instr' || r2.kind !== 'instr') throw new Error('esperava instr');
     expect(r1.instr.transcrever).toBe(true);
     expect(r2.instr.transcrever).toBe(true);
@@ -176,11 +176,11 @@ describe('parseLine', () => {
       const r = parseLine('reel: /caminho/que/nao/existe.mp4', SKILLS, base);
       expect(r.kind).toBe('error');
       if (r.kind !== 'error') return;
-      expect(r.message).toContain('nêo encontrado');
+      expect(r.message).toContain('não encontrado');
       expect(r.message).toContain('/caminho/que/nao/existe.mp4');
     });
 
-    it('reel: <path> + descriçêo solta (sem "|") separa caminho de descriçêo e ativa visuais', () => {
+    it('reel: <path> + descrição solta (sem "|") separa caminho de descrição e ativa visuais', () => {
       const r = parseLine(`reel: ${avatarPath} quero com texto e imagem ilustrativa`, SKILLS, base);
       expect(r.kind).toBe('instr');
       if (r.kind !== 'instr') return;
@@ -197,7 +197,7 @@ describe('parseLine', () => {
       expect(r.instr.destToken).toBe('lives3');
     });
 
-    it('reel: <path> sem descriçêo — visuais false, sem bagunçar o caminho', () => {
+    it('reel: <path> sem descrição — visuais false, sem bagunçar o caminho', () => {
       const r = parseLine(`reel: ${avatarPath}`, SKILLS, base);
       expect(r.kind).toBe('instr');
       if (r.kind !== 'instr') return;
@@ -205,14 +205,14 @@ describe('parseLine', () => {
       expect(r.instr.visuais).toBeFalsy();
     });
 
-    it('reel: descriçêo sem nenhum token de caminho é recusado com dica do caminho', () => {
+    it('reel: descrição sem nenhum token de caminho é recusado com dica do caminho', () => {
       const r = parseLine('reel: quero um reel bacana do meu avatar', SKILLS, base);
       expect(r.kind).toBe('error');
       if (r.kind !== 'error') return;
       expect(r.message.toLowerCase()).toContain('caminho');
     });
 
-    it('reel: <path> + descriçêo que nêo fala de imagem/visuais vira contexto extra (reelDescricao)', () => {
+    it('reel: <path> + descrição que não fala de imagem/visuais vira contexto extra (reelDescricao)', () => {
       const r = parseLine(`reel: ${avatarPath} quero algo bem curto e direto`, SKILLS, base);
       expect(r.kind).toBe('instr');
       if (r.kind !== 'instr') return;
@@ -224,7 +224,7 @@ describe('parseLine', () => {
 });
 
 describe('parseMessage', () => {
-  it('uma instruçêo por linha, ignora linhas vazias', () => {
+  it('uma instrução por linha, ignora linhas vazias', () => {
     const rs = parseMessage('explicativo: A | lives3\n\ndemo: https://b.com', SKILLS, base);
     expect(rs).toHaveLength(2);
     expect(rs.every((r) => r.kind === 'instr')).toBe(true);

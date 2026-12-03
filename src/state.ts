@@ -1,6 +1,6 @@
 import Database from 'better-sqlite3';
 
-/** Duas filas independentes (daemons `mkivideos`/`mkitexto`) — ids sêo por-DB, entêo um job só
+/** Duas filas independentes (daemons `mkivideos`/`mkitexto`) — ids são por-DB, então um job só
  * é identificado sem ambiguidade pelo PAR (queue, jobId), nunca só pelo jobId. */
 export type Queue = 'video' | 'texto';
 
@@ -33,17 +33,17 @@ export class StateStore {
   constructor(dbPath: string) {
     this.db = new Database(dbPath);
     this.db.exec(CREATE_TABLE_SQL);
-    // Migraçêo: bancos criados antes da coluna `queue` existir tinham job_id como PK sozinho —
-    // nêo dá pra alterar a PK composta com ALTER TABLE no SQLite, e como esta tabela é só um
+    // Migração: bancos criados antes da coluna `queue` existir tinham job_id como PK sozinho —
+    // não dá pra alterar a PK composta com ALTER TABLE no SQLite, e como esta tabela é só um
     // cache de rastreamento (nunca fonte de verdade — a fila real vive no daemon mkivideos),
-    // recriar limpo é seguro e mais simples que uma migraçêo de dados.
+    // recriar limpo é seguro e mais simples que uma migração de dados.
     let cols = this.db.prepare(`PRAGMA table_info(tracked_jobs)`).all() as { name: string }[];
     if (!cols.some((c) => c.name === 'queue')) {
       this.db.exec(`DROP TABLE tracked_jobs`);
       this.db.exec(CREATE_TABLE_SQL);
       cols = this.db.prepare(`PRAGMA table_info(tracked_jobs)`).all() as { name: string }[];
     }
-    // Migraçêo aditiva pra bancos que já tinham `queue` mas nêo `mover` (coluna nova) — ALTER TABLE
+    // Migração aditiva pra bancos que já tinham `queue` mas não `mover` (coluna nova) — ALTER TABLE
     // ADD COLUMN é seguro aqui (sem PK envolvida, sem perda de dado), ao contrário do caso acima.
     if (!cols.some((c) => c.name === 'mover')) {
       this.db.exec(`ALTER TABLE tracked_jobs ADD COLUMN mover INTEGER NOT NULL DEFAULT 0`);

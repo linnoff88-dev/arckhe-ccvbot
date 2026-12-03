@@ -12,8 +12,8 @@ export type DocumentDownloader = (fileId: string, originalFilename: string) => P
  * argv por espaço em branco):
  *  - `basename()` primeiro — mata qualquer path traversal (`../../etc/passwd` → `passwd`).
  *  - SEM espaço em branco (troca por `-`).
- *  - SEM token começando com "--" (traços de sobra no começo sêo removidos).
- *  - mantém a extensêo original (normalizada, minúscula). */
+ *  - SEM token começando com "--" (traços de sobra no começo são removidos).
+ *  - mantém a extensão original (normalizada, minúscula). */
 export function sanitizeAnexoFilename(original: string): string {
   const safeBase = basename(String(original ?? '').trim()) || 'arquivo';
   const ext = extname(safeBase).toLowerCase().replace(/[^a-z0-9.]/g, '');
@@ -28,7 +28,7 @@ export function sanitizeAnexoFilename(original: string): string {
   return `${stem}${ext}`;
 }
 
-/** Nome final em `ANEXOS_DIR`: timestamp + nome sanitizado (evita colisêo, sem espaço). */
+/** Nome final em `ANEXOS_DIR`: timestamp + nome sanitizado (evita colisão, sem espaço). */
 export function anexoFilename(original: string, now: number = Date.now()): string {
   return `${now}-${sanitizeAnexoFilename(original)}`;
 }
@@ -66,8 +66,8 @@ function downloadToFile(url: string, dest: string): Promise<void> {
   });
 }
 
-/** Downloader real, usado em produçêo (`index.ts`). Nunca loga nem expõe o token — os erros
- * lançados aqui nêo incluem a URL (que contém o token no path `/bot<token>/...`). */
+/** Downloader real, usado em produção (`index.ts`). Nunca loga nem expõe o token — os erros
+ * lançados aqui não incluem a URL (que contém o token no path `/bot<token>/...`). */
 export function makeDocumentDownloader(botToken: string, anexosDir: string): DocumentDownloader {
   return async (fileId, originalFilename) => {
     mkdirSync(anexosDir, { recursive: true });
@@ -80,7 +80,7 @@ export function makeDocumentDownloader(botToken: string, anexosDir: string): Doc
       throw new Error('resposta inválida da API do Telegram ao buscar o arquivo');
     }
     if (!parsed.ok || !parsed.result?.file_path) {
-      throw new Error('nêo consegui localizar o arquivo no Telegram');
+      throw new Error('não consegui localizar o arquivo no Telegram');
     }
     const dest = join(anexosDir, anexoFilename(originalFilename));
     const downloadUrl = `https://api.telegram.org/file/bot${botToken}/${parsed.result.file_path}`;

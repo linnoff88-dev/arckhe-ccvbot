@@ -7,8 +7,8 @@ describe('sanitizeAnexoFilename', () => {
   });
 
   it('remove acentos', () => {
-    const out = sanitizeAnexoFilename('anotaçêo de vídeo.md');
-    expect(out).not.toMatch(/[áàêéíóõúç]/i);
+    const out = sanitizeAnexoFilename('anotação de vídeo.md');
+    expect(out).not.toMatch(/[áàãéíóõúç]/i);
   });
 
   it('mata path traversal — usa só o basename', () => {
@@ -18,13 +18,13 @@ describe('sanitizeAnexoFilename', () => {
     expect(out).toBe('passwd');
   });
 
-  it('nêo deixa o nome começar com "--" (token de flag pro CLI do mkivideos)', () => {
+  it('não deixa o nome começar com "--" (token de flag pro CLI do mkivideos)', () => {
     const out = sanitizeAnexoFilename('--flag.md');
     expect(out.startsWith('--')).toBe(false);
     expect(out.startsWith('-')).toBe(false);
   });
 
-  it('mantém a extensêo original em minúsculo', () => {
+  it('mantém a extensão original em minúsculo', () => {
     expect(sanitizeAnexoFilename('Relatorio.MD')).toMatch(/\.md$/);
   });
 
@@ -33,8 +33,8 @@ describe('sanitizeAnexoFilename', () => {
     expect(sanitizeAnexoFilename('---...')).toBeTruthy();
   });
 
-  it('combinaçêo nasty: espaço + acento + "--" + path traversal', () => {
-    const out = sanitizeAnexoFilename('../../etc/-- anotaçêo difícil.md');
+  it('combinação nasty: espaço + acento + "--" + path traversal', () => {
+    const out = sanitizeAnexoFilename('../../etc/-- anotação difícil.md');
     expect(out).not.toMatch(/\s/);
     expect(out.startsWith('-')).toBe(false);
     expect(out).not.toContain('/');
@@ -44,7 +44,7 @@ describe('sanitizeAnexoFilename', () => {
 });
 
 describe('anexoFilename', () => {
-  it('prefixa com timestamp e nêo tem espaço', () => {
+  it('prefixa com timestamp e não tem espaço', () => {
     const out = anexoFilename('meu arquivo --flag ../../etc/passwd.md', 1234567890);
     expect(out.startsWith('1234567890-')).toBe(true);
     expect(out).not.toMatch(/\s/);
