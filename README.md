@@ -1,3 +1,5 @@
+[![arckhe-inemaccvbot — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-inemaccvbot/)
+
 # inemaccvbot
 
 Bot Telegram (`@inemaccvbot`) que serve de **cliente fino** da fila de vÃ­deos
