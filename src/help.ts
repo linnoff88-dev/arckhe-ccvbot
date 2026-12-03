@@ -36,7 +36,7 @@ export function helpText(defs: SkillDef[], dests: string[]): string {
     '  /reel <pasta/> [descrição]  — um reel por vídeo da pasta, mesmas flags',
     '  flags: livesN copia (original fica em ~/projetos/output/reels/) ·',
     '     | mover · | capa/impacto · | visuais',
-    '  /reellinnoff88-dev <bruto.mp4> [desc]  — reel estilo INEMATDS de um vertical',
+    '  /reellinnoff88-dev <bruto.mp4> [desc]  — reel estilo ARCKHÉ AI de um vertical',
     '',
     '━━━━━ PIPELINE Arckhé (/promoclub) ━━━━━',
     '  /promoclub <assunto>        gera textos dos 11 públicos → HeyGen → reels',

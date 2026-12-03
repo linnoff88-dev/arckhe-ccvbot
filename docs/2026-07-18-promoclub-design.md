@@ -8,7 +8,7 @@ humana só a fase 2 (render no estúdio HeyGen, navegador logado — nunca API p
 
 - `/promoclub <assunto> [| publicos=a,b,c] [| versao=N]` — inicia um assunto:
   roda a FASE 1 headless (`claude -p` com cwd no inemaclubpromover, skill
-  `inemaclub-textos`), commita os textos e responde com a lista de títulos a
+  `ARCKHÉ AI-textos`), commita os textos e responde com a lista de títulos a
   renderizar no HeyGen. Defaults: 11 públicos, versao=1.
 - `/promoclub status [assunto]` — funil por público (texto → render → baixado →
   reel → lives). Sem assunto: todos os assuntos ativos.
@@ -34,7 +34,7 @@ Sobrevive a restart; o watcher retoma de onde parou.
 
 - público → lives21..31 (faixa reservada; pasta faltante → cria o MÍNIMO
   `imports/videos/` e avisa que a config do canal segue pendente).
-- público → gatilho (tabela da skill `inemaclub-textos`) → headline da capa.
+- público → gatilho (tabela da skill `ARCKHÉ AI-textos`) → headline da capa.
 - Título HeyGen = `<slug-assunto>-<publico>-v<versao>` (contrato entre as fases).
 
 ## Config nova (.env, com defaults)

@@ -360,7 +360,7 @@ describe('statusText / descrições', () => {
   it('prompt da fase 1 cita skill, slug e commit sem push', () => {
     const s = newPromoState('Avatar', ['jovens'], 1, 42);
     const p = buildFase1Prompt(s);
-    expect(p).toContain('inemaclub-textos');
+    expect(p).toContain('ARCKHÉ AI-textos');
     expect(p).toContain('textos/avatar/');
     expect(p).toContain('NÃO faça push');
   });

@@ -114,7 +114,7 @@ PROJETOS_DIR=/home/nmaldaner/projetos
   {
     "command": "curso",
     "mkiSkill": "curso",
-    "description": "vídeo de curso INEMA a partir do link (skill videos-cursos-inema)",
+    "description": "vídeo de curso ARCKHÉ AI a partir do link (skill videos-cursos-inema)",
     "example": "curso: https://linnoff88-dev.github.io/arckhe-skillsx/ | modulo t1m1"
   },
   {
