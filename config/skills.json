@@ -10,7 +10,7 @@
     "command": "curso",
     "mkiSkill": "curso",
     "queue": "video",
-    "description": "vídeo de curso ARCKHÉ AI a partir do link (skill videos-cursos-inema)",
+    "description": "vídeo de curso ARCKHÉ AI a partir do link (skill videos-cursos-ARCKHÉ)",
     "example": "curso: https://linnoff88-dev.github.io/arckhe-skillsx/ | modulo t1m1"
   },
   {
@@ -24,7 +24,7 @@
     "command": "reel",
     "mkiSkill": "reel",
     "queue": "video",
-    "description": "reel 9:16 empilhado a partir de um avatar HeyGen — passe o CAMINHO do MP4 (avatares costumam passar de 20 MB, acima do limite de download do bot) ou anexe o MP4 (só funciona <20 MB) com legenda \"reel\" (skill reel-edita-inema)",
+    "description": "reel 9:16 empilhado a partir de um avatar HeyGen — passe o CAMINHO do MP4 (avatares costumam passar de 20 MB, acima do limite de download do bot) ou anexe o MP4 (só funciona <20 MB) com legenda \"reel\" (skill reel-edita-ARCKHÉ)",
     "example": "reel: /home/nmaldaner/projetos/output/avatar/avatar.mp4 | lives3"
   },
   {

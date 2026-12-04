@@ -21,7 +21,7 @@ export function buildAddArgs(instr: Instruction, defs: SkillDef[]): string[] {
   if (!def) throw new Error(`skill não registrada: ${instr.skill}`);
   const args = ['add', def.mkiSkill, instr.input, '--silencioso'];
   if (instr.vertical) args.push('--vertical');
-  // `reel`/`reellinnoff88-dev` são CÓPIA por default (as skills reel-edita-inema/reel-edita-linnoff88-dev
+  // `reel`/`reellinnoff88-dev` são CÓPIA por default (as skills reel-edita-ARCKHÉ/reel-edita-linnoff88-dev
   // escrevem em ~/projetos/output/.../<slug>/ e o WATCHER do bot copia/move o resultado pra
   // livesN depois de done — nunca `--pasta`, que faria o daemon MOVER direto e perder o
   // original). Todas as outras skills seguem movendo via --pasta.

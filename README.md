@@ -1,14 +1,14 @@
-[![arckhe-inemaccvbot — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-inemaccvbot/)
+[![arckhe-ccvbot — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ccvbot/)
 
 # inemaccvbot
 
 Bot Telegram (`@inemaccvbot`) que serve de **cliente fino** da fila de vÃ­deos
-[mkivideos](../mkivideos). Recebe instruÃ§Ãµes em texto (uma por linha = um job), traduz para
+[mkivideos](https://linnoff88-dev.github.io/arckhe-ccvbot/). Recebe instruÃ§Ãµes em texto (uma por linha = um job), traduz para
 comandos da fila, acompanha o andamento e avisa quando cada vÃ­deo fica pronto.
 
 - Spec: [`docs/superpowers/specs/2026-07-16-inemaccvbot-design.md`](docs/superpowers/specs/2026-07-16-inemaccvbot-design.md)
 - Plano: `docs/superpowers/plans/2026-07-16-inemaccvbot.md`
-- Guia publicado (landing + passo a passo): https://linnoff88-dev.github.io/arckhe-inemaccvbot/guia/
+- Guia publicado (landing + passo a passo): https://linnoff88-dev.github.io/arckhe-ccvbot/guia/
 
 ## 1. O que Ã© / o que nÃ£o Ã©
 
@@ -34,7 +34,7 @@ texto livre.
 |---|---|
 | **Node** | testado com Node 24 (`v24.13.0` no ambiente de desenvolvimento); `tsconfig.json` compila para `ES2022`/`NodeNext`, entÃ£o qualquer Node â‰¥ 20 (LTS ativo) deve funcionar. O guia publicado recomenda Node 20+. |
 | **npm** | instala as dependÃªncias e roda os scripts do `package.json`. |
-| **DUAS instÃ¢ncias do daemon mkivideos rodando** â€” `mkivideos.service` (`systemctl --user status mkivideos`, fila de vÃ­deo: `explicativo`/`curso`/`demo`, dashboard `:3142`) **e** `mkitexto.service` (`systemctl --user status mkitexto`, fila de texto: `transcrever`/`dublar` via inemavox, dashboard `:3143`) | sÃ£o o motor das duas filas e donos do render/download. O bot faz `ping()` (`GET /api/stats` de cada dashboard) SEPARADAMENTE por fila antes de aceitar uma instruÃ§Ã£o â€” se sÃ³ uma das duas estiver fora do ar, o bot **recusa apenas as instruÃ§Ãµes dessa fila** e segue aceitando normalmente as da outra. RepositÃ³rio: [`~/projetos/mkivideos`](../mkivideos) (mesmo binÃ¡rio pras duas instÃ¢ncias, sÃ³ o `MKIVIDEOS_DB`/dashboard mudam â€” ver seÃ§Ã£o 8 "Instalar o `mkitexto.service`" abaixo). |
+| **DUAS instÃ¢ncias do daemon mkivideos rodando** â€” `mkivideos.service` (`systemctl --user status mkivideos`, fila de vÃ­deo: `explicativo`/`curso`/`demo`, dashboard `:3142`) **e** `mkitexto.service` (`systemctl --user status mkitexto`, fila de texto: `transcrever`/`dublar` via inemavox, dashboard `:3143`) | sÃ£o o motor das duas filas e donos do render/download. O bot faz `ping()` (`GET /api/stats` de cada dashboard) SEPARADAMENTE por fila antes de aceitar uma instruÃ§Ã£o â€” se sÃ³ uma das duas estiver fora do ar, o bot **recusa apenas as instruÃ§Ãµes dessa fila** e segue aceitando normalmente as da outra. RepositÃ³rio: [`~/projetos/mkivideos`](https://linnoff88-dev.github.io/arckhe-ccvbot/) (mesmo binÃ¡rio pras duas instÃ¢ncias, sÃ³ o `MKIVIDEOS_DB`/dashboard mudam â€” ver seÃ§Ã£o 8 "Instalar o `mkitexto.service`" abaixo). |
 | **CLI `claude`** | usado em dois pontos: (1) o bot chama `claude --model opus -p <prompt>` para interpretar texto livre que nÃ£o bate no parser leve (`src/interpret.ts`); (2) o prÃ³prio agente de render do mkivideos roda como uma sessÃ£o `claude -p` â€” Ã© essa sessÃ£o, sem `--allowedTools`, que dÃ¡ ao vÃ­deo acesso Ã  web quando a flag `pesquisa` Ã© usada, e que baixa/transcreve via inemavox para `transcrever`/`dublar`. Sem o `claude` no PATH, nada disso funciona. |
 | **Skills instaladas** â€” vÃ­deo: `video-explicativo`, `videos-cursos-arckhe`, `video-demonstrativo`; texto: os scripts do **inemavox** (`~/projetos/inemavox`, download + Whisper local + dublagem) | o bot sÃ³ **nomeia** essas skills nos comandos que manda pro mkivideos/mkitexto (`config/skills.json`, campo `queue` decide qual fila); quem precisa tÃª-las instaladas e utilizÃ¡veis Ã© o agente de render, nÃ£o o bot. |
 | **Token de bot do Telegram** (`@BotFather`) + **seu chat id** | credenciais de acesso â€” ver seÃ§Ã£o de instalaÃ§Ã£o para como obter cada um. |
@@ -105,7 +105,7 @@ O bot fala com DUAS instÃ¢ncias do daemon mkivideos â€” a fila de vÃ­de
 citada acima) e uma segunda instÃ¢ncia, **`mkitexto.service`**, dedicada Ã s skills `transcrever`/
 `dublar` (minutos, contra ~15min de um render â€” por isso sÃ£o filas separadas, ver seÃ§Ã£o "Duas
 filas" do spec). O unit file e o passo a passo de instalaÃ§Ã£o de `mkitexto.service` vivem no
-repositÃ³rio do prÃ³prio daemon, [`~/projetos/mkivideos`](../mkivideos) (fora do escopo deste repo
+repositÃ³rio do prÃ³prio daemon, [`~/projetos/mkivideos`](https://linnoff88-dev.github.io/arckhe-ccvbot/) (fora do escopo deste repo
 â€” o `inemaccvbot` sÃ³ Ã© CLIENTE das duas filas, nunca dono delas). Depois de instalado e ativo
 (`systemctl --user status mkitexto`), o bot jÃ¡ enxerga a segunda fila automaticamente via
 `MKITEXTO_DB`/`MKITEXTO_DASH` no `.env` (defaults jÃ¡ apontam pro banco/porta certos â€” ver seÃ§Ã£o 5).
@@ -423,7 +423,7 @@ Mapa da documentaÃ§Ã£o:
 - Spec: [`docs/superpowers/specs/2026-07-16-inemaccvbot-design.md`](docs/superpowers/specs/2026-07-16-inemaccvbot-design.md)
 - Plano: `docs/superpowers/plans/2026-07-16-inemaccvbot.md`
 - Backlog v2 (itens adiados, nÃ£o bugs): [`docs/V2-BACKLOG.md`](docs/V2-BACKLOG.md)
-- Guia publicado (landing + passo a passo, GitHub Pages): https://linnoff88-dev.github.io/arckhe-inemaccvbot/guia/
+- Guia publicado (landing + passo a passo, GitHub Pages): https://linnoff88-dev.github.io/arckhe-ccvbot/guia/
 
 ## 11. SeguranÃ§a
 

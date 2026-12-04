@@ -114,7 +114,7 @@ PROJETOS_DIR=/home/nmaldaner/projetos
   {
     "command": "curso",
     "mkiSkill": "curso",
-    "description": "vídeo de curso ARCKHÉ AI a partir do link (skill videos-cursos-inema)",
+    "description": "vídeo de curso ARCKHÉ AI a partir do link (skill videos-cursos-ARCKHÉ)",
     "example": "curso: https://linnoff88-dev.github.io/arckhe-skillsx/ | modulo t1m1"
   },
   {
@@ -1570,7 +1570,7 @@ Expected: todos os passos como descrito. Registrar qualquer desvio antes de dar 
 ```markdown
 # inemaccvbot
 
-Bot Telegram fino da fila de vídeos [mkivideos](../mkivideos). Recebe instruções
+Bot Telegram fino da fila de vídeos [mkivideos](https://linnoff88-dev.github.io/arckhe-ccvbot/). Recebe instruções
 (1 linha = 1 job), enfileira nas skills registradas (`explicativo`, `curso`, `demo`),
 notifica quando termina e move o vídeo para `yt-pub-livesN/imports/videos`.
 

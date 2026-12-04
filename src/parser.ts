@@ -15,7 +15,7 @@ export interface Instruction {
   /** Só relevante pra skill `reel`: destino (livesN) é CÓPIA por default, `mover`=true move em vez
    * de copiar (ver watcher.ts). Ignorado por qualquer outra skill (que sempre move via --pasta). */
   mover?: boolean;
-  /** Só relevante pra skill `reel`: usa o Modo 3 (visuais) da skill reel-edita-inema em vez do
+  /** Só relevante pra skill `reel`: usa o Modo 3 (visuais) da skill reel-edita-ARCKHÉ em vez do
    * explicador default (Modo 2). */
   visuais?: boolean;
   /** Só relevante pra skill `reel`: descrição livre em linguagem natural que veio junto com o
@@ -48,7 +48,7 @@ export function parseLine(line: string, skills: string[], projetosDir: string): 
   // assunto/link — mas o usuário frequentemente digita o caminho seguido de uma descrição livre na
   // mesma frase (sem usar "|"), ex.: "reel: /p/a.mp4 quero com texto e imagem ilustrativa".
   // Separamos o PRIMEIRO token que parece caminho (começa com "/" ou "~") do resto: em `reel` isso
-  // vira descrição mapeada pra "visuais" quando pede imagem/ilustração (modo 3 da reel-edita-inema)
+  // vira descrição mapeada pra "visuais" quando pede imagem/ilustração (modo 3 da reel-edita-ARCKHÉ)
   // ou contexto extra; em `reellinnoff88-dev` (skill sem modos) o resto sempre vira contexto extra —
   // a skill reel-edita-linnoff88-dev decide sozinha o tratamento, só recebe a instrução verbatim.
   let reelDescricao: string | undefined;

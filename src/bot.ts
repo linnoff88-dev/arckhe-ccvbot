@@ -86,7 +86,7 @@ function documentInstruction(absPath: string): string {
 
 /** Mesma restrição das outras instruções: UMA frase só, sem quebra de linha, sem token "--…".
  * Reforça o caminho do avatar e, quando `visuais` foi pedido, embute na MESMA frase a troca pro
- * Modo 3 (visuais) da skill reel-edita-inema em vez do Modo 2 (explicador, default). */
+ * Modo 3 (visuais) da skill reel-edita-ARCKHÉ em vez do Modo 2 (explicador, default). */
 function reelInstruction(avatarPath: string, visuais: boolean, descricao?: string): string {
   const modo = visuais ? ', usando o Modo 3 (visuais) em vez do explicador' : '';
   const extra = descricao ? ` (pedido adicional do usuário: ${descricao})` : '';
@@ -105,13 +105,13 @@ function reelCaptionLine(caption: string, localPath: string): string | null {
 }
 
 /** Instrução pra `reellinnoff88-dev` (skill sem modos — só o caminho do bruto + instrução extra opcional). */
-function reelInematdsInstruction(brutoPath: string, descricao?: string): string {
+function reellinnoff88-devInstruction(brutoPath: string, descricao?: string): string {
   const extra = descricao ? ` (pedido adicional do usuário: ${descricao})` : '';
   return `IMPORTANTE: use o vídeo bruto em "${brutoPath}" como base do reel${extra}.`;
 }
 
 /** Mesmo padrão de `reelCaptionLine`, pra `reellinnoff88-dev`/"/reellinnoff88-dev" (bare) ou com campos/descrição. */
-function reelInematdsCaptionLine(caption: string, localPath: string): string | null {
+function reellinnoff88-devCaptionLine(caption: string, localPath: string): string | null {
   const m = caption.trim().match(/^\/?reellinnoff88-dev\b\s*(.*)$/i);
   if (!m) return null;
   const rest = m[1]?.trim() ?? '';
@@ -625,9 +625,9 @@ export function createBot(cfg: Config, deps: BotDeps): Bot {
       await processInstructionText(ctx, reelLine);
       return;
     }
-    const reelInematdsLine = reelInematdsCaptionLine(caption, localPath);
-    if (reelInematdsLine) {
-      await processInstructionText(ctx, reelInematdsLine);
+    const reellinnoff88-devLine = reellinnoff88-devCaptionLine(caption, localPath);
+    if (reellinnoff88-devLine) {
+      await processInstructionText(ctx, reellinnoff88-devLine);
       return;
     }
 
@@ -691,7 +691,7 @@ export async function submit(instr: Instruction, chatId: number, cfg: Config, de
     }
     if (instr.skill === 'reellinnoff88-dev') {
       const brutoPath = instr.input;
-      instr = { ...instr, input: `${instr.input}. ${reelInematdsInstruction(brutoPath, instr.reelDescricao)}` };
+      instr = { ...instr, input: `${instr.input}. ${reellinnoff88-devInstruction(brutoPath, instr.reelDescricao)}` };
     }
     let narracaoPath: string | null = null;
     if (instr.narracao) {

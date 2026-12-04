@@ -19,7 +19,7 @@ export interface Config {
   anexosDir: string;
   logFile: string;
   logMaxBytes: number;
-  /** Base URL do servidor HTTP de entregas (systemd user service `inema-entregas`), ex.:
+  /** Base URL do servidor HTTP de entregas (systemd user service `ARCKHÉ-entregas`), ex.:
    * "http://192.168.2.99:8199". Opcional — se ausente, /enviar cai no fallback de sempre
    * (responder só com o caminho em disco) pra arquivos acima do limite do Telegram. */
   fileServerBaseUrl?: string;
