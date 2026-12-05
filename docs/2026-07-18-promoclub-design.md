@@ -1,21 +1,21 @@
-# /promoclub — arckheccvbot como fonte de instrução do pipeline arckheclubpromover
+# /brandlinks — arckheccvbot como fonte de instrução do pipeline arckhebrandlinksmover
 
 Aprovado pelo usuário em 2026-07-18. Objetivo: disparar e acompanhar pelo Telegram
-o pipeline texto → HeyGen → reel → lives (projeto `arckheclubpromover`), deixando
+o pipeline texto → HeyGen → reel → lives (projeto `arckhebrandlinksmover`), deixando
 humana só a fase 2 (render no estúdio HeyGen, navegador logado — nunca API paga).
 
 ## Comandos
 
-- `/promoclub <assunto> [| publicos=a,b,c] [| versao=N]` — inicia um assunto:
-  roda a FASE 1 headless (`claude -p` com cwd no arckheclubpromover, skill
+- `/brandlinks <assunto> [| publicos=a,b,c] [| versao=N]` — inicia um assunto:
+  roda a FASE 1 headless (`claude -p` com cwd no arckhebrandlinksmover, skill
   `ARCKHÉ AI-textos`), commita os textos e responde com a lista de títulos a
   renderizar no HeyGen. Defaults: 11 públicos, versao=1.
-- `/promoclub status [assunto]` — funil por público (texto → render → baixado →
+- `/brandlinks status [assunto]` — funil por público (texto → render → baixado →
   reel → lives). Sem assunto: todos os assuntos ativos.
-- `/promoclub baixar <assunto>` — força a fase 2.5 agora: consulta `video.list`
+- `/brandlinks baixar <assunto>` — força a fase 2.5 agora: consulta `video.list`
   por título, baixa os `completed` e enfileira a fase 3 de cada um.
 
-## Watcher promoclub
+## Watcher brandlinks
 
 Poll (default 5 min) SÓ quando algum assunto tem público `aguardando-render`.
 Título `completed` no HeyGen → baixa (video_status.get → MP4 em
@@ -39,9 +39,9 @@ Sobrevive a restart; o watcher retoma de onde parou.
 
 ## Config nova (.env, com defaults)
 
-`PROMOCLUB_DIR` (~/projetos/arckheclubpromover), `HEYGEN_ENV_PATH`
+`brandlinks_DIR` (~/projetos/arckhebrandlinksmover), `HEYGEN_ENV_PATH`
 (~/projetos/openpcbot/.env — key lida em runtime, nunca no código/repo),
-`PROMOCLUB_POLL_SECONDS` (300).
+`brandlinks_POLL_SECONDS` (300).
 
 ## Fora de escopo
 
