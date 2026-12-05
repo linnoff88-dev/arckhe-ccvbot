@@ -211,7 +211,7 @@ export function buildFase1Prompt(state: PromoState): string {
 
 export type Fase1Runner = (prompt: string, cwd: string) => Promise<void>;
 
-/** `claude -p` com cwd no inemaclubpromover — mesmo padrão do agente de render do mkivideos.
+/** `claude -p` com cwd no arckheclubpromover — mesmo padrão do agente de render do mkivideos.
  * Timeout largo: escrever 11 arquivos de roteiro leva vários minutos. */
 export function defaultFase1Runner(): Fase1Runner {
   return async (prompt, cwd) => {

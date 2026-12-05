@@ -72,10 +72,10 @@ function narrationInstruction(absPath: string): string {
 /** Mesma restrição do RESEARCH_INSTRUCTION: uma frase só, sem quebra de linha, sem token "--…".
  * O download+transcrição não é uma skill do mkivideos — é delegada ao próprio agente de render
  * (mesmo padrão de pesquisa/narração), que roda como sessão `claude -p` completa com acesso a
- * filesystem e ferramentas, e é instruído a usar o inemavox (baixar_v1.py + transcrever_v1.py,
- * download + Whisper local, em ~/projetos/inemavox) ANTES de escrever o roteiro. */
+ * filesystem e ferramentas, e é instruído a usar o arckhevox (baixar_v1.py + transcrever_v1.py,
+ * download + Whisper local, em ~/projetos/arckhevox) ANTES de escrever o roteiro. */
 const TRANSCRIPTION_INSTRUCTION =
-  'IMPORTANTE: antes de escrever o roteiro, baixe o áudio do link de origem e transcreva localmente com o inemavox (baixar_v1.py mais transcrever_v1.py, Whisper local, em ~/projetos/inemavox), e use essa transcrição como base factual do vídeo.';
+  'IMPORTANTE: antes de escrever o roteiro, baixe o áudio do link de origem e transcreva localmente com o arckhevox (baixar_v1.py mais transcrever_v1.py, Whisper local, em ~/projetos/arckhevox), e use essa transcrição como base factual do vídeo.';
 
 /** Mesma restrição das outras instruções anexadas ao input do job: uma frase só, sem quebra de
  * linha, sem token "--…", caminho absoluto sem espaço (o CLI do mkivideos re-splita o input em
@@ -149,7 +149,7 @@ export interface BotDeps {
    * documento em `createBot`. */
   downloadDocument?: DocumentDownloader;
   log?: Logger;
-  /** Dependências do /promoclub (pipeline inemaclubpromover). Ausente em testes que não o
+  /** Dependências do /promoclub (pipeline arckheclubpromover). Ausente em testes que não o
    * exercitam — o comando responde que o recurso não está configurado. `fase2` é opcional: sem
    * ele, a fase 2 (avatar) continua manual, como antes. */
   promo?: { fase1: Fase1Runner; fase2?: Fase2Runner; heygen: HeygenClient };
@@ -342,7 +342,7 @@ export function createBot(cfg: Config, deps: BotDeps): Bot {
     }
   });
 
-  // /promoclub — fonte de instrução do pipeline inemaclubpromover (texto → HeyGen → reel → lives).
+  // /promoclub — fonte de instrução do pipeline arckheclubpromover (texto → HeyGen → reel → lives).
   bot.command('promoclub', async (ctx) => {
     try {
       if (!deps.promo) return void (await ctx.reply('❌ /promoclub não está configurado neste bot'));

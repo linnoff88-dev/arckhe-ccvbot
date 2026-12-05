@@ -4,8 +4,8 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { publishForDownload } from './deliver.js';
 
-const srcDir = join(tmpdir(), 'inemaccvbot-test-deliver-src');
-const entregasDir = join(tmpdir(), 'inemaccvbot-test-deliver-entregas');
+const srcDir = join(tmpdir(), 'arckheccvbot-test-deliver-src');
+const entregasDir = join(tmpdir(), 'arckheccvbot-test-deliver-entregas');
 
 beforeEach(() => {
   rmSync(srcDir, { recursive: true, force: true });

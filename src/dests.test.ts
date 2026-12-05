@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { resolveDest, listDests } from './dests.js';
 
-const base = join(tmpdir(), 'inemaccvbot-test-dests');
+const base = join(tmpdir(), 'arckheccvbot-test-dests');
 
 beforeAll(() => {
   rmSync(base, { recursive: true, force: true });

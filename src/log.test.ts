@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createLogger, truncate } from './log.js';
 
-const base = join(tmpdir(), 'inemaccvbot-test-log');
+const base = join(tmpdir(), 'arckheccvbot-test-log');
 const file = join(base, 'bot.log');
 
 beforeEach(() => {

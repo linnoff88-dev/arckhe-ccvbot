@@ -1,6 +1,6 @@
-# inemaccvbot — backlog v2
+# arckheccvbot — backlog v2
 
-Itens decididos mas adiados. O v1 (spec `superpowers/specs/2026-07-16-inemaccvbot-design.md`)
+Itens decididos mas adiados. O v1 (spec `superpowers/specs/2026-07-16-arckheccvbot-design.md`)
 está implementado e revisado; nada aqui é bug, é evolução.
 
 ---

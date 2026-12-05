@@ -17,7 +17,7 @@ describe('loadSkills', () => {
   });
 
   // `transcrever`/`dublar` saíram daqui em 2026-07-30: migraram para o
-  // `inemaccbot` (etapa 2 do cutover) e o `mkitexto.service`, que era quem as
+  // `arckheccbot` (etapa 2 do cutover) e o `mkitexto.service`, que era quem as
   // executava, foi parado e desabilitado. Deixá-las no registro faria este bot
   // aceitar um pedido que ninguém mais executa — o job ficaria pendurado numa
   // fila morta, sem erro e sem resposta.

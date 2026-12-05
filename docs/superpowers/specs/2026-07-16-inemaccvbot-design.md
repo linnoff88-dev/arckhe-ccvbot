@@ -1,11 +1,11 @@
-# inemaccvbot — Design / Spec
+# arckheccvbot — Design / Spec
 
 **Data:** 2026-07-16
 **Status:** aprovado (brainstorming concluído)
 
 ## O que é
 
-Bot Telegram dedicado (`@inemaccvbot`), **cliente fino** da fila de vídeos
+Bot Telegram dedicado (`@arckheccvbot`), **cliente fino** da fila de vídeos
 [`mkivideos`](https://linnoff88-dev.github.io/arckhe-ccvbot/) (daemon systemd já rodando em `mkivideos.service`).
 Recebe instruções em texto, traduz em jobs das skills registradas, informa fila/status,
 avisa quando termina e move o MP4 final pro destino pedido.
@@ -30,7 +30,7 @@ com explicação.
 | Perguntas sobre o serviço | Texto livre que não é pedido de vídeo mas pergunta sobre andamento/histórico ("terminou?", "quanto falta?", "você moveu pro lives3?") é classificado como `question` (mesma chamada `claude -p` do fallback, sem round-trip extra) e respondido com base na fila, no state local e no tail do log — nunca enfileira nada — ver seção "Perguntas sobre o serviço" abaixo |
 | Log em arquivo | `src/log.ts`: grava em `LOG_FILE` (rotação em `.1`, um backup só) além de stdout/stderr — ver seção "Log" abaixo |
 | Stack | Node/TypeScript (grammY), mesma stack do openpcbot/mkivideos; integração **modo A** (CLI `mki.sh` + banco compartilhado) |
-| Deploy | systemd de usuário `inemaccvbot.service`; token no `.env` (nunca commitado) |
+| Deploy | systemd de usuário `arckheccvbot.service`; token no `.env` (nunca commitado) |
 
 ## Arquitetura (~5 módulos)
 
@@ -134,7 +134,7 @@ instrui o agente a salvar a narração ali:
 
 **Adicionado em 2026-07-17.** Até aqui o bot respondia "não transcrevo o áudio original de
 vídeos" a qualquer pergunta de capacidade — verdade só das *skills registradas* do mkivideos, não
-do ecossistema: o `inemavox` (`~/projetos/inemavox`) já baixa vídeo (`baixar_v1.py`, TikTok/
+do ecossistema: o `arckhevox` (`~/projetos/arckhevox`) já baixa vídeo (`baixar_v1.py`, TikTok/
 Instagram/YouTube/+1000 sites) e transcreve com Whisper local (`transcrever_v1.py`), e o
 `openpcbot` (sibling) já delega isso pro agente de render.
 
@@ -142,22 +142,22 @@ Instagram/YouTube/+1000 sites) e transcreve com Whisper local (`transcrever_v1.p
 mkivideos.** O `input` do job viaja verbatim pro prompt do agente de render (`buildVideoPrompt`
 em `mkivideos/src/queue.ts`), que roda como sessão `claude -p` completa (sem `--allowedTools`,
 `mkivideos/src/cli-lib.ts`) com acesso a filesystem e ferramentas — inclusive pra rodar os
-scripts do inemavox. Uma instrução embutida no `input` chega até esse agente, que decide como
+scripts do arckhevox. Uma instrução embutida no `input` chega até esse agente, que decide como
 executar.
 
 - Flag `transcrever` (sinônimos `transcricao`/`transcrição`) no parser (`parser.ts`) e no
   fallback Claude (`interpret.ts`), default `false`.
 - No `submit()` (`bot.ts`), quando `transcrever=true`, anexa ao `input` do job uma frase em
   PT-BR (`TRANSCRIPTION_INSTRUCTION`) instruindo o agente a, ANTES de escrever o roteiro, baixar
-  o áudio do link de origem e transcrever localmente com o inemavox (`baixar_v1.py` +
-  `transcrever_v1.py`, Whisper local, em `~/projetos/inemavox`) e usar essa transcrição como base
+  o áudio do link de origem e transcrever localmente com o arckhevox (`baixar_v1.py` +
+  `transcrever_v1.py`, Whisper local, em `~/projetos/arckhevox`) e usar essa transcrição como base
   factual do vídeo. Mesma restrição das instruções de pesquisa/narração: uma frase só, sem quebra
   de linha, sem token começando com `--` (o CLI do mkivideos re-splita o input em argv). Combina
   livremente com `pesquisa`/`narracao`/`livesN` na mesma instrução.
 - `state.ts` guarda `transcrever` (booleano) por job — mesmo padrão de `pesquisa` — só pra a
   notificação de conclusão poder indicar `🎙️ com transcrição pedida`.
 - **Honestidade**: a transcrição acontece DENTRO do job de render, fora da visibilidade do bot.
-  Se o inemavox falhar, o JOB falha e aparece via `/status`/`/enviar` como qualquer outra falha —
+  Se o arckhevox falhar, o JOB falha e aparece via `/status`/`/enviar` como qualquer outra falha —
   o bot nunca afirma que uma transcrição foi produzida, só que foi *pedida* (`watcher.ts`:
   "com transcrição pedida", não "transcrito com sucesso").
 - `help.ts`/`skillsText`/`helpText` (a mesma fonte real usada por `/help`, `/skills`, e pela
@@ -244,7 +244,7 @@ UM job de reel por vídeo dentro da pasta, aplicando a MESMA descrição/flags (
 
 ## Duas filas (`mkivideos` + `mkitexto`) e ids prefixados
 
-**Adicionado em 2026-07-17.** As skills `transcrever` e `dublar` (novas, delegam ao `inemavox` —
+**Adicionado em 2026-07-17.** As skills `transcrever` e `dublar` (novas, delegam ao `arckhevox` —
 download + Whisper local + dublagem IA) rodam em **minutos**, contra ~15min de um render. Com uma
 única fila FIFO de concorrência 1, "me dá o texto desse reel" esperava horas atrás de renders —
 inaceitável pra um pedido que deveria ser quase instantâneo. Uma segunda fila também isola
@@ -257,7 +257,7 @@ restart/falha: um travamento na fila de vídeo não derruba a de texto, e vice-v
 | systemd | `mkivideos.service` | `mkitexto.service` |
 | dashboard | `http://localhost:3142` | `http://localhost:3143` |
 | DB (`MKIVIDEOS_DB`) | `mkivideos.db` | `mkitexto.db` |
-| skills | `explicativo`, `curso`, `demo` (render) | `transcrever`, `dublar` (inemavox) |
+| skills | `explicativo`, `curso`, `demo` (render) | `transcrever`, `dublar` (arckhevox) |
 
 Mesmo binário (`MKIVIDEOS_DIR`) e mesmo token (`MKIVIDEOS_TOKEN`) pras duas — só DB e dashboard
 mudam. `Config` ganhou `mkiTextoDb`/`mkiTextoDash` (`.env`: `MKITEXTO_DB`, `MKITEXTO_DASH`,
@@ -402,7 +402,7 @@ systemd. Guarda de tamanho: antes de cada append, se o arquivo já passou de `LO
 renomeado pra `<file>.1` (substituindo qualquer `.1` anterior) e um arquivo novo começa vazio —
 mantém exatamente UM backup, nunca mais, então o disco fica limitado a ~2× o máximo. Nunca lança
 pro chamador: se o log em disco falhar (disco cheio, permissão), o erro é engolido e o bot segue
-rodando. Configuração: `LOG_FILE` (default `<projeto>/inemaccvbot.log`), `LOG_MAX_BYTES` (default
+rodando. Configuração: `LOG_FILE` (default `<projeto>/arckheccvbot.log`), `LOG_MAX_BYTES` (default
 5.000.000). O token do bot e qualquer segredo nunca são logados.
 
 Pontos instrumentados: início do bot, cada instrução recebida (chat id + texto truncado), cada
@@ -491,9 +491,9 @@ MKITEXTO_DB=~/projetos/mkivideos/mkitexto.db        # fila de texto
 MKITEXTO_DASH=http://localhost:3143                 # fila de texto
 MKIVIDEOS_TOKEN=...                 # mesmo token pras duas filas; sem default no código
 POLL_INTERVAL_SECONDS=60
-NARRACOES_DIR=~/projetos/inemaccvbot/narracoes  # default; sem espaço no caminho
-ANEXOS_DIR=~/projetos/inemaccvbot/anexos        # default; documentos anexados por usuário, sem espaço no caminho
-LOG_FILE=~/projetos/inemaccvbot/inemaccvbot.log
+NARRACOES_DIR=~/projetos/arckheccvbot/narracoes  # default; sem espaço no caminho
+ANEXOS_DIR=~/projetos/arckheccvbot/anexos        # default; documentos anexados por usuário, sem espaço no caminho
+LOG_FILE=~/projetos/arckheccvbot/arckheccvbot.log
 LOG_MAX_BYTES=5000000
 ```
 

@@ -6,9 +6,9 @@ export function skillsText(defs: SkillDef[]): string {
 
 export function helpText(defs: SkillDef[], dests: string[]): string {
   return [
-    '🤖 inemaccvbot — DUAS filas (motor mkivideos, bancos separados)',
+    '🤖 arckheccvbot — DUAS filas (motor mkivideos, bancos separados)',
     '  🎬 fila de vídeo — explicativo, curso, demo, reel (~15-30min)',
-    '  📝 fila de texto — transcrever, dublar via inemavox (minutos)',
+    '  📝 fila de texto — transcrever, dublar via arckhevox (minutos)',
     'Uma fila fora do ar nunca bloqueia a outra.',
     '',
     '━━━━━ COMO PEDIR ━━━━━',

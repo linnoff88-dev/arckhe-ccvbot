@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { parseLine, parseMessage } from './parser.js';
 
-const base = join(tmpdir(), 'inemaccvbot-test-parser');
+const base = join(tmpdir(), 'arckheccvbot-test-parser');
 const SKILLS = ['explicativo', 'curso', 'demo', 'timesmkt3', 'reel'];
 const avatarPath = join(base, 'avatar.mp4');
 

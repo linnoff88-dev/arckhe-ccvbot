@@ -7,7 +7,7 @@ export interface Config {
   // Fila de vídeo (mkivideos.service — explicativo/curso/demo, render ~15min).
   mkiDb: string;
   dashUrl: string;
-  // Fila de texto (mkitexto.service — transcrever/dublar via inemavox, minutos). Mesmo binário
+  // Fila de texto (mkitexto.service — transcrever/dublar via arckhevox, minutos). Mesmo binário
   // (mkiDir) e mesmo token (dashToken); só o DB e o dashboard são outros.
   mkiTextoDb: string;
   mkiTextoDash: string;
@@ -26,7 +26,7 @@ export interface Config {
   /** Diretório servido por esse serviço — é pra dentro dele que /enviar copia o arquivo antes de
    * montar o link. */
   entregasDir: string;
-  /** Raiz do projeto inemaclubpromover (/promoclub): textos/, output/, state/ vivem lá. */
+  /** Raiz do projeto arckheclubpromover (/promoclub): textos/, output/, state/ vivem lá. */
   promoDir: string;
   /** .env onde mora a HEYGEN_API_KEY (lida em runtime, nunca copiada) — fase 2.5 do /promoclub. */
   heygenEnvPath: string;
@@ -51,15 +51,15 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     // Sem default: credencial vive só no .env, nunca no código.
     dashToken: need('MKIVIDEOS_TOKEN'),
     pollIntervalMs: Number(env.POLL_INTERVAL_SECONDS ?? 60) * 1000,
-    stateDb: env.STATE_DB ?? '/home/nmaldaner/projetos/inemaccvbot/state.db',
+    stateDb: env.STATE_DB ?? '/home/nmaldaner/projetos/arckheccvbot/state.db',
     projetosDir: env.PROJETOS_DIR ?? '/home/nmaldaner/projetos',
-    narracoesDir: env.NARRACOES_DIR ?? '/home/nmaldaner/projetos/inemaccvbot/narracoes',
-    anexosDir: env.ANEXOS_DIR ?? '/home/nmaldaner/projetos/inemaccvbot/anexos',
-    logFile: env.LOG_FILE ?? '/home/nmaldaner/projetos/inemaccvbot/inemaccvbot.log',
+    narracoesDir: env.NARRACOES_DIR ?? '/home/nmaldaner/projetos/arckheccvbot/narracoes',
+    anexosDir: env.ANEXOS_DIR ?? '/home/nmaldaner/projetos/arckheccvbot/anexos',
+    logFile: env.LOG_FILE ?? '/home/nmaldaner/projetos/arckheccvbot/arckheccvbot.log',
     logMaxBytes: Number(env.LOG_MAX_BYTES ?? 5_000_000),
     fileServerBaseUrl: env.FILE_SERVER_BASE_URL || undefined,
     entregasDir: env.ENTREGAS_DIR ?? '/home/nmaldaner/projetos/output/entregas',
-    promoDir: env.PROMOCLUB_DIR ?? '/home/nmaldaner/projetos/inemaclubpromover',
+    promoDir: env.PROMOCLUB_DIR ?? '/home/nmaldaner/projetos/arckheclubpromover',
     heygenEnvPath: env.HEYGEN_ENV_PATH ?? '/home/nmaldaner/projetos/openpcbot/.env',
     promoPollMs: Number(env.PROMOCLUB_POLL_SECONDS ?? 300) * 1000,
   };

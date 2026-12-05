@@ -14,10 +14,10 @@ const DEFS: SkillDef[] = [
   { command: 'reel', mkiSkill: 'reel', queue: 'video', description: 'reel 9:16 a partir de avatar', example: 'reel: /p/avatar.mp4' },
 ];
 
-const avatarDir = join(tmpdir(), 'inemaccvbot-test-avatar');
+const avatarDir = join(tmpdir(), 'arckheccvbot-test-avatar');
 const avatarPath = join(avatarDir, 'avatar.mp4');
 
-const narracoesDir = join(tmpdir(), 'inemaccvbot-test-narracoes');
+const narracoesDir = join(tmpdir(), 'arckheccvbot-test-narracoes');
 const cfg = { projetosDir: '/tmp', narracoesDir } as Config;
 
 beforeEach(() => {
@@ -116,7 +116,7 @@ describe('submit', () => {
     const jobInput = addedArgs[0][2];
     expect(jobInput).toContain('IA na saúde');
     expect(jobInput.toLowerCase()).toContain('transcreva');
-    expect(jobInput.toLowerCase()).toContain('inemavox');
+    expect(jobInput.toLowerCase()).toContain('arckhevox');
     expect(jobInput).not.toMatch(/\n/);
     expect(jobInput.split(/\s+/).some((tok) => tok.startsWith('--'))).toBe(false);
   });
@@ -230,21 +230,21 @@ describe('submit — reel', () => {
   it('reel NUNCA recebe --pasta mesmo com destino (cópia/move é do watcher)', async () => {
     const addedArgs: string[][] = [];
     const deps = makeDeps(addedArgs);
-    await submit({ ...reelInstr, dest: join(tmpdir(), 'inemaccvbot-test-dest-lives3'), destToken: 'lives3' }, 1, cfg, deps);
+    await submit({ ...reelInstr, dest: join(tmpdir(), 'arckheccvbot-test-dest-lives3'), destToken: 'lives3' }, 1, cfg, deps);
     expect(addedArgs[0]).not.toContain('--pasta');
   });
 
   it('grava mover=false no state por default (cópia)', async () => {
     const addedArgs: string[][] = [];
     const deps = makeDeps(addedArgs);
-    await submit({ ...reelInstr, dest: join(tmpdir(), 'inemaccvbot-test-dest-lives3'), destToken: 'lives3' }, 1, cfg, deps);
+    await submit({ ...reelInstr, dest: join(tmpdir(), 'arckheccvbot-test-dest-lives3'), destToken: 'lives3' }, 1, cfg, deps);
     expect(deps.state.get('video', 1)?.mover).toBe(false);
   });
 
   it('grava mover=true no state quando pedido', async () => {
     const addedArgs: string[][] = [];
     const deps = makeDeps(addedArgs);
-    await submit({ ...reelInstr, dest: join(tmpdir(), 'inemaccvbot-test-dest-lives3'), destToken: 'lives3', mover: true }, 1, cfg, deps);
+    await submit({ ...reelInstr, dest: join(tmpdir(), 'arckheccvbot-test-dest-lives3'), destToken: 'lives3', mover: true }, 1, cfg, deps);
     expect(deps.state.get('video', 1)?.mover).toBe(true);
   });
 });
@@ -254,10 +254,10 @@ describe('submit — reel', () => {
 // transformer no bot.api que intercepta TODA chamada à API do Telegram (sendMessage etc.) — nunca
 // bate na rede real. `botInfo` é setado manualmente pra pular o `getMe()` que `bot.init()` faria.
 // ---------------------------------------------------------------------------------------------
-const anexosDir = join(tmpdir(), 'inemaccvbot-test-anexos');
+const anexosDir = join(tmpdir(), 'arckheccvbot-test-anexos');
 const fullCfg = {
   botToken: 'TEST:TOKEN', allowedChatIds: [1], projetosDir: '/tmp',
-  narracoesDir, anexosDir, logFile: join(tmpdir(), 'inemaccvbot-test.log'),
+  narracoesDir, anexosDir, logFile: join(tmpdir(), 'arckheccvbot-test.log'),
 } as Config;
 
 let msgId = 0;
@@ -301,7 +301,7 @@ function commandUpdate(chatId: number, command: string): any {
 
 function wireBot(botDeps: BotDeps): { bot: ReturnType<typeof createBot>; sent: string[] } {
   const bot = createBot(fullCfg, botDeps);
-  bot.botInfo = { id: 999, is_bot: true, first_name: 'bot', username: 'inemaccvbot', can_join_groups: true, can_read_all_group_messages: false, supports_inline_queries: false } as any;
+  bot.botInfo = { id: 999, is_bot: true, first_name: 'bot', username: 'arckheccvbot', can_join_groups: true, can_read_all_group_messages: false, supports_inline_queries: false } as any;
   const sent: string[] = [];
   bot.api.config.use((_prev, method, payload) => {
     if (method === 'sendMessage') sent.push((payload as any).text ?? '');
@@ -526,8 +526,8 @@ describe('bot — comandos com id ambíguo entre filas (V#5 vs T#5)', () => {
 });
 
 describe('bot — /enviar', () => {
-  const enviarDir = join(tmpdir(), 'inemaccvbot-test-enviar');
-  const entregasDir = join(tmpdir(), 'inemaccvbot-test-entregas');
+  const enviarDir = join(tmpdir(), 'arckheccvbot-test-enviar');
+  const entregasDir = join(tmpdir(), 'arckheccvbot-test-entregas');
   const bigPath = join(enviarDir, 'video-grande.mp4');
   const smallPath = join(enviarDir, 'video-pequeno.mp4');
 
@@ -549,7 +549,7 @@ describe('bot — /enviar', () => {
     deps.videoClient.getPath = (async () => bigPath) as any;
     const cfgComLink = { ...fullCfg, fileServerBaseUrl: 'http://192.168.2.99:8199', entregasDir } as Config;
     const bot = createBot(cfgComLink, deps);
-    bot.botInfo = { id: 999, is_bot: true, first_name: 'bot', username: 'inemaccvbot', can_join_groups: true, can_read_all_group_messages: false, supports_inline_queries: false } as any;
+    bot.botInfo = { id: 999, is_bot: true, first_name: 'bot', username: 'arckheccvbot', can_join_groups: true, can_read_all_group_messages: false, supports_inline_queries: false } as any;
     const sent: string[] = [];
     bot.api.config.use((_prev, method, payload) => {
       if (method === 'sendMessage') sent.push((payload as any).text ?? '');
@@ -568,7 +568,7 @@ describe('bot — /enviar', () => {
     deps.videoClient.getPath = (async () => bigPath) as any;
     const cfgSemLink = { ...fullCfg, fileServerBaseUrl: undefined, entregasDir } as Config;
     const botSemLink = createBot(cfgSemLink, deps);
-    botSemLink.botInfo = { id: 999, is_bot: true, first_name: 'bot', username: 'inemaccvbot', can_join_groups: true, can_read_all_group_messages: false, supports_inline_queries: false } as any;
+    botSemLink.botInfo = { id: 999, is_bot: true, first_name: 'bot', username: 'arckheccvbot', can_join_groups: true, can_read_all_group_messages: false, supports_inline_queries: false } as any;
     const sentSemLink: string[] = [];
     botSemLink.api.config.use((_prev, method, payload) => {
       if (method === 'sendMessage') sentSemLink.push((payload as any).text ?? '');
@@ -587,7 +587,7 @@ describe('bot — /enviar', () => {
     deps.videoClient.getPath = (async () => smallPath) as any;
     const cfgComLink = { ...fullCfg, fileServerBaseUrl: 'http://192.168.2.99:8199', entregasDir } as Config;
     const bot = createBot(cfgComLink, deps);
-    bot.botInfo = { id: 999, is_bot: true, first_name: 'bot', username: 'inemaccvbot', can_join_groups: true, can_read_all_group_messages: false, supports_inline_queries: false } as any;
+    bot.botInfo = { id: 999, is_bot: true, first_name: 'bot', username: 'arckheccvbot', can_join_groups: true, can_read_all_group_messages: false, supports_inline_queries: false } as any;
     const sent: string[] = [];
     let sentVideo: any = null;
     bot.api.config.use((_prev, method, payload) => {
@@ -607,12 +607,12 @@ describe('bot — /enviar', () => {
 // recursivo), mesma descrição/flags pra todos, reusando o MESMO submit() do modo arquivo único.
 // ---------------------------------------------------------------------------------------------
 describe('bot — /reel modo pasta (batch)', () => {
-  const projetosDir = join(tmpdir(), 'inemaccvbot-test-reel-batch-projetos');
+  const projetosDir = join(tmpdir(), 'arckheccvbot-test-reel-batch-projetos');
   const folderCfg = { ...fullCfg, projetosDir } as Config;
-  const reelFolderDir = join(tmpdir(), 'inemaccvbot-test-reel-batch-folder');
-  const emptyFolderDir = join(tmpdir(), 'inemaccvbot-test-reel-batch-empty');
-  const bigFolderDir = join(tmpdir(), 'inemaccvbot-test-reel-batch-big');
-  const noPermFolderDir = join(tmpdir(), 'inemaccvbot-test-reel-batch-noperm');
+  const reelFolderDir = join(tmpdir(), 'arckheccvbot-test-reel-batch-folder');
+  const emptyFolderDir = join(tmpdir(), 'arckheccvbot-test-reel-batch-empty');
+  const bigFolderDir = join(tmpdir(), 'arckheccvbot-test-reel-batch-big');
+  const noPermFolderDir = join(tmpdir(), 'arckheccvbot-test-reel-batch-noperm');
 
   /** Igual a `makeDeps`, mas com jobId incremental (a fake padrão sempre devolve 1, o que colide
    * ao enfileirar vários jobs na mesma fila — o daemon real nunca faria isso). */
@@ -630,7 +630,7 @@ describe('bot — /reel modo pasta (batch)', () => {
 
   function wireBotWithCfg(botDeps: BotDeps, cfg: Config): { bot: ReturnType<typeof createBot>; sent: string[] } {
     const bot = createBot(cfg, botDeps);
-    bot.botInfo = { id: 999, is_bot: true, first_name: 'bot', username: 'inemaccvbot', can_join_groups: true, can_read_all_group_messages: false, supports_inline_queries: false } as any;
+    bot.botInfo = { id: 999, is_bot: true, first_name: 'bot', username: 'arckheccvbot', can_join_groups: true, can_read_all_group_messages: false, supports_inline_queries: false } as any;
     const sent: string[] = [];
     bot.api.config.use((_prev, method, payload) => {
       if (method === 'sendMessage') sent.push((payload as any).text ?? '');

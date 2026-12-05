@@ -1,13 +1,13 @@
-# /promoclub — inemaccvbot como fonte de instrução do pipeline inemaclubpromover
+# /promoclub — arckheccvbot como fonte de instrução do pipeline arckheclubpromover
 
 Aprovado pelo usuário em 2026-07-18. Objetivo: disparar e acompanhar pelo Telegram
-o pipeline texto → HeyGen → reel → lives (projeto `inemaclubpromover`), deixando
+o pipeline texto → HeyGen → reel → lives (projeto `arckheclubpromover`), deixando
 humana só a fase 2 (render no estúdio HeyGen, navegador logado — nunca API paga).
 
 ## Comandos
 
 - `/promoclub <assunto> [| publicos=a,b,c] [| versao=N]` — inicia um assunto:
-  roda a FASE 1 headless (`claude -p` com cwd no inemaclubpromover, skill
+  roda a FASE 1 headless (`claude -p` com cwd no arckheclubpromover, skill
   `ARCKHÉ AI-textos`), commita os textos e responde com a lista de títulos a
   renderizar no HeyGen. Defaults: 11 públicos, versao=1.
 - `/promoclub status [assunto]` — funil por público (texto → render → baixado →
@@ -39,7 +39,7 @@ Sobrevive a restart; o watcher retoma de onde parou.
 
 ## Config nova (.env, com defaults)
 
-`PROMOCLUB_DIR` (~/projetos/inemaclubpromover), `HEYGEN_ENV_PATH`
+`PROMOCLUB_DIR` (~/projetos/arckheclubpromover), `HEYGEN_ENV_PATH`
 (~/projetos/openpcbot/.env — key lida em runtime, nunca no código/repo),
 `PROMOCLUB_POLL_SECONDS` (300).
 

@@ -21,7 +21,7 @@ export function defaultClaudeRunner(): ClaudeRunner {
 export function buildInterpretPrompt(text: string, defs: SkillDef[], dests: string[]): string {
   const skillList = defs.map((d) => `- ${d.command}: ${d.description} (ex.: ${d.example})`).join('\n');
   return [
-    'Você é o interpretador de texto livre do inemaccvbot. Primeiro CLASSIFIQUE o pedido, depois responda no formato certo. Responda APENAS com JSON (ou a linha RECUSAR:), sem markdown.',
+    'Você é o interpretador de texto livre do arckheccvbot. Primeiro CLASSIFIQUE o pedido, depois responda no formato certo. Responda APENAS com JSON (ou a linha RECUSAR:), sem markdown.',
     '',
     'Categorias possíveis:',
     '1) Pedido de criação de vídeo — o texto pede pra gerar um vídeo novo.',
