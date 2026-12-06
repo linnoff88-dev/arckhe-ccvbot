@@ -1570,7 +1570,7 @@ Expected: todos os passos como descrito. Registrar qualquer desvio antes de dar 
 ```markdown
 # arckheccvbot
 
-Bot Telegram fino da fila de vídeos [mkivideos](https://linnoff88-dev.github.io/arckhe-ccvbot/). Recebe instruções
+Bot Telegram fino da fila de vídeos [mkivideos](https://linnoff88-dev.github.io/arckhe-ccvbot/guia/). Recebe instruções
 (1 linha = 1 job), enfileira nas skills registradas (`explicativo`, `curso`, `demo`),
 notifica quando termina e move o vídeo para `yt-pub-livesN/imports/videos`.
 

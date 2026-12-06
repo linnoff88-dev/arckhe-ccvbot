@@ -6,7 +6,7 @@
 ## O que é
 
 Bot Telegram dedicado (`@arckheccvbot`), **cliente fino** da fila de vídeos
-[`mkivideos`](https://linnoff88-dev.github.io/arckhe-ccvbot/) (daemon systemd já rodando em `mkivideos.service`).
+[`mkivideos`](https://linnoff88-dev.github.io/arckhe-ccvbot/guia/) (daemon systemd já rodando em `mkivideos.service`).
 Recebe instruções em texto, traduz em jobs das skills registradas, informa fila/status,
 avisa quando termina e move o MP4 final pro destino pedido.
 

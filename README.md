@@ -1,9 +1,9 @@
-[![arckhe-ccvbot — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ccvbot/)
+[![arckhe-ccvbot — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ccvbot/guia/)
 
 # arckheccvbot
 
 Bot Telegram (`@arckheccvbot`) que serve de **cliente fino** da fila de vídeos
-[mkivideos](https://linnoff88-dev.github.io/arckhe-ccvbot/). Recebe instruções em texto (uma por linha = um job), traduz para
+[mkivideos](https://linnoff88-dev.github.io/arckhe-ccvbot/guia/). Recebe instruções em texto (uma por linha = um job), traduz para
 comandos da fila, acompanha o andamento e avisa quando cada vídeo fica pronto.
 
 - Spec: [`docs/superpowers/specs/2026-07-16-arckheccvbot-design.md`](docs/superpowers/specs/2026-07-16-arckheccvbot-design.md)
@@ -34,7 +34,7 @@ texto livre.
 |---|---|
 | **Node** | testado com Node 24 (`v24.13.0` no ambiente de desenvolvimento); `tsconfig.json` compila para `ES2022`/`NodeNext`, então qualquer Node ≥ 20 (LTS ativo) deve funcionar. O guia publicado recomenda Node 20+. |
 | **npm** | instala as dependências e roda os scripts do `package.json`. |
-| **DUAS instâncias do daemon mkivideos rodando** â€” `mkivideos.service` (`systemctl --user status mkivideos`, fila de vídeo: `explicativo`/`curso`/`demo`, dashboard `:3142`) **e** `mkitexto.service` (`systemctl --user status mkitexto`, fila de texto: `transcrever`/`dublar` via arckhevox, dashboard `:3143`) | são o motor das duas filas e donos do render/download. O bot faz `ping()` (`GET /api/stats` de cada dashboard) SEPARADAMENTE por fila antes de aceitar uma instrução â€” se só uma das duas estiver fora do ar, o bot **recusa apenas as instruções dessa fila** e segue aceitando normalmente as da outra. Repositório: [`~/projetos/mkivideos`](https://linnoff88-dev.github.io/arckhe-ccvbot/) (mesmo binário pras duas instâncias, só o `MKIVIDEOS_DB`/dashboard mudam â€” ver seção 8 "Instalar o `mkitexto.service`" abaixo). |
+| **DUAS instâncias do daemon mkivideos rodando** â€” `mkivideos.service` (`systemctl --user status mkivideos`, fila de vídeo: `explicativo`/`curso`/`demo`, dashboard `:3142`) **e** `mkitexto.service` (`systemctl --user status mkitexto`, fila de texto: `transcrever`/`dublar` via arckhevox, dashboard `:3143`) | são o motor das duas filas e donos do render/download. O bot faz `ping()` (`GET /api/stats` de cada dashboard) SEPARADAMENTE por fila antes de aceitar uma instrução â€” se só uma das duas estiver fora do ar, o bot **recusa apenas as instruções dessa fila** e segue aceitando normalmente as da outra. Repositório: [`~/projetos/mkivideos`](https://linnoff88-dev.github.io/arckhe-ccvbot/guia/) (mesmo binário pras duas instâncias, só o `MKIVIDEOS_DB`/dashboard mudam â€” ver seção 8 "Instalar o `mkitexto.service`" abaixo). |
 | **CLI `claude`** | usado em dois pontos: (1) o bot chama `claude --model opus -p <prompt>` para interpretar texto livre que não bate no parser leve (`src/interpret.ts`); (2) o próprio agente de render do mkivideos roda como uma sessão `claude -p` â€” é essa sessão, sem `--allowedTools`, que dá ao vídeo acesso à web quando a flag `pesquisa` é usada, e que baixa/transcreve via arckhevox para `transcrever`/`dublar`. Sem o `claude` no PATH, nada disso funciona. |
 | **Skills instaladas** â€” vídeo: `video-explicativo`, `videos-cursos-arckhe`, `video-demonstrativo`; texto: os scripts do **arckhevox** (`~/projetos/arckhevox`, download + Whisper local + dublagem) | o bot só **nomeia** essas skills nos comandos que manda pro mkivideos/mkitexto (`config/skills.json`, campo `queue` decide qual fila); quem precisa tê-las instaladas e utilizáveis é o agente de render, não o bot. |
 | **Token de bot do Telegram** (`@BotFather`) + **seu chat id** | credenciais de acesso â€” ver seção de instalação para como obter cada um. |
@@ -105,7 +105,7 @@ O bot fala com DUAS instâncias do daemon mkivideos â€” a fila de vídeo (`
 citada acima) e uma segunda instância, **`mkitexto.service`**, dedicada às skills `transcrever`/
 `dublar` (minutos, contra ~15min de um render â€” por isso são filas separadas, ver seção "Duas
 filas" do spec). O unit file e o passo a passo de instalação de `mkitexto.service` vivem no
-repositório do próprio daemon, [`~/projetos/mkivideos`](https://linnoff88-dev.github.io/arckhe-ccvbot/) (fora do escopo deste repo
+repositório do próprio daemon, [`~/projetos/mkivideos`](https://linnoff88-dev.github.io/arckhe-ccvbot/guia/) (fora do escopo deste repo
 â€” o `arckheccvbot` só é CLIENTE das duas filas, nunca dono delas). Depois de instalado e ativo
 (`systemctl --user status mkitexto`), o bot já enxerga a segunda fila automaticamente via
 `MKITEXTO_DB`/`MKITEXTO_DASH` no `.env` (defaults já apontam pro banco/porta certos â€” ver seção 5).
