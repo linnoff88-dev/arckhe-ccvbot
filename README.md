@@ -6,7 +6,7 @@ comandos da fila, acompanha o andamento e avisa quando cada vídeo fica pronto.
 
 - Spec: [`docs/superpowers/specs/2026-07-16-inemaccvbot-design.md`](docs/superpowers/specs/2026-07-16-inemaccvbot-design.md)
 - Plano: `docs/superpowers/plans/2026-07-16-inemaccvbot.md`
-- Guia publicado (landing + passo a passo): https://inematds.github.io/inemaccvbot/guia/
+- Guia publicado (landing + passo a passo): https://linnoff88-dev.github.io/arckhe-ccvbot/guia/
 
 ## 1. O que é / o que não é
 
@@ -34,7 +34,7 @@ texto livre.
 | **npm** | instala as dependências e roda os scripts do `package.json`. |
 | **DUAS instâncias do daemon mkivideos rodando** — `mkivideos.service` (`systemctl --user status mkivideos`, fila de vídeo: `explicativo`/`curso`/`demo`, dashboard `:3142`) **e** `mkitexto.service` (`systemctl --user status mkitexto`, fila de texto: `transcrever`/`dublar` via inemavox, dashboard `:3143`) | são o motor das duas filas e donos do render/download. O bot faz `ping()` (`GET /api/stats` de cada dashboard) SEPARADAMENTE por fila antes de aceitar uma instrução — se só uma das duas estiver fora do ar, o bot **recusa apenas as instruções dessa fila** e segue aceitando normalmente as da outra. Repositório: [`~/projetos/mkivideos`](../mkivideos) (mesmo binário pras duas instâncias, só o `MKIVIDEOS_DB`/dashboard mudam — ver seção 8 "Instalar o `mkitexto.service`" abaixo). |
 | **CLI `claude`** | usado em dois pontos: (1) o bot chama `claude --model opus -p <prompt>` para interpretar texto livre que não bate no parser leve (`src/interpret.ts`); (2) o próprio agente de render do mkivideos roda como uma sessão `claude -p` — é essa sessão, sem `--allowedTools`, que dá ao vídeo acesso à web quando a flag `pesquisa` é usada, e que baixa/transcreve via inemavox para `transcrever`/`dublar`. Sem o `claude` no PATH, nada disso funciona. |
-| **Skills instaladas** — vídeo: `video-explicativo`, `videos-cursos-inema`, `video-demonstrativo`; texto: os scripts do **inemavox** (`~/projetos/inemavox`, download + Whisper local + dublagem) | o bot só **nomeia** essas skills nos comandos que manda pro mkivideos/mkitexto (`config/skills.json`, campo `queue` decide qual fila); quem precisa tê-las instaladas e utilizáveis é o agente de render, não o bot. |
+| **Skills instaladas** — vídeo: `video-explicativo`, `videos-cursos-arckhe`, `video-demonstrativo`; texto: os scripts do **inemavox** (`~/projetos/inemavox`, download + Whisper local + dublagem) | o bot só **nomeia** essas skills nos comandos que manda pro mkivideos/mkitexto (`config/skills.json`, campo `queue` decide qual fila); quem precisa tê-las instaladas e utilizáveis é o agente de render, não o bot. |
 | **Token de bot do Telegram** (`@BotFather`) + **seu chat id** | credenciais de acesso — ver seção de instalação para como obter cada um. |
 | **Pastas `yt-pub-lives<N>`** | só são necessárias se você usar o campo `livesN` (destino) numa instrução. Sem elas, o vídeo fica no output padrão da skill mesmo. |
 | **`better-sqlite3`, `dotenv`, `grammy`** (deps de produção) | `grammy` é o client de Telegram (long-polling); `dotenv` carrega o `.env`; `better-sqlite3` guarda o estado local (`job id ↔ chat id/flags`) num `state.db` — é um binário nativo, então `npm i` compila um addon C++ para a sua plataforma (precisa de toolchain de build; em geral já vem pronto via prebuilt binary do pacote). |
@@ -230,7 +230,7 @@ Campos aceitos (`src/parser.ts`):
 | `curso <valor>` | — | rótulo de curso, mesma regra de "sem espaço". Ex.: `curso skillsx`. |
 | `lives<N>` | — | destino em `~/projetos/yt-pub-lives<N>/imports/videos/`. Só aceito se a pasta `yt-pub-lives<N>` existir; senão a instrução é recusada listando os destinos válidos encontrados. Para todo comando **exceto `reel`**, isso MOVE o vídeo pronto (`--pasta` passado ao mkivideos). Para `reel`, ver seção "reel: avatar → vídeo" abaixo — é CÓPIA por default. |
 | `mover` | — | só tem efeito na skill `reel`: troca o default de CÓPIA para MOVER o resultado pro destino `lives<N>`. Ignorado por qualquer outra skill. |
-| `visuais` | — | só tem efeito na skill `reel`: usa o Modo 3 (visuais) da skill `reel-edita-inema` em vez do explicador (Modo 2, default). |
+| `visuais` | — | só tem efeito na skill `reel`: usa o Modo 3 (visuais) da skill `reel-edita-arckhe` em vez do explicador (Modo 2, default). |
 
 Qualquer campo que não bata em nenhuma dessas formas → a linha inteira é **recusada** com
 `campo desconhecido: "<texto>"`.
@@ -241,15 +241,15 @@ Qualquer campo que não bata em nenhuma dessas formas → a linha inteira é **r
 explicativo: O que é RAG | 9:16 | lives3
 explicativo: Computação quântica | pesquisa | lives2
 explicativo: O que é RAG | narracao
-curso: https://inematds.github.io/skillsx/ | modulo t1m1
-curso: https://inematds.github.io/skillsx/ | curso skillsx | modulo t1m1
+curso: https://linnoff88-dev.github.io/arckhe-ccvbot/skillsx/ | modulo t1m1
+curso: https://linnoff88-dev.github.io/arckhe-ccvbot/skillsx/ | curso skillsx | modulo t1m1
 demo: https://app.exemplo.com | lives7
 reel: /home/nmaldaner/projetos/output/avatar/avatar.mp4 | lives3
 reel: /home/nmaldaner/projetos/output/avatar/avatar.mp4 | lives3 | mover
 reel: /home/nmaldaner/projetos/output/avatar/avatar.mp4 | visuais
 ```
 
-### `reel`: avatar → vídeo 9:16 empilhado (skill `reel-edita-inema`)
+### `reel`: avatar → vídeo 9:16 empilhado (skill `reel-edita-arckhe`)
 
 O `input` do comando `reel` **não é um assunto/link — é o caminho de um MP4 de avatar HeyGen**.
 Duas formas de mandar esse avatar:
@@ -261,7 +261,7 @@ Duas formas de mandar esse avatar:
   `assunto:`) ou `reel | lives3 | mover` — o caminho baixado vira o input automaticamente.
 
 **Cópia por default, move só com `mover`** — diferente de toda outra skill do bot (que sempre
-MOVE via `--pasta`). A skill `reel-edita-inema` escreve o resultado em
+MOVE via `--pasta`). A skill `reel-edita-arckhe` escreve o resultado em
 `~/projetos/output/<slug>/`; se um destino `lives<N>` foi pedido, é o **watcher do bot** (não o
 CLI do mkivideos) quem copia (default, mantém o original) ou move (com `| mover`) o arquivo pra
 lá depois do job terminar `done`. Sem destino nenhum, o reel fica só em `~/projetos/output/`. A
@@ -332,9 +332,9 @@ Telegram → parser.ts → queue-client.ts (mkivideos add) → daemon mkivideos 
 5. Um restart do bot não perde nada: o watcher retoma do que está pendente no `STATE_DB` — não
    há estado em memória.
 
-### 7.1. Skills `reel`/`reelinematds`: o watcher COPIA, não é o `--pasta` do mkivideos
+### 7.1. Skills `reel`/`reellinnoff88-dev`: o watcher COPIA, não é o `--pasta` do mkivideos
 
-Diferente das outras skills, `reel`/`reelinematds` **nunca recebem `--pasta`** no comando
+Diferente das outras skills, `reel`/`reellinnoff88-dev` **nunca recebem `--pasta`** no comando
 `mkivideos add` (`src/skills.ts`) — quem move/copia o arquivo pro destino (`livesN`) é o
 **próprio watcher** (`applyReelDest` em `watcher.ts`), a partir do `result_path` que o
 mkivideos gravou no job:
@@ -421,7 +421,7 @@ Mapa da documentação:
 - Spec: [`docs/superpowers/specs/2026-07-16-inemaccvbot-design.md`](docs/superpowers/specs/2026-07-16-inemaccvbot-design.md)
 - Plano: `docs/superpowers/plans/2026-07-16-inemaccvbot.md`
 - Backlog v2 (itens adiados, não bugs): [`docs/V2-BACKLOG.md`](docs/V2-BACKLOG.md)
-- Guia publicado (landing + passo a passo, GitHub Pages): https://inematds.github.io/inemaccvbot/guia/
+- Guia publicado (landing + passo a passo, GitHub Pages): https://linnoff88-dev.github.io/arckhe-ccvbot/guia/
 
 ## 11. Segurança
 

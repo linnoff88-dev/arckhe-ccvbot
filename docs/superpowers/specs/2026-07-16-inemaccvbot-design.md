@@ -19,7 +19,7 @@ com explicação.
 | Tema | Decisão |
 |---|---|
 | Interpretação da instrução | **Híbrido (C):** parser leve primeiro; fallback `claude -p` com **Opus, esforço médio** |
-| Skills no lançamento | `video-explicativo`, `videos-cursos-inema`, `video-demonstrativo` (as 3 da fila mkivideos) |
+| Skills no lançamento | `video-explicativo`, `videos-cursos-arckhe`, `video-demonstrativo` (as 3 da fila mkivideos) |
 | Carrossel | **Fora do lançamento** — skill virá do `timesmkt3` (ainda não existe); registro de skills é plugável via config, entra depois sem mexer em código |
 | Notificação de conclusão | **Só mensagem** (nome, caminho final, duração, destino). MP4 sob demanda via `/enviar <id>` (limite 50 MB do bot) |
 | Falha | Mensagem com erro resumido |
@@ -63,7 +63,7 @@ Telegram ⇄ bot.ts ─→ parser.ts ─────────────→ 
 ```
 explicativo: O que é RAG | 9:16 | lives3
 explicativo: Computação quântica | pesquisa | lives2
-curso: https://inematds.github.io/skillsx/ | modulo t1m1
+curso: https://linnoff88-dev.github.io/arckhe-ccvbot/skillsx/ | modulo t1m1
 demo: https://app.exemplo.com | lives7
 ```
 
@@ -166,7 +166,7 @@ executar.
 
 ## Skill `reel` e destino cópia-vs-move (`mover`)
 
-**Adicionado em 2026-07-17.** O daemon `mkivideos` ganhou a skill `reel-edita-inema`
+**Adicionado em 2026-07-17.** O daemon `mkivideos` ganhou a skill `reel-edita-arckhe`
 (`~/projetos/mkivideos`, commit `eaa02c7`, READ-ONLY pro bot): a partir de um MP4 de avatar
 HeyGen, monta um reel 9:16 empilhado. Só com o avatar gera o explicador (Modo 2, default); com
 `visuais` usa o Modo 3 (visuais) em vez do explicador; avatar+explicador juntos = só compose

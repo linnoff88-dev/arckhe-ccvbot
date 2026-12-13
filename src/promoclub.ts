@@ -204,7 +204,7 @@ export function buildFase1Prompt(state: PromoState): string {
     `Use a skill inemaclub-textos para gerar os roteiros do assunto P#${state.id ?? '?'} (${state.slug}) (slug ${state.slug})`,
     `para os públicos: ${pubs}. 3 versões por público, em textos/${state.slug}/<publico>.md`,
     '(seções FALA / SOBREPOSIÇÕES / ESTRUTURA, como a skill manda).',
-    'Ao final, faça git add dos arquivos gerados e um commit (autor inematds <inematds@gmail.com>)',
+    'Ao final, faça git add dos arquivos gerados e um commit (autor linnoff88-dev <linnoff88-dev@gmail.com>)',
     'com mensagem curta descrevendo o assunto. NÃO faça push. NÃO gere vídeos (fase 2 é outra etapa).',
   ].join(' ');
 }
@@ -403,7 +403,7 @@ export async function resumePendingFase2(deps: ResumeFase2Deps): Promise<void> {
 export function filaPromoText(states: PromoState[]): string {
   const incompletos = states.filter((s) => !isComplete(s));
   const rodando = fase2Rodando;
-  const lines = [`📣 Pipeline INEMA.club — ${incompletos.length} assunto(s) em andamento`];
+  const lines = [`📣 Pipeline ARCKHÉ AI — ${incompletos.length} assunto(s) em andamento`];
   if (rodando) lines.push(`▶️ fase 2 rodando: ${rodando}`);
   else if (incompletos.length) lines.push('▶️ fase 2 rodando: — (aguardando disparo)');
   for (const s of incompletos) {
@@ -584,7 +584,7 @@ export interface BaixarDeps {
 /** Instrução extra do job de reel — capa de impacto personalizada pelo gatilho do público. */
 export function reelDescricaoFor(publico: string): string {
   const gatilho = PUBLICO_GATILHO[publico] ?? '';
-  return `capa impacto, público ${publico}: headline-choque baseada no gatilho "${gatilho}", use as SOBREPOSIÇÕES do texto da fase 1 quando disponíveis, legenda palavra-a-palavra, CTA fixo Saiba mais no inema.club`;
+  return `capa impacto, público ${publico}: headline-choque baseada no gatilho "${gatilho}", use as SOBREPOSIÇÕES do texto da fase 1 quando disponíveis, legenda palavra-a-palavra, CTA fixo Saiba mais no arckhe`;
 }
 
 /** Uma passada de fase 2.5+3 num assunto: baixa cada render `completed` ainda não baixado e

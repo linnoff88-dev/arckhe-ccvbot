@@ -3,10 +3,10 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 
 /**
- * Modelo Claude do ecossistema INEMA — fonte única em ~/.config/inema/modelos.env
+ * Modelo Claude do ecossistema ARCKHÉ AI — fonte única em ~/.config/arckhe/modelos.env
  * (doc: ~/projetos/wifi/MODELOS.md). Ordem: variável de ambiente → arquivo central → reserva.
  */
-const ARQUIVO_CENTRAL = join(homedir(), '.config', 'inema', 'modelos.env');
+const ARQUIVO_CENTRAL = join(homedir(), '.config', 'arckhe', 'modelos.env');
 
 function lerCentral(chave: string): string | undefined {
   if (process.env[chave]) return process.env[chave];
